@@ -23990,7 +23990,8 @@
         </member>
         <member name="P:Plotly.Blazor.PlotlyChart.DoubleClickAction">
             <summary>
-                Called on a double click into the plot (plotly resets the axes then), after <see cref="M:Plotly.Blazor.PlotlyChart.SubscribeDoubleClickEvent(System.Threading.CancellationToken)" />.
+                Called on a double click into a plot with axes, where plotly.js resets the zoom; pies and other plots without axes
+                raise no double click. Needs <see cref="M:Plotly.Blazor.PlotlyChart.SubscribeDoubleClickEvent(System.Threading.CancellationToken)" />.
             </summary>
         </member>
         <member name="P:Plotly.Blazor.PlotlyChart.SelectedAction">

@@ -2,12 +2,9 @@ name: Build
 on:
   workflow_dispatch:
   push:
-    branches:
-      - main # Default release branch
-      - develop
-      - 'releases/**'
-    paths:
-      - 'Plotly.Blazor/**' 
+    branches: [main, develop, 'releases/**']
+  pull_request:
+    branches: [main, develop]
 jobs:
   build:
     runs-on: ubuntu-latest

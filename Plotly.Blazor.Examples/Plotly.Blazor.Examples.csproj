@@ -14,6 +14,10 @@
         <PackageReference Condition="'$(TargetFramework)' == 'net10.0'" Include="Microsoft.AspNetCore.Components.WebAssembly" VersionOverride="10.*" />
         <PackageReference Condition="'$(TargetFramework)' == 'net10.0'" Include="Microsoft.AspNetCore.Components.WebAssembly.DevServer" VersionOverride="10.*" PrivateAssets="all" />
         <PackageReference Include="MudBlazor" />
+        <!-- MudBlazor brings Microsoft.Extensions.Localization 10.0.1, whose constructor the WASM interpreter of runtime 10.0.15 cannot run in Release; take the patch of the runtime -->
+        <PackageReference Condition="'$(TargetFramework)' == 'net8.0'" Include="Microsoft.Extensions.Localization" VersionOverride="8.*" />
+        <PackageReference Condition="'$(TargetFramework)' == 'net9.0'" Include="Microsoft.Extensions.Localization" VersionOverride="9.*" />
+        <PackageReference Condition="'$(TargetFramework)' == 'net10.0'" Include="Microsoft.Extensions.Localization" VersionOverride="10.*" />
         <PackageReference Include="PublishSPAforGitHubPages.Build" />
     </ItemGroup>
     <ItemGroup>

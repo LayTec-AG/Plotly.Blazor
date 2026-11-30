@@ -36,7 +36,7 @@ test('a second chart waits while the script still loads, so its newPlot finds Pl
     interop.newPlot('chart', [{ y: [1] }], {}, {}, [{ name: 'f', data: { y: [2] } }]);
     assert.equal(plotted.length, 1, 'newPlot runs right in the awaited call, not later from a queue');
     // plotly.js reads frames only from a figure object, and each frame's data as a list
-    assert.deepEqual(plotted[0], ['chart', { data: [{ y: [1] }], layout: {}, config: {}, frames: [{ name: 'f', data: [{ y: [2] }] }] }]);
+    assert.deepEqual(plotted[0], ['chart', { data: [{ y: [1] }], layout: {}, config: { showSendToCloud: false }, frames: [{ name: 'f', data: [{ y: [2] }] }] }]);
 });
 
 test('a second bundle starts loading only after the first one is done', async () => {
@@ -75,4 +75,14 @@ test('event points carry label, value and customdata, and a cleared selection se
     assert.equal(sent[1][0], 'UnhoverEvent');
     assert.deepEqual([sent[1][1][0].TraceIndex, sent[1][1][0].Label, sent[1][1][0].Value, sent[1][1][0].CustomData], [1, 'slice', 3, { id: 7 }]);
     assert.deepEqual(sent[2], ['DoubleClickEvent', undefined]);
+});
+
+test('the share-to-cloud button stays off unless the config asks for it', () => {
+    const configs = [];
+    window.Plotly = { newPlot: (id, figure) => configs.push(figure.config), react: (id, figure) => configs.push(figure.config) };
+    elements.set('cloud', {});
+    interop.newPlot('cloud', [], {}, { responsive: true });
+    interop.react('cloud', [], {}, null);
+    interop.newPlot('cloud', [], {}, { showSendToCloud: true });
+    assert.deepEqual(configs, [{ showSendToCloud: false, responsive: true }, { showSendToCloud: false }, { showSendToCloud: true }]);
 });

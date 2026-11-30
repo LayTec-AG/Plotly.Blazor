@@ -5,9 +5,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
-using System.IO;
 using System.Linq;
-using System.Runtime.Serialization.Formatters.Binary;
 using System.Text.Json.Serialization;
 
 namespace Plotly.Blazor.Traces
@@ -369,8 +367,10 @@ namespace Plotly.Blazor.Traces
                 if (Arrangement != null) hashCode = hashCode * 59 + Arrangement.GetHashCode();
                 if (BundleColors != null) hashCode = hashCode * 59 + BundleColors.GetHashCode();
                 if (Counts != null) hashCode = hashCode * 59 + Counts.GetHashCode();
-                if (CountsArray != null) hashCode = hashCode * 59 + CountsArray.GetHashCode();
-                if (Dimensions != null) hashCode = hashCode * 59 + Dimensions.GetHashCode();
+                // by the items, as Equals compares the items
+                if (CountsArray != null) foreach (var item in CountsArray) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
+                // by the items, as Equals compares the items
+                if (Dimensions != null) foreach (var item in Dimensions) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (Domain != null) hashCode = hashCode * 59 + Domain.GetHashCode();
                 if (HoverInfo != null) hashCode = hashCode * 59 + HoverInfo.GetHashCode();
                 if (HoverOn != null) hashCode = hashCode * 59 + HoverOn.GetHashCode();
@@ -381,7 +381,8 @@ namespace Plotly.Blazor.Traces
                 if (LegendWidth != null) hashCode = hashCode * 59 + LegendWidth.GetHashCode();
                 if (Line != null) hashCode = hashCode * 59 + Line.GetHashCode();
                 if (Meta != null) hashCode = hashCode * 59 + Meta.GetHashCode();
-                if (MetaArray != null) hashCode = hashCode * 59 + MetaArray.GetHashCode();
+                // by the items, as Equals compares the items
+                if (MetaArray != null) foreach (var item in MetaArray) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (Name != null) hashCode = hashCode * 59 + Name.GetHashCode();
                 if (SortPaths != null) hashCode = hashCode * 59 + SortPaths.GetHashCode();
                 if (TickFont != null) hashCode = hashCode * 59 + TickFont.GetHashCode();

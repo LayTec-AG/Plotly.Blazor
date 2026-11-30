@@ -5,9 +5,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
-using System.IO;
 using System.Linq;
-using System.Runtime.Serialization.Formatters.Binary;
 using System.Text.Json.Serialization;
 
 namespace Plotly.Blazor.Traces.ChoroplethMapLib.MarkerLib
@@ -96,9 +94,11 @@ namespace Plotly.Blazor.Traces.ChoroplethMapLib.MarkerLib
             {
                 var hashCode = 41;
                 if (Color != null) hashCode = hashCode * 59 + Color.GetHashCode();
-                if (ColorArray != null) hashCode = hashCode * 59 + ColorArray.GetHashCode();
+                // by the items, as Equals compares the items
+                if (ColorArray != null) foreach (var item in ColorArray) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (Width != null) hashCode = hashCode * 59 + Width.GetHashCode();
-                if (WidthArray != null) hashCode = hashCode * 59 + WidthArray.GetHashCode();
+                // by the items, as Equals compares the items
+                if (WidthArray != null) foreach (var item in WidthArray) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 return hashCode;
             }
         }

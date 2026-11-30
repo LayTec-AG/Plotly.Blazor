@@ -5,9 +5,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
-using System.IO;
 using System.Linq;
-using System.Runtime.Serialization.Formatters.Binary;
 using System.Text.Json.Serialization;
 
 namespace Plotly.Blazor.LayoutLib.XAxisLib
@@ -173,7 +171,8 @@ namespace Plotly.Blazor.LayoutLib.XAxisLib
                 if (BgColor != null) hashCode = hashCode * 59 + BgColor.GetHashCode();
                 if (BorderColor != null) hashCode = hashCode * 59 + BorderColor.GetHashCode();
                 if (BorderWidth != null) hashCode = hashCode * 59 + BorderWidth.GetHashCode();
-                if (Buttons != null) hashCode = hashCode * 59 + Buttons.GetHashCode();
+                // by the items, as Equals compares the items
+                if (Buttons != null) foreach (var item in Buttons) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (Font != null) hashCode = hashCode * 59 + Font.GetHashCode();
                 if (Visible != null) hashCode = hashCode * 59 + Visible.GetHashCode();
                 if (X != null) hashCode = hashCode * 59 + X.GetHashCode();

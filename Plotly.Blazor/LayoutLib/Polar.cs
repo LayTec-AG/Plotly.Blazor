@@ -5,9 +5,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
-using System.IO;
 using System.Linq;
-using System.Runtime.Serialization.Formatters.Binary;
 using System.Text.Json.Serialization;
 
 namespace Plotly.Blazor.LayoutLib
@@ -144,7 +142,8 @@ namespace Plotly.Blazor.LayoutLib
                 if (GridShape != null) hashCode = hashCode * 59 + GridShape.GetHashCode();
                 if (Hole != null) hashCode = hashCode * 59 + Hole.GetHashCode();
                 if (RadialAxis != null) hashCode = hashCode * 59 + RadialAxis.GetHashCode();
-                if (Sector != null) hashCode = hashCode * 59 + Sector.GetHashCode();
+                // by the items, as Equals compares the items
+                if (Sector != null) foreach (var item in Sector) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (UiRevision != null) hashCode = hashCode * 59 + UiRevision.GetHashCode();
                 return hashCode;
             }

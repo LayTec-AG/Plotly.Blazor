@@ -5,9 +5,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
-using System.IO;
 using System.Linq;
-using System.Runtime.Serialization.Formatters.Binary;
 using System.Text.Json.Serialization;
 
 namespace Plotly.Blazor.LayoutLib.GeoLib
@@ -142,7 +140,8 @@ namespace Plotly.Blazor.LayoutLib.GeoLib
                 if (Distance != null) hashCode = hashCode * 59 + Distance.GetHashCode();
                 if (MaxScale != null) hashCode = hashCode * 59 + MaxScale.GetHashCode();
                 if (MinScale != null) hashCode = hashCode * 59 + MinScale.GetHashCode();
-                if (Parallels != null) hashCode = hashCode * 59 + Parallels.GetHashCode();
+                // by the items, as Equals compares the items
+                if (Parallels != null) foreach (var item in Parallels) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (Rotation != null) hashCode = hashCode * 59 + Rotation.GetHashCode();
                 if (Scale != null) hashCode = hashCode * 59 + Scale.GetHashCode();
                 if (Tilt != null) hashCode = hashCode * 59 + Tilt.GetHashCode();

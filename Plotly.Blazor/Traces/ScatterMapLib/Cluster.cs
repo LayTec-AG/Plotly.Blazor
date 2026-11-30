@@ -5,9 +5,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
-using System.IO;
 using System.Linq;
-using System.Runtime.Serialization.Formatters.Binary;
 using System.Text.Json.Serialization;
 
 namespace Plotly.Blazor.Traces.ScatterMapLib
@@ -167,15 +165,19 @@ namespace Plotly.Blazor.Traces.ScatterMapLib
             {
                 var hashCode = 41;
                 if (Color != null) hashCode = hashCode * 59 + Color.GetHashCode();
-                if (ColorArray != null) hashCode = hashCode * 59 + ColorArray.GetHashCode();
+                // by the items, as Equals compares the items
+                if (ColorArray != null) foreach (var item in ColorArray) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (Enabled != null) hashCode = hashCode * 59 + Enabled.GetHashCode();
                 if (MaxZoom != null) hashCode = hashCode * 59 + MaxZoom.GetHashCode();
                 if (Opacity != null) hashCode = hashCode * 59 + Opacity.GetHashCode();
-                if (OpacityArray != null) hashCode = hashCode * 59 + OpacityArray.GetHashCode();
+                // by the items, as Equals compares the items
+                if (OpacityArray != null) foreach (var item in OpacityArray) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (Size != null) hashCode = hashCode * 59 + Size.GetHashCode();
-                if (SizeArray != null) hashCode = hashCode * 59 + SizeArray.GetHashCode();
+                // by the items, as Equals compares the items
+                if (SizeArray != null) foreach (var item in SizeArray) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (Step != null) hashCode = hashCode * 59 + Step.GetHashCode();
-                if (StepArray != null) hashCode = hashCode * 59 + StepArray.GetHashCode();
+                // by the items, as Equals compares the items
+                if (StepArray != null) foreach (var item in StepArray) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 return hashCode;
             }
         }

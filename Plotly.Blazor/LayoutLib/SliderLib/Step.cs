@@ -5,9 +5,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
-using System.IO;
 using System.Linq;
-using System.Runtime.Serialization.Formatters.Binary;
 using System.Text.Json.Serialization;
 
 namespace Plotly.Blazor.LayoutLib.SliderLib
@@ -152,7 +150,8 @@ namespace Plotly.Blazor.LayoutLib.SliderLib
             unchecked // Overflow is fine, just wrap
             {
                 var hashCode = 41;
-                if (Args != null) hashCode = hashCode * 59 + Args.GetHashCode();
+                // by the items, as Equals compares the items
+                if (Args != null) foreach (var item in Args) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (Execute != null) hashCode = hashCode * 59 + Execute.GetHashCode();
                 if (Label != null) hashCode = hashCode * 59 + Label.GetHashCode();
                 if (Method != null) hashCode = hashCode * 59 + Method.GetHashCode();

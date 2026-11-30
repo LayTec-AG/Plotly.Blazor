@@ -5,9 +5,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
-using System.IO;
 using System.Linq;
-using System.Runtime.Serialization.Formatters.Binary;
 using System.Text.Json.Serialization;
 
 namespace Plotly.Blazor.LayoutLib.XAxisLib
@@ -121,7 +119,8 @@ namespace Plotly.Blazor.LayoutLib.XAxisLib
                 if (ClipMax != null) hashCode = hashCode * 59 + ClipMax.GetHashCode();
                 if (ClipMin != null) hashCode = hashCode * 59 + ClipMin.GetHashCode();
                 if (Include != null) hashCode = hashCode * 59 + Include.GetHashCode();
-                if (IncludeArray != null) hashCode = hashCode * 59 + IncludeArray.GetHashCode();
+                // by the items, as Equals compares the items
+                if (IncludeArray != null) foreach (var item in IncludeArray) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (MaxAllowed != null) hashCode = hashCode * 59 + MaxAllowed.GetHashCode();
                 if (MinAllowed != null) hashCode = hashCode * 59 + MinAllowed.GetHashCode();
                 return hashCode;

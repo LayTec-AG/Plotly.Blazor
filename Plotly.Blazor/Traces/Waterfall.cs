@@ -5,9 +5,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
-using System.IO;
 using System.Linq;
-using System.Runtime.Serialization.Formatters.Binary;
 using System.Text.Json.Serialization;
 
 namespace Plotly.Blazor.Traces
@@ -1044,19 +1042,24 @@ namespace Plotly.Blazor.Traces
                 if (ClipOnAxis != null) hashCode = hashCode * 59 + ClipOnAxis.GetHashCode();
                 if (Connector != null) hashCode = hashCode * 59 + Connector.GetHashCode();
                 if (ConstrainText != null) hashCode = hashCode * 59 + ConstrainText.GetHashCode();
-                if (CustomData != null) hashCode = hashCode * 59 + CustomData.GetHashCode();
+                // by the items, as Equals compares the items
+                if (CustomData != null) foreach (var item in CustomData) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (Decreasing != null) hashCode = hashCode * 59 + Decreasing.GetHashCode();
                 if (DX != null) hashCode = hashCode * 59 + DX.GetHashCode();
                 if (Dy != null) hashCode = hashCode * 59 + Dy.GetHashCode();
                 if (HoverInfo != null) hashCode = hashCode * 59 + HoverInfo.GetHashCode();
-                if (HoverInfoArray != null) hashCode = hashCode * 59 + HoverInfoArray.GetHashCode();
+                // by the items, as Equals compares the items
+                if (HoverInfoArray != null) foreach (var item in HoverInfoArray) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (HoverLabel != null) hashCode = hashCode * 59 + HoverLabel.GetHashCode();
                 if (HoverTemplate != null) hashCode = hashCode * 59 + HoverTemplate.GetHashCode();
-                if (HoverTemplateArray != null) hashCode = hashCode * 59 + HoverTemplateArray.GetHashCode();
+                // by the items, as Equals compares the items
+                if (HoverTemplateArray != null) foreach (var item in HoverTemplateArray) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (HoverTemplateFallback != null) hashCode = hashCode * 59 + HoverTemplateFallback.GetHashCode();
                 if (HoverText != null) hashCode = hashCode * 59 + HoverText.GetHashCode();
-                if (HoverTextArray != null) hashCode = hashCode * 59 + HoverTextArray.GetHashCode();
-                if (Ids != null) hashCode = hashCode * 59 + Ids.GetHashCode();
+                // by the items, as Equals compares the items
+                if (HoverTextArray != null) foreach (var item in HoverTextArray) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
+                // by the items, as Equals compares the items
+                if (Ids != null) foreach (var item in Ids) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (Increasing != null) hashCode = hashCode * 59 + Increasing.GetHashCode();
                 if (InsideTextAnchor != null) hashCode = hashCode * 59 + InsideTextAnchor.GetHashCode();
                 if (InsideTextFont != null) hashCode = hashCode * 59 + InsideTextFont.GetHashCode();
@@ -1065,12 +1068,15 @@ namespace Plotly.Blazor.Traces
                 if (LegendGroupTitle != null) hashCode = hashCode * 59 + LegendGroupTitle.GetHashCode();
                 if (LegendRank != null) hashCode = hashCode * 59 + LegendRank.GetHashCode();
                 if (LegendWidth != null) hashCode = hashCode * 59 + LegendWidth.GetHashCode();
-                if (Measure != null) hashCode = hashCode * 59 + Measure.GetHashCode();
+                // by the items, as Equals compares the items
+                if (Measure != null) foreach (var item in Measure) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (Meta != null) hashCode = hashCode * 59 + Meta.GetHashCode();
-                if (MetaArray != null) hashCode = hashCode * 59 + MetaArray.GetHashCode();
+                // by the items, as Equals compares the items
+                if (MetaArray != null) foreach (var item in MetaArray) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (Name != null) hashCode = hashCode * 59 + Name.GetHashCode();
                 if (Offset != null) hashCode = hashCode * 59 + Offset.GetHashCode();
-                if (OffsetArray != null) hashCode = hashCode * 59 + OffsetArray.GetHashCode();
+                // by the items, as Equals compares the items
+                if (OffsetArray != null) foreach (var item in OffsetArray) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (OffsetGroup != null) hashCode = hashCode * 59 + OffsetGroup.GetHashCode();
                 if (Opacity != null) hashCode = hashCode * 59 + Opacity.GetHashCode();
                 if (Orientation != null) hashCode = hashCode * 59 + Orientation.GetHashCode();
@@ -1078,29 +1084,35 @@ namespace Plotly.Blazor.Traces
                 if (SelectedPoints != null) hashCode = hashCode * 59 + SelectedPoints.GetHashCode();
                 if (ShowLegend != null) hashCode = hashCode * 59 + ShowLegend.GetHashCode();
                 if (Text != null) hashCode = hashCode * 59 + Text.GetHashCode();
-                if (TextArray != null) hashCode = hashCode * 59 + TextArray.GetHashCode();
+                // by the items, as Equals compares the items
+                if (TextArray != null) foreach (var item in TextArray) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (TextAngle != null) hashCode = hashCode * 59 + TextAngle.GetHashCode();
                 if (TextFont != null) hashCode = hashCode * 59 + TextFont.GetHashCode();
                 if (TextInfo != null) hashCode = hashCode * 59 + TextInfo.GetHashCode();
                 if (TextPosition != null) hashCode = hashCode * 59 + TextPosition.GetHashCode();
-                if (TextPositionArray != null) hashCode = hashCode * 59 + TextPositionArray.GetHashCode();
+                // by the items, as Equals compares the items
+                if (TextPositionArray != null) foreach (var item in TextPositionArray) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (TextTemplate != null) hashCode = hashCode * 59 + TextTemplate.GetHashCode();
-                if (TextTemplateArray != null) hashCode = hashCode * 59 + TextTemplateArray.GetHashCode();
+                // by the items, as Equals compares the items
+                if (TextTemplateArray != null) foreach (var item in TextTemplateArray) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (TextTemplateFallback != null) hashCode = hashCode * 59 + TextTemplateFallback.GetHashCode();
                 if (Totals != null) hashCode = hashCode * 59 + Totals.GetHashCode();
                 if (UId != null) hashCode = hashCode * 59 + UId.GetHashCode();
                 if (UiRevision != null) hashCode = hashCode * 59 + UiRevision.GetHashCode();
                 if (Visible != null) hashCode = hashCode * 59 + Visible.GetHashCode();
                 if (Width != null) hashCode = hashCode * 59 + Width.GetHashCode();
-                if (WidthArray != null) hashCode = hashCode * 59 + WidthArray.GetHashCode();
-                if (X != null) hashCode = hashCode * 59 + X.GetHashCode();
+                // by the items, as Equals compares the items
+                if (WidthArray != null) foreach (var item in WidthArray) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
+                // by the items, as Equals compares the items
+                if (X != null) foreach (var item in X) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (X0 != null) hashCode = hashCode * 59 + X0.GetHashCode();
                 if (XAxis != null) hashCode = hashCode * 59 + XAxis.GetHashCode();
                 if (XHoverFormat != null) hashCode = hashCode * 59 + XHoverFormat.GetHashCode();
                 if (XPeriod != null) hashCode = hashCode * 59 + XPeriod.GetHashCode();
                 if (XPeriod0 != null) hashCode = hashCode * 59 + XPeriod0.GetHashCode();
                 if (XPeriodAlignment != null) hashCode = hashCode * 59 + XPeriodAlignment.GetHashCode();
-                if (Y != null) hashCode = hashCode * 59 + Y.GetHashCode();
+                // by the items, as Equals compares the items
+                if (Y != null) foreach (var item in Y) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (Y0 != null) hashCode = hashCode * 59 + Y0.GetHashCode();
                 if (YAxis != null) hashCode = hashCode * 59 + YAxis.GetHashCode();
                 if (YHoverFormat != null) hashCode = hashCode * 59 + YHoverFormat.GetHashCode();

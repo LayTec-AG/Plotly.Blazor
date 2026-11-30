@@ -5,9 +5,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
-using System.IO;
 using System.Linq;
-using System.Runtime.Serialization.Formatters.Binary;
 using System.Text.Json.Serialization;
 
 namespace Plotly.Blazor.LayoutLib.SmithLib
@@ -362,7 +360,8 @@ namespace Plotly.Blazor.LayoutLib.SmithLib
                 if (TickPrefix != null) hashCode = hashCode * 59 + TickPrefix.GetHashCode();
                 if (Ticks != null) hashCode = hashCode * 59 + Ticks.GetHashCode();
                 if (TickSuffix != null) hashCode = hashCode * 59 + TickSuffix.GetHashCode();
-                if (TickVals != null) hashCode = hashCode * 59 + TickVals.GetHashCode();
+                // by the items, as Equals compares the items
+                if (TickVals != null) foreach (var item in TickVals) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (TickWidth != null) hashCode = hashCode * 59 + TickWidth.GetHashCode();
                 if (Visible != null) hashCode = hashCode * 59 + Visible.GetHashCode();
                 return hashCode;

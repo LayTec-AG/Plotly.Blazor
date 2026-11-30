@@ -5,9 +5,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
-using System.IO;
 using System.Linq;
-using System.Runtime.Serialization.Formatters.Binary;
 using System.Text.Json.Serialization;
 
 namespace Plotly.Blazor.Traces.IcicleLib.MarkerLib.ColorBarLib
@@ -111,7 +109,8 @@ namespace Plotly.Blazor.Traces.IcicleLib.MarkerLib.ColorBarLib
             unchecked // Overflow is fine, just wrap
             {
                 var hashCode = 41;
-                if (DTickRange != null) hashCode = hashCode * 59 + DTickRange.GetHashCode();
+                // by the items, as Equals compares the items
+                if (DTickRange != null) foreach (var item in DTickRange) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (Enabled != null) hashCode = hashCode * 59 + Enabled.GetHashCode();
                 if (Name != null) hashCode = hashCode * 59 + Name.GetHashCode();
                 if (TemplateItemName != null) hashCode = hashCode * 59 + TemplateItemName.GetHashCode();

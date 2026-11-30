@@ -5,9 +5,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
-using System.IO;
 using System.Linq;
-using System.Runtime.Serialization.Formatters.Binary;
 using System.Text.Json.Serialization;
 
 namespace Plotly.Blazor.Traces.ScatterCarpetLib
@@ -424,7 +422,8 @@ namespace Plotly.Blazor.Traces.ScatterCarpetLib
             {
                 var hashCode = 41;
                 if (Angle != null) hashCode = hashCode * 59 + Angle.GetHashCode();
-                if (AngleArray != null) hashCode = hashCode * 59 + AngleArray.GetHashCode();
+                // by the items, as Equals compares the items
+                if (AngleArray != null) foreach (var item in AngleArray) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (AngleRef != null) hashCode = hashCode * 59 + AngleRef.GetHashCode();
                 if (AutoColorScale != null) hashCode = hashCode * 59 + AutoColorScale.GetHashCode();
                 if (CAuto != null) hashCode = hashCode * 59 + CAuto.GetHashCode();
@@ -432,7 +431,8 @@ namespace Plotly.Blazor.Traces.ScatterCarpetLib
                 if (CMid != null) hashCode = hashCode * 59 + CMid.GetHashCode();
                 if (CMin != null) hashCode = hashCode * 59 + CMin.GetHashCode();
                 if (Color != null) hashCode = hashCode * 59 + Color.GetHashCode();
-                if (ColorArray != null) hashCode = hashCode * 59 + ColorArray.GetHashCode();
+                // by the items, as Equals compares the items
+                if (ColorArray != null) foreach (var item in ColorArray) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (ColorAxis != null) hashCode = hashCode * 59 + ColorAxis.GetHashCode();
                 if (ColorBar != null) hashCode = hashCode * 59 + ColorBar.GetHashCode();
                 if (ColorScale != null) hashCode = hashCode * 59 + ColorScale.GetHashCode();
@@ -440,18 +440,22 @@ namespace Plotly.Blazor.Traces.ScatterCarpetLib
                 if (Line != null) hashCode = hashCode * 59 + Line.GetHashCode();
                 if (MaxDisplayed != null) hashCode = hashCode * 59 + MaxDisplayed.GetHashCode();
                 if (Opacity != null) hashCode = hashCode * 59 + Opacity.GetHashCode();
-                if (OpacityArray != null) hashCode = hashCode * 59 + OpacityArray.GetHashCode();
+                // by the items, as Equals compares the items
+                if (OpacityArray != null) foreach (var item in OpacityArray) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (ReverseScale != null) hashCode = hashCode * 59 + ReverseScale.GetHashCode();
                 if (ShowScale != null) hashCode = hashCode * 59 + ShowScale.GetHashCode();
                 if (Size != null) hashCode = hashCode * 59 + Size.GetHashCode();
-                if (SizeArray != null) hashCode = hashCode * 59 + SizeArray.GetHashCode();
+                // by the items, as Equals compares the items
+                if (SizeArray != null) foreach (var item in SizeArray) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (SizeMin != null) hashCode = hashCode * 59 + SizeMin.GetHashCode();
                 if (SizeMode != null) hashCode = hashCode * 59 + SizeMode.GetHashCode();
                 if (SizeRef != null) hashCode = hashCode * 59 + SizeRef.GetHashCode();
                 if (Standoff != null) hashCode = hashCode * 59 + Standoff.GetHashCode();
-                if (StandoffArray != null) hashCode = hashCode * 59 + StandoffArray.GetHashCode();
+                // by the items, as Equals compares the items
+                if (StandoffArray != null) foreach (var item in StandoffArray) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (Symbol != null) hashCode = hashCode * 59 + Symbol.GetHashCode();
-                if (SymbolArray != null) hashCode = hashCode * 59 + SymbolArray.GetHashCode();
+                // by the items, as Equals compares the items
+                if (SymbolArray != null) foreach (var item in SymbolArray) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 return hashCode;
             }
         }

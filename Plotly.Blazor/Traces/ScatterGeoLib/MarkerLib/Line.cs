@@ -5,9 +5,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
-using System.IO;
 using System.Linq;
-using System.Runtime.Serialization.Formatters.Binary;
 using System.Text.Json.Serialization;
 
 namespace Plotly.Blazor.Traces.ScatterGeoLib.MarkerLib
@@ -247,14 +245,17 @@ namespace Plotly.Blazor.Traces.ScatterGeoLib.MarkerLib
                 if (CMid != null) hashCode = hashCode * 59 + CMid.GetHashCode();
                 if (CMin != null) hashCode = hashCode * 59 + CMin.GetHashCode();
                 if (Color != null) hashCode = hashCode * 59 + Color.GetHashCode();
-                if (ColorArray != null) hashCode = hashCode * 59 + ColorArray.GetHashCode();
+                // by the items, as Equals compares the items
+                if (ColorArray != null) foreach (var item in ColorArray) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (ColorAxis != null) hashCode = hashCode * 59 + ColorAxis.GetHashCode();
                 if (ColorScale != null) hashCode = hashCode * 59 + ColorScale.GetHashCode();
                 if (Dash != null) hashCode = hashCode * 59 + Dash.GetHashCode();
-                if (DashArray != null) hashCode = hashCode * 59 + DashArray.GetHashCode();
+                // by the items, as Equals compares the items
+                if (DashArray != null) foreach (var item in DashArray) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (ReverseScale != null) hashCode = hashCode * 59 + ReverseScale.GetHashCode();
                 if (Width != null) hashCode = hashCode * 59 + Width.GetHashCode();
-                if (WidthArray != null) hashCode = hashCode * 59 + WidthArray.GetHashCode();
+                // by the items, as Equals compares the items
+                if (WidthArray != null) foreach (var item in WidthArray) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 return hashCode;
             }
         }

@@ -5,9 +5,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
-using System.IO;
 using System.Linq;
-using System.Runtime.Serialization.Formatters.Binary;
 using System.Text.Json.Serialization;
 
 namespace Plotly.Blazor.Traces.FunnelAreaLib
@@ -76,7 +74,8 @@ namespace Plotly.Blazor.Traces.FunnelAreaLib
             unchecked // Overflow is fine, just wrap
             {
                 var hashCode = 41;
-                if (Colors != null) hashCode = hashCode * 59 + Colors.GetHashCode();
+                // by the items, as Equals compares the items
+                if (Colors != null) foreach (var item in Colors) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (Line != null) hashCode = hashCode * 59 + Line.GetHashCode();
                 if (Pattern != null) hashCode = hashCode * 59 + Pattern.GetHashCode();
                 return hashCode;

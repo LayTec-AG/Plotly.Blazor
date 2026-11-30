@@ -3,9 +3,9 @@
 */
 
 using System;
+using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
-using System.IO;
-using System.Runtime.Serialization.Formatters.Binary;
+using System.Linq;
 using System.Text.Json.Serialization;
 
 namespace Plotly.Blazor
@@ -14,6 +14,7 @@ namespace Plotly.Blazor
     ///     The Frames class.
     /// </summary>
     [System.CodeDom.Compiler.GeneratedCode("Plotly.Blazor.Generator", null)]
+    [JsonConverter(typeof(PlotlyConverter))]
     [Serializable]
     public class Frames : IEquatable<Frames>
     {
@@ -31,6 +32,14 @@ namespace Plotly.Blazor
         /// </summary>
         [JsonPropertyName(@"data")]
         public ITrace Data { get; set;} 
+
+        /// <summary>
+        ///     A list of traces this frame modifies. The format is identical to the normal
+        ///     trace definition.
+        /// </summary>
+        [JsonPropertyName(@"data")]
+        [Array]
+        public IList<ITrace> DataArray { get; set;} 
 
         /// <summary>
         ///     An identifier that specifies the group to which the frame belongs, used
@@ -85,6 +94,11 @@ namespace Plotly.Blazor
                     Data.Equals(other.Data)
                 ) && 
                 (
+                    Equals(DataArray, other.DataArray) ||
+                    DataArray != null && other.DataArray != null &&
+                    DataArray.SequenceEqual(other.DataArray)
+                ) &&
+                (
                     Group == other.Group ||
                     Group != null &&
                     Group.Equals(other.Group)
@@ -114,6 +128,8 @@ namespace Plotly.Blazor
                 var hashCode = 41;
                 if (BaseFrame != null) hashCode = hashCode * 59 + BaseFrame.GetHashCode();
                 if (Data != null) hashCode = hashCode * 59 + Data.GetHashCode();
+                // by the items, as Equals compares the items
+                if (DataArray != null) foreach (var item in DataArray) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (Group != null) hashCode = hashCode * 59 + Group.GetHashCode();
                 if (Layout != null) hashCode = hashCode * 59 + Layout.GetHashCode();
                 if (Name != null) hashCode = hashCode * 59 + Name.GetHashCode();

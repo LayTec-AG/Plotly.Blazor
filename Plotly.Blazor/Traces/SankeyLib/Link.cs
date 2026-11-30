@@ -5,9 +5,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
-using System.IO;
 using System.Linq;
-using System.Runtime.Serialization.Formatters.Binary;
 using System.Text.Json.Serialization;
 
 namespace Plotly.Blazor.Traces.SankeyLib
@@ -310,22 +308,31 @@ namespace Plotly.Blazor.Traces.SankeyLib
                 var hashCode = 41;
                 if (ArrowLen != null) hashCode = hashCode * 59 + ArrowLen.GetHashCode();
                 if (Color != null) hashCode = hashCode * 59 + Color.GetHashCode();
-                if (ColorArray != null) hashCode = hashCode * 59 + ColorArray.GetHashCode();
-                if (ColorScales != null) hashCode = hashCode * 59 + ColorScales.GetHashCode();
-                if (CustomData != null) hashCode = hashCode * 59 + CustomData.GetHashCode();
+                // by the items, as Equals compares the items
+                if (ColorArray != null) foreach (var item in ColorArray) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
+                // by the items, as Equals compares the items
+                if (ColorScales != null) foreach (var item in ColorScales) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
+                // by the items, as Equals compares the items
+                if (CustomData != null) foreach (var item in CustomData) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (HoverColor != null) hashCode = hashCode * 59 + HoverColor.GetHashCode();
-                if (HoverColorArray != null) hashCode = hashCode * 59 + HoverColorArray.GetHashCode();
+                // by the items, as Equals compares the items
+                if (HoverColorArray != null) foreach (var item in HoverColorArray) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (HoverInfo != null) hashCode = hashCode * 59 + HoverInfo.GetHashCode();
                 if (HoverLabel != null) hashCode = hashCode * 59 + HoverLabel.GetHashCode();
                 if (HoverTemplate != null) hashCode = hashCode * 59 + HoverTemplate.GetHashCode();
-                if (HoverTemplateArray != null) hashCode = hashCode * 59 + HoverTemplateArray.GetHashCode();
+                // by the items, as Equals compares the items
+                if (HoverTemplateArray != null) foreach (var item in HoverTemplateArray) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (HoverTemplateFallback != null) hashCode = hashCode * 59 + HoverTemplateFallback.GetHashCode();
-                if (Label != null) hashCode = hashCode * 59 + Label.GetHashCode();
+                // by the items, as Equals compares the items
+                if (Label != null) foreach (var item in Label) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (Line != null) hashCode = hashCode * 59 + Line.GetHashCode();
                 if (Sort != null) hashCode = hashCode * 59 + Sort.GetHashCode();
-                if (Source != null) hashCode = hashCode * 59 + Source.GetHashCode();
-                if (Target != null) hashCode = hashCode * 59 + Target.GetHashCode();
-                if (Value != null) hashCode = hashCode * 59 + Value.GetHashCode();
+                // by the items, as Equals compares the items
+                if (Source != null) foreach (var item in Source) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
+                // by the items, as Equals compares the items
+                if (Target != null) foreach (var item in Target) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
+                // by the items, as Equals compares the items
+                if (Value != null) foreach (var item in Value) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 return hashCode;
             }
         }

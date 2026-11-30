@@ -5,9 +5,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
-using System.IO;
 using System.Linq;
-using System.Runtime.Serialization.Formatters.Binary;
 using System.Text.Json.Serialization;
 
 namespace Plotly.Blazor.LayoutLib
@@ -182,12 +180,14 @@ namespace Plotly.Blazor.LayoutLib
                 var hashCode = 41;
                 if (ActiveColor != null) hashCode = hashCode * 59 + ActiveColor.GetHashCode();
                 if (Add != null) hashCode = hashCode * 59 + Add.GetHashCode();
-                if (AddArray != null) hashCode = hashCode * 59 + AddArray.GetHashCode();
+                // by the items, as Equals compares the items
+                if (AddArray != null) foreach (var item in AddArray) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (BgColor != null) hashCode = hashCode * 59 + BgColor.GetHashCode();
                 if (Color != null) hashCode = hashCode * 59 + Color.GetHashCode();
                 if (Orientation != null) hashCode = hashCode * 59 + Orientation.GetHashCode();
                 if (Remove != null) hashCode = hashCode * 59 + Remove.GetHashCode();
-                if (RemoveArray != null) hashCode = hashCode * 59 + RemoveArray.GetHashCode();
+                // by the items, as Equals compares the items
+                if (RemoveArray != null) foreach (var item in RemoveArray) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (UiRevision != null) hashCode = hashCode * 59 + UiRevision.GetHashCode();
                 return hashCode;
             }

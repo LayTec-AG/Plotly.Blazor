@@ -5,9 +5,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
-using System.IO;
 using System.Linq;
-using System.Runtime.Serialization.Formatters.Binary;
 using System.Text.Json.Serialization;
 
 namespace Plotly.Blazor.Traces.Scatter3DLib
@@ -328,7 +326,8 @@ namespace Plotly.Blazor.Traces.Scatter3DLib
                 if (CMid != null) hashCode = hashCode * 59 + CMid.GetHashCode();
                 if (CMin != null) hashCode = hashCode * 59 + CMin.GetHashCode();
                 if (Color != null) hashCode = hashCode * 59 + Color.GetHashCode();
-                if (ColorArray != null) hashCode = hashCode * 59 + ColorArray.GetHashCode();
+                // by the items, as Equals compares the items
+                if (ColorArray != null) foreach (var item in ColorArray) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (ColorAxis != null) hashCode = hashCode * 59 + ColorAxis.GetHashCode();
                 if (ColorBar != null) hashCode = hashCode * 59 + ColorBar.GetHashCode();
                 if (ColorScale != null) hashCode = hashCode * 59 + ColorScale.GetHashCode();
@@ -337,12 +336,14 @@ namespace Plotly.Blazor.Traces.Scatter3DLib
                 if (ReverseScale != null) hashCode = hashCode * 59 + ReverseScale.GetHashCode();
                 if (ShowScale != null) hashCode = hashCode * 59 + ShowScale.GetHashCode();
                 if (Size != null) hashCode = hashCode * 59 + Size.GetHashCode();
-                if (SizeArray != null) hashCode = hashCode * 59 + SizeArray.GetHashCode();
+                // by the items, as Equals compares the items
+                if (SizeArray != null) foreach (var item in SizeArray) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (SizeMin != null) hashCode = hashCode * 59 + SizeMin.GetHashCode();
                 if (SizeMode != null) hashCode = hashCode * 59 + SizeMode.GetHashCode();
                 if (SizeRef != null) hashCode = hashCode * 59 + SizeRef.GetHashCode();
                 if (Symbol != null) hashCode = hashCode * 59 + Symbol.GetHashCode();
-                if (SymbolArray != null) hashCode = hashCode * 59 + SymbolArray.GetHashCode();
+                // by the items, as Equals compares the items
+                if (SymbolArray != null) foreach (var item in SymbolArray) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 return hashCode;
             }
         }

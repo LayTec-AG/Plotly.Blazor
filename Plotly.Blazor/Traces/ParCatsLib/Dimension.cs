@@ -5,9 +5,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
-using System.IO;
 using System.Linq;
-using System.Runtime.Serialization.Formatters.Binary;
 using System.Text.Json.Serialization;
 
 namespace Plotly.Blazor.Traces.ParCatsLib
@@ -134,12 +132,15 @@ namespace Plotly.Blazor.Traces.ParCatsLib
             unchecked // Overflow is fine, just wrap
             {
                 var hashCode = 41;
-                if (CategoryArray != null) hashCode = hashCode * 59 + CategoryArray.GetHashCode();
+                // by the items, as Equals compares the items
+                if (CategoryArray != null) foreach (var item in CategoryArray) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (CategoryOrder != null) hashCode = hashCode * 59 + CategoryOrder.GetHashCode();
                 if (DisplayIndex != null) hashCode = hashCode * 59 + DisplayIndex.GetHashCode();
                 if (Label != null) hashCode = hashCode * 59 + Label.GetHashCode();
-                if (TickText != null) hashCode = hashCode * 59 + TickText.GetHashCode();
-                if (Values != null) hashCode = hashCode * 59 + Values.GetHashCode();
+                // by the items, as Equals compares the items
+                if (TickText != null) foreach (var item in TickText) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
+                // by the items, as Equals compares the items
+                if (Values != null) foreach (var item in Values) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (Visible != null) hashCode = hashCode * 59 + Visible.GetHashCode();
                 return hashCode;
             }

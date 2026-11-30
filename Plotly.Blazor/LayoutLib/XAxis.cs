@@ -5,9 +5,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
-using System.IO;
 using System.Linq;
-using System.Runtime.Serialization.Formatters.Binary;
 using System.Text.Json.Serialization;
 
 namespace Plotly.Blazor.LayoutLib
@@ -1316,17 +1314,20 @@ namespace Plotly.Blazor.LayoutLib
                 if (AutoMargin != null) hashCode = hashCode * 59 + AutoMargin.GetHashCode();
                 if (AutoRange != null) hashCode = hashCode * 59 + AutoRange.GetHashCode();
                 if (AutoRangeOptions != null) hashCode = hashCode * 59 + AutoRangeOptions.GetHashCode();
-                if (AutoTickAngles != null) hashCode = hashCode * 59 + AutoTickAngles.GetHashCode();
+                // by the items, as Equals compares the items
+                if (AutoTickAngles != null) foreach (var item in AutoTickAngles) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (AutoTypeNumbers != null) hashCode = hashCode * 59 + AutoTypeNumbers.GetHashCode();
                 if (Calendar != null) hashCode = hashCode * 59 + Calendar.GetHashCode();
-                if (CategoryArray != null) hashCode = hashCode * 59 + CategoryArray.GetHashCode();
+                // by the items, as Equals compares the items
+                if (CategoryArray != null) foreach (var item in CategoryArray) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (CategoryOrder != null) hashCode = hashCode * 59 + CategoryOrder.GetHashCode();
                 if (Color != null) hashCode = hashCode * 59 + Color.GetHashCode();
                 if (Constrain != null) hashCode = hashCode * 59 + Constrain.GetHashCode();
                 if (ConstrainToward != null) hashCode = hashCode * 59 + ConstrainToward.GetHashCode();
                 if (DividerColor != null) hashCode = hashCode * 59 + DividerColor.GetHashCode();
                 if (DividerWidth != null) hashCode = hashCode * 59 + DividerWidth.GetHashCode();
-                if (Domain != null) hashCode = hashCode * 59 + Domain.GetHashCode();
+                // by the items, as Equals compares the items
+                if (Domain != null) foreach (var item in Domain) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (DomainPad != null) hashCode = hashCode * 59 + DomainPad.GetHashCode();
                 if (DTick != null) hashCode = hashCode * 59 + DTick.GetHashCode();
                 if (ExponentFormat != null) hashCode = hashCode * 59 + ExponentFormat.GetHashCode();
@@ -1335,7 +1336,8 @@ namespace Plotly.Blazor.LayoutLib
                 if (GridDash != null) hashCode = hashCode * 59 + GridDash.GetHashCode();
                 if (GridWidth != null) hashCode = hashCode * 59 + GridWidth.GetHashCode();
                 if (HoverFormat != null) hashCode = hashCode * 59 + HoverFormat.GetHashCode();
-                if (InsideRange != null) hashCode = hashCode * 59 + InsideRange.GetHashCode();
+                // by the items, as Equals compares the items
+                if (InsideRange != null) foreach (var item in InsideRange) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (LabelAlias != null) hashCode = hashCode * 59 + LabelAlias.GetHashCode();
                 if (Layer != null) hashCode = hashCode * 59 + Layer.GetHashCode();
                 if (LineColor != null) hashCode = hashCode * 59 + LineColor.GetHashCode();
@@ -1351,8 +1353,10 @@ namespace Plotly.Blazor.LayoutLib
                 if (NTicks != null) hashCode = hashCode * 59 + NTicks.GetHashCode();
                 if (Overlaying != null) hashCode = hashCode * 59 + Overlaying.GetHashCode();
                 if (Position != null) hashCode = hashCode * 59 + Position.GetHashCode();
-                if (Range != null) hashCode = hashCode * 59 + Range.GetHashCode();
-                if (RangeBreaks != null) hashCode = hashCode * 59 + RangeBreaks.GetHashCode();
+                // by the items, as Equals compares the items
+                if (Range != null) foreach (var item in Range) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
+                // by the items, as Equals compares the items
+                if (RangeBreaks != null) foreach (var item in RangeBreaks) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (RangeMode != null) hashCode = hashCode * 59 + RangeMode.GetHashCode();
                 if (RangeSelector != null) hashCode = hashCode * 59 + RangeSelector.GetHashCode();
                 if (RangeSlider != null) hashCode = hashCode * 59 + RangeSlider.GetHashCode();
@@ -1378,9 +1382,11 @@ namespace Plotly.Blazor.LayoutLib
                 if (TickColor != null) hashCode = hashCode * 59 + TickColor.GetHashCode();
                 if (TickFont != null) hashCode = hashCode * 59 + TickFont.GetHashCode();
                 if (TickFormat != null) hashCode = hashCode * 59 + TickFormat.GetHashCode();
-                if (TickFormatStops != null) hashCode = hashCode * 59 + TickFormatStops.GetHashCode();
+                // by the items, as Equals compares the items
+                if (TickFormatStops != null) foreach (var item in TickFormatStops) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (TickLabelIndex != null) hashCode = hashCode * 59 + TickLabelIndex.GetHashCode();
-                if (TickLabelIndexArray != null) hashCode = hashCode * 59 + TickLabelIndexArray.GetHashCode();
+                // by the items, as Equals compares the items
+                if (TickLabelIndexArray != null) foreach (var item in TickLabelIndexArray) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (TickLabelMode != null) hashCode = hashCode * 59 + TickLabelMode.GetHashCode();
                 if (TickLabelOverflow != null) hashCode = hashCode * 59 + TickLabelOverflow.GetHashCode();
                 if (TickLabelPosition != null) hashCode = hashCode * 59 + TickLabelPosition.GetHashCode();
@@ -1393,8 +1399,10 @@ namespace Plotly.Blazor.LayoutLib
                 if (Ticks != null) hashCode = hashCode * 59 + Ticks.GetHashCode();
                 if (TickSon != null) hashCode = hashCode * 59 + TickSon.GetHashCode();
                 if (TickSuffix != null) hashCode = hashCode * 59 + TickSuffix.GetHashCode();
-                if (TickText != null) hashCode = hashCode * 59 + TickText.GetHashCode();
-                if (TickVals != null) hashCode = hashCode * 59 + TickVals.GetHashCode();
+                // by the items, as Equals compares the items
+                if (TickText != null) foreach (var item in TickText) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
+                // by the items, as Equals compares the items
+                if (TickVals != null) foreach (var item in TickVals) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (TickWidth != null) hashCode = hashCode * 59 + TickWidth.GetHashCode();
                 if (Title != null) hashCode = hashCode * 59 + Title.GetHashCode();
                 if (Type != null) hashCode = hashCode * 59 + Type.GetHashCode();

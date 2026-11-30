@@ -5,9 +5,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
-using System.IO;
 using System.Linq;
-using System.Runtime.Serialization.Formatters.Binary;
 using System.Text.Json.Serialization;
 
 namespace Plotly.Blazor.Traces.TableLib
@@ -189,17 +187,22 @@ namespace Plotly.Blazor.Traces.TableLib
             {
                 var hashCode = 41;
                 if (Align != null) hashCode = hashCode * 59 + Align.GetHashCode();
-                if (AlignArray != null) hashCode = hashCode * 59 + AlignArray.GetHashCode();
+                // by the items, as Equals compares the items
+                if (AlignArray != null) foreach (var item in AlignArray) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (Fill != null) hashCode = hashCode * 59 + Fill.GetHashCode();
                 if (Font != null) hashCode = hashCode * 59 + Font.GetHashCode();
-                if (Format != null) hashCode = hashCode * 59 + Format.GetHashCode();
+                // by the items, as Equals compares the items
+                if (Format != null) foreach (var item in Format) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (Height != null) hashCode = hashCode * 59 + Height.GetHashCode();
                 if (Line != null) hashCode = hashCode * 59 + Line.GetHashCode();
                 if (Prefix != null) hashCode = hashCode * 59 + Prefix.GetHashCode();
-                if (PrefixArray != null) hashCode = hashCode * 59 + PrefixArray.GetHashCode();
+                // by the items, as Equals compares the items
+                if (PrefixArray != null) foreach (var item in PrefixArray) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (Suffix != null) hashCode = hashCode * 59 + Suffix.GetHashCode();
-                if (SuffixArray != null) hashCode = hashCode * 59 + SuffixArray.GetHashCode();
-                if (Values != null) hashCode = hashCode * 59 + Values.GetHashCode();
+                // by the items, as Equals compares the items
+                if (SuffixArray != null) foreach (var item in SuffixArray) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
+                // by the items, as Equals compares the items
+                if (Values != null) foreach (var item in Values) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 return hashCode;
             }
         }

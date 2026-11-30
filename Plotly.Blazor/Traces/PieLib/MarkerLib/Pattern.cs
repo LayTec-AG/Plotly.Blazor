@@ -5,9 +5,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
-using System.IO;
 using System.Linq;
-using System.Runtime.Serialization.Formatters.Binary;
 using System.Text.Json.Serialization;
 
 namespace Plotly.Blazor.Traces.PieLib.MarkerLib
@@ -230,19 +228,25 @@ namespace Plotly.Blazor.Traces.PieLib.MarkerLib
             {
                 var hashCode = 41;
                 if (BgColor != null) hashCode = hashCode * 59 + BgColor.GetHashCode();
-                if (BgColorArray != null) hashCode = hashCode * 59 + BgColorArray.GetHashCode();
+                // by the items, as Equals compares the items
+                if (BgColorArray != null) foreach (var item in BgColorArray) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (FgColor != null) hashCode = hashCode * 59 + FgColor.GetHashCode();
-                if (FgColorArray != null) hashCode = hashCode * 59 + FgColorArray.GetHashCode();
+                // by the items, as Equals compares the items
+                if (FgColorArray != null) foreach (var item in FgColorArray) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (FgOpacity != null) hashCode = hashCode * 59 + FgOpacity.GetHashCode();
                 if (FillMode != null) hashCode = hashCode * 59 + FillMode.GetHashCode();
                 if (Path != null) hashCode = hashCode * 59 + Path.GetHashCode();
-                if (PathArray != null) hashCode = hashCode * 59 + PathArray.GetHashCode();
+                // by the items, as Equals compares the items
+                if (PathArray != null) foreach (var item in PathArray) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (Shape != null) hashCode = hashCode * 59 + Shape.GetHashCode();
-                if (ShapeArray != null) hashCode = hashCode * 59 + ShapeArray.GetHashCode();
+                // by the items, as Equals compares the items
+                if (ShapeArray != null) foreach (var item in ShapeArray) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (Size != null) hashCode = hashCode * 59 + Size.GetHashCode();
-                if (SizeArray != null) hashCode = hashCode * 59 + SizeArray.GetHashCode();
+                // by the items, as Equals compares the items
+                if (SizeArray != null) foreach (var item in SizeArray) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (Solidity != null) hashCode = hashCode * 59 + Solidity.GetHashCode();
-                if (SolidityArray != null) hashCode = hashCode * 59 + SolidityArray.GetHashCode();
+                // by the items, as Equals compares the items
+                if (SolidityArray != null) foreach (var item in SolidityArray) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 return hashCode;
             }
         }

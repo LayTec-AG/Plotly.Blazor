@@ -5,9 +5,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
-using System.IO;
 using System.Linq;
-using System.Runtime.Serialization.Formatters.Binary;
 using System.Text.Json.Serialization;
 
 namespace Plotly.Blazor.Traces.SunburstLib
@@ -223,7 +221,8 @@ namespace Plotly.Blazor.Traces.SunburstLib
                 if (CMin != null) hashCode = hashCode * 59 + CMin.GetHashCode();
                 if (ColorAxis != null) hashCode = hashCode * 59 + ColorAxis.GetHashCode();
                 if (ColorBar != null) hashCode = hashCode * 59 + ColorBar.GetHashCode();
-                if (Colors != null) hashCode = hashCode * 59 + Colors.GetHashCode();
+                // by the items, as Equals compares the items
+                if (Colors != null) foreach (var item in Colors) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (ColorScale != null) hashCode = hashCode * 59 + ColorScale.GetHashCode();
                 if (Line != null) hashCode = hashCode * 59 + Line.GetHashCode();
                 if (Pattern != null) hashCode = hashCode * 59 + Pattern.GetHashCode();

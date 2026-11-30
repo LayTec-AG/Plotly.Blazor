@@ -5,9 +5,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
-using System.IO;
 using System.Linq;
-using System.Runtime.Serialization.Formatters.Binary;
 using System.Text.Json.Serialization;
 
 namespace Plotly.Blazor.Traces.IsoSurfaceLib.SlicesLib
@@ -80,7 +78,8 @@ namespace Plotly.Blazor.Traces.IsoSurfaceLib.SlicesLib
             {
                 var hashCode = 41;
                 if (Fill != null) hashCode = hashCode * 59 + Fill.GetHashCode();
-                if (Locations != null) hashCode = hashCode * 59 + Locations.GetHashCode();
+                // by the items, as Equals compares the items
+                if (Locations != null) foreach (var item in Locations) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (Show != null) hashCode = hashCode * 59 + Show.GetHashCode();
                 return hashCode;
             }

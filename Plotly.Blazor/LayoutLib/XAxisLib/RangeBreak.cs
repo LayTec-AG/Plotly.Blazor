@@ -5,9 +5,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
-using System.IO;
 using System.Linq;
-using System.Runtime.Serialization.Formatters.Binary;
 using System.Text.Json.Serialization;
 
 namespace Plotly.Blazor.LayoutLib.XAxisLib
@@ -142,13 +140,15 @@ namespace Plotly.Blazor.LayoutLib.XAxisLib
             unchecked // Overflow is fine, just wrap
             {
                 var hashCode = 41;
-                if (Bounds != null) hashCode = hashCode * 59 + Bounds.GetHashCode();
+                // by the items, as Equals compares the items
+                if (Bounds != null) foreach (var item in Bounds) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (DValue != null) hashCode = hashCode * 59 + DValue.GetHashCode();
                 if (Enabled != null) hashCode = hashCode * 59 + Enabled.GetHashCode();
                 if (Name != null) hashCode = hashCode * 59 + Name.GetHashCode();
                 if (Pattern != null) hashCode = hashCode * 59 + Pattern.GetHashCode();
                 if (TemplateItemName != null) hashCode = hashCode * 59 + TemplateItemName.GetHashCode();
-                if (Values != null) hashCode = hashCode * 59 + Values.GetHashCode();
+                // by the items, as Equals compares the items
+                if (Values != null) foreach (var item in Values) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 return hashCode;
             }
         }

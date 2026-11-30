@@ -5,9 +5,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
-using System.IO;
 using System.Linq;
-using System.Runtime.Serialization.Formatters.Binary;
 using System.Text.Json.Serialization;
 
 namespace Plotly.Blazor.Traces.VolumeLib
@@ -169,14 +167,18 @@ namespace Plotly.Blazor.Traces.VolumeLib
             {
                 var hashCode = 41;
                 if (Align != null) hashCode = hashCode * 59 + Align.GetHashCode();
-                if (AlignArray != null) hashCode = hashCode * 59 + AlignArray.GetHashCode();
+                // by the items, as Equals compares the items
+                if (AlignArray != null) foreach (var item in AlignArray) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (BgColor != null) hashCode = hashCode * 59 + BgColor.GetHashCode();
-                if (BgColorArray != null) hashCode = hashCode * 59 + BgColorArray.GetHashCode();
+                // by the items, as Equals compares the items
+                if (BgColorArray != null) foreach (var item in BgColorArray) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (BorderColor != null) hashCode = hashCode * 59 + BorderColor.GetHashCode();
-                if (BorderColorArray != null) hashCode = hashCode * 59 + BorderColorArray.GetHashCode();
+                // by the items, as Equals compares the items
+                if (BorderColorArray != null) foreach (var item in BorderColorArray) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (Font != null) hashCode = hashCode * 59 + Font.GetHashCode();
                 if (NameLength != null) hashCode = hashCode * 59 + NameLength.GetHashCode();
-                if (NameLengthArray != null) hashCode = hashCode * 59 + NameLengthArray.GetHashCode();
+                // by the items, as Equals compares the items
+                if (NameLengthArray != null) foreach (var item in NameLengthArray) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (ShowArrow != null) hashCode = hashCode * 59 + ShowArrow.GetHashCode();
                 return hashCode;
             }

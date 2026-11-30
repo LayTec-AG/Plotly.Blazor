@@ -5,9 +5,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
-using System.IO;
 using System.Linq;
-using System.Runtime.Serialization.Formatters.Binary;
 using System.Text.Json.Serialization;
 
 namespace Plotly.Blazor.LayoutLib
@@ -586,7 +584,8 @@ namespace Plotly.Blazor.LayoutLib
                 if (X1Shift != null) hashCode = hashCode * 59 + X1Shift.GetHashCode();
                 if (XAnchor != null) hashCode = hashCode * 59 + XAnchor.GetHashCode();
                 if (XRef != null) hashCode = hashCode * 59 + XRef.GetHashCode();
-                if (XRefArray != null) hashCode = hashCode * 59 + XRefArray.GetHashCode();
+                // by the items, as Equals compares the items
+                if (XRefArray != null) foreach (var item in XRefArray) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (XSizeMode != null) hashCode = hashCode * 59 + XSizeMode.GetHashCode();
                 if (Y0 != null) hashCode = hashCode * 59 + Y0.GetHashCode();
                 if (Y0Shift != null) hashCode = hashCode * 59 + Y0Shift.GetHashCode();
@@ -594,7 +593,8 @@ namespace Plotly.Blazor.LayoutLib
                 if (Y1Shift != null) hashCode = hashCode * 59 + Y1Shift.GetHashCode();
                 if (YAnchor != null) hashCode = hashCode * 59 + YAnchor.GetHashCode();
                 if (YRef != null) hashCode = hashCode * 59 + YRef.GetHashCode();
-                if (YRefArray != null) hashCode = hashCode * 59 + YRefArray.GetHashCode();
+                // by the items, as Equals compares the items
+                if (YRefArray != null) foreach (var item in YRefArray) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (YSizeMode != null) hashCode = hashCode * 59 + YSizeMode.GetHashCode();
                 return hashCode;
             }

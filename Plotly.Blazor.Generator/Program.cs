@@ -494,7 +494,8 @@ namespace Plotly.Blazor.Generator
             };
             propertyList.Add(property);
 
-            if (!pair.Value.ArrayOk)
+            // a frame changes one trace (Data) or several (DataArray), as plotly.js takes a list of trace updates
+            if (!pair.Value.ArrayOk && pair.Key != "data")
             {
                 return propertyList;
             }

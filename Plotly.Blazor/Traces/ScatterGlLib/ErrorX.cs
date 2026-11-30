@@ -5,9 +5,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
-using System.IO;
 using System.Linq;
-using System.Runtime.Serialization.Formatters.Binary;
 using System.Text.Json.Serialization;
 
 namespace Plotly.Blazor.Traces.ScatterGlLib
@@ -199,8 +197,10 @@ namespace Plotly.Blazor.Traces.ScatterGlLib
             unchecked // Overflow is fine, just wrap
             {
                 var hashCode = 41;
-                if (Array != null) hashCode = hashCode * 59 + Array.GetHashCode();
-                if (ArrayMinus != null) hashCode = hashCode * 59 + ArrayMinus.GetHashCode();
+                // by the items, as Equals compares the items
+                if (Array != null) foreach (var item in Array) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
+                // by the items, as Equals compares the items
+                if (ArrayMinus != null) foreach (var item in ArrayMinus) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (Color != null) hashCode = hashCode * 59 + Color.GetHashCode();
                 if (CopyYStyle != null) hashCode = hashCode * 59 + CopyYStyle.GetHashCode();
                 if (Symmetric != null) hashCode = hashCode * 59 + Symmetric.GetHashCode();

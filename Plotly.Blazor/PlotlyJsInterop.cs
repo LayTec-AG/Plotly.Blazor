@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.Json;
@@ -21,8 +21,8 @@ namespace Plotly.Blazor;
 public class PlotlyJsInterop(IJSRuntime jsRuntime, PlotlyChart chart, bool useBasicVersion) : IAsyncDisposable, IDisposable
 {
     private const string InteropPath = "./_content/Plotly.Blazor/plotly-interop-7.2.0.js";
-    private const string PlotlyPath = "./_content/Plotly.Blazor/plotly-3.7.0.min.js";
-    private const string PlotlyBasicPath = "./_content/Plotly.Blazor/plotly-basic-3.7.0.min.js";
+    private const string PlotlyPath = "./_content/Plotly.Blazor/plotly-4.3.1.min.js";
+    private const string PlotlyBasicPath = "./_content/Plotly.Blazor/plotly-basic-4.3.1.min.js";
 
     private readonly DotNetObjectReference<PlotlyChart> dotNetObj = DotNetObjectReference.Create(chart);
     private readonly Lazy<Task<IJSObjectReference>> moduleTask = new(LoadModulesAsync(jsRuntime, useBasicVersion));
@@ -38,7 +38,11 @@ public class PlotlyJsInterop(IJSRuntime jsRuntime, PlotlyChart chart, bool useBa
         return jsObject;
     }
 
-    internal static readonly JsonSerializerOptions SerializerOptions = new()
+    /// <summary>
+    ///     The options every chart payload is written with. Public so that callers which hand a figure to
+    ///     plotly.js themselves produce the same wire format as <see cref="PlotlyChart"/>.
+    /// </summary>
+    public static readonly JsonSerializerOptions SerializerOptions = new()
     {
         PropertyNamingPolicy = null,
         DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull,
@@ -47,8 +51,36 @@ public class PlotlyJsInterop(IJSRuntime jsRuntime, PlotlyChart chart, bool useBa
             new PolymorphicConverter<ITrace>(),
             new DateTimeConverter(),
             new DateTimeOffsetConverter()
+#if PLOTLY_OPT5_BINARY_DATA
+            ,
+            // Homogeneous numeric data arrays go out as plotly's typed array spec. Anything else, including
+            // a single string or null in the list, falls back to the text form. See BinaryDataConverter.
+            new BinaryDataConverter()
+#endif
         }
     };
+
+    // NOTE ON ExtendTraces / PrependTraces, and why they deliberately bypass everything above.
+    //
+    // Those four methods hand their arrays straight to InvokeVoidAsync, so Blazor serializes them with its
+    // own options and none of the library's converters see them. That looks like an oversight and it is
+    // tempting to route them through PrepareJsInterop for consistency. It was tried and reverted, for two
+    // reasons found in the shipped plotly.js 4.3.1:
+    //
+    // 1. Plotly.extendTraces cannot accept the typed array spec. Its validation requires
+    //    isArrayOrTypedArray(insertValue) and never calls decodeTypedArraySpec, so a {dtype, bdata} object
+    //    throws "attribute: x index: 0 must be an array". The spec is only decoded during attribute coercion,
+    //    which extendTraces does not go through.
+    // 2. Even a decoded array would fail: extendTraces additionally requires
+    //    target.constructor === insert.constructor, so a Float64Array cannot be appended to a plain Array.
+    //
+    // Without the binary encoding there is nothing left to gain here either - the direct hand-off is already
+    // a single serialization pass, whereas going through PrepareJsInterop would write the payload twice.
+    //
+    // This matters more than it looks: PlotlyChart.ExtendTrace is the streaming path, so a live chart sends
+    // all of its points through here while React only runs on user actions. Making the binary encoding reach
+    // this path would need a change in plotly-interop-*.js - decode the spec in JavaScript and guarantee the
+    // constructor match against the existing array - not a change on the .NET side.
 
     private async Task ExecuteAsync(
         Func<IJSObjectReference, PlotlyChart, ValueTask> action,

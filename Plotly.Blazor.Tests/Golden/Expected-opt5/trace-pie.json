@@ -1,0 +1,18 @@
+[
+  [
+    {
+      "type": "pie",
+      "labels": [
+        "a",
+        "b"
+      ],
+      "values": [
+        30,
+        70
+      ]
+    }
+  ],
+  null,
+  null,
+  null
+]

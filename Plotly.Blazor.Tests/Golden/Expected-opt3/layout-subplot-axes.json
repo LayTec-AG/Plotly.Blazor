@@ -1,0 +1,22 @@
+[
+  null,
+  {
+    "xaxis": {
+      "title": {
+        "text": "first"
+      }
+    },
+    "xaxis2": {
+      "title": {
+        "text": "second"
+      }
+    },
+    "yaxis": {
+      "title": {
+        "text": "left"
+      }
+    }
+  },
+  null,
+  null
+]

@@ -92,12 +92,6 @@ namespace Plotly.Blazor
                 return obj;
             }
 
-            // Handle jsonElements
-            if (obj is JsonElement jsonElement)
-            {
-                return jsonElement.PrepareJsonElement();
-            }
-
             // Set default serializer options if necessary
             serializerOptions ??= new JsonSerializerOptions
             {
@@ -105,9 +99,36 @@ namespace Plotly.Blazor
                 PropertyNamingPolicy = null
             };
 
+#if PLOTLY_OPT3_JSON_ELEMENT_PASSTHROUGH
+            // OPT3: hand the JSRuntime a JsonElement and let it write the raw json it already contains.
+            // System.Text.Json has a built-in converter for JsonElement, so this is the one way to get our
+            // own serializer options into an interop argument without touching the transport.
+            //
+            // What this removes compared to the tree below: the intermediate UTF-16 string, the recursive
+            // ExpandoObject rebuild, and the boxing of every value as a decimal. Numbers now reach the
+            // browser as the tokens our own serializer produced, which also ends two defects of the decimal
+            // conversion - values below ~1e-28 silently becoming zero, and values above ~7.9e28 throwing.
+            //
+            // The backing JsonDocument of SerializeToElement is intentionally not disposable: the element
+            // has to stay readable until the JSRuntime has serialized it, which happens after this method
+            // returns. That is why this uses SerializeToElement rather than JsonDocument.Parse.
+            if (obj is JsonElement alreadyElement)
+            {
+                return alreadyElement;
+            }
+
+            return JsonSerializer.SerializeToElement<object>(obj, serializerOptions);
+#else
+            // Handle jsonElements
+            if (obj is JsonElement jsonElement)
+            {
+                return jsonElement.PrepareJsonElement();
+            }
+
             // Handle all kind of complex objects
             return JsonSerializer.Deserialize<JsonElement>(JsonSerializer.Serialize<object>(obj, serializerOptions))
                 .PrepareJsonElement();
+#endif
         }
 
         /// <summary>

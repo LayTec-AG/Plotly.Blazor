@@ -1,0 +1,66 @@
+[
+  [
+    {
+      "type": "scatter",
+      "mode": "lines",
+      "name": "s",
+      "x": [
+        1,
+        2,
+        3
+      ],
+      "y": [
+        1,
+        4,
+        9
+      ]
+    },
+    {
+      "type": "bar",
+      "name": "b",
+      "x": [
+        "a",
+        "b"
+      ],
+      "y": [
+        3,
+        7
+      ]
+    }
+  ],
+  {
+    "shapes": [
+      {
+        "x0": 0,
+        "x1": 1,
+        "y0": 0,
+        "y1": 1
+      }
+    ],
+    "title": {
+      "text": "complete"
+    },
+    "xaxis": {
+      "title": {
+        "text": "x"
+      }
+    }
+  },
+  {
+    "responsive": true
+  },
+  [
+    {
+      "data": {
+        "type": "scatter",
+        "x": [
+          1
+        ],
+        "y": [
+          2
+        ]
+      },
+      "name": "f1"
+    }
+  ]
+]

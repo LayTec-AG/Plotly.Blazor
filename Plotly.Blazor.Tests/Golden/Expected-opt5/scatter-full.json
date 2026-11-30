@@ -1,0 +1,41 @@
+[
+  [
+    {
+      "type": "scatter",
+      "hovertemplate": "%{x}: %{y}",
+      "legendgroup": "group-1",
+      "line": {
+        "color": "#1f77b4",
+        "shape": "linear",
+        "width": 1.5
+      },
+      "marker": {
+        "color": "#1f77b4",
+        "size": 4,
+        "symbol": "circle"
+      },
+      "mode": "lines\u002Bmarkers",
+      "name": "series one",
+      "opacity": 0.9,
+      "showlegend": true,
+      "text": [
+        "a",
+        "b",
+        "c"
+      ],
+      "x": [
+        1,
+        2,
+        3
+      ],
+      "y": [
+        1.5,
+        2.5,
+        3.5
+      ]
+    }
+  ],
+  null,
+  null,
+  null
+]

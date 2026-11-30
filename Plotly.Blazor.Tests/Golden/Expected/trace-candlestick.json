@@ -1,0 +1,25 @@
+[
+  [
+    {
+      "type": "candlestick",
+      "close": [
+        11
+      ],
+      "high": [
+        12
+      ],
+      "low": [
+        9
+      ],
+      "open": [
+        10
+      ],
+      "x": [
+        "2026-08-18"
+      ]
+    }
+  ],
+  null,
+  null,
+  null
+]

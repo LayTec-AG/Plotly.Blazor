@@ -81,6 +81,110 @@ export function update(id, dataUpdate, layoutUpdate, indices) {
     });
 }
 
+// NOTE: this file's name carries the package version by convention (see InteropPath in
+// PlotlyJsInterop.cs), which is what keeps cached clients from picking up a mismatched module. The
+// normalization below changes behaviour, so releasing it requires renaming this file to the new version
+// and updating that constant.
+
+// plotly's typed array spec, {dtype, bdata}, is decoded only while attributes are being coerced.
+// Plotly.newPlot and Plotly.react go through coercion; Plotly.extendTraces and Plotly.prependTraces do not.
+// Two things therefore break as soon as a trace was sent in encoded form:
+//
+//   1. gd.data[i].x IS the spec object. gd.data holds the untouched input - the decoded array only exists
+//      in gd._fullData - and extendTraces takes its append target from gd.data and validates
+//      isArrayOrTypedArray on it, throwing "cannot extend missing or non-array attribute: x".
+//   2. extendTraces additionally requires target.constructor === insert.constructor, so even a decoded
+//      Float64Array target rejects a plain Array of new points.
+//
+// normalizeForExtend fixes both in place before delegating. It is a no-op for payloads that contain no
+// spec and whose types already match, so it is safe no matter how the payload was produced.
+const typedArrayConstructors = {
+    f8: Float64Array,
+    f4: Float32Array,
+    i4: Int32Array,
+    i2: Int16Array,
+    i1: Int8Array,
+    u4: Uint32Array,
+    u2: Uint16Array,
+    u1: Uint8Array
+};
+
+function isTypedArraySpec(value) {
+    return value != null
+        && typeof value === 'object'
+        && !Array.isArray(value)
+        && typeof value.dtype === 'string'
+        && typeof value.bdata === 'string';
+}
+
+function decodeTypedArraySpec(spec) {
+    const constructor = typedArrayConstructors[spec.dtype];
+    if (constructor == null) {
+        return null;
+    }
+
+    const binary = atob(spec.bdata);
+    const bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i++) {
+        bytes[i] = binary.charCodeAt(i);
+    }
+
+    return new constructor(bytes.buffer);
+}
+
+function normalizeForExtend(id, data, indices) {
+    const plot = document.getElementById(id);
+    if (plot == null || !Array.isArray(plot.data)) {
+        return;
+    }
+
+    const targetIndices = Array.isArray(indices) ? indices : [indices];
+
+    Object.keys(data).forEach(attribute => {
+        const inserts = data[attribute];
+        if (!Array.isArray(inserts)) {
+            return;
+        }
+
+        targetIndices.forEach((rawIndex, position) => {
+            // Plotly accepts negative indices as offsets from the end.
+            const traceIndex = rawIndex < 0 ? plot.data.length + rawIndex : rawIndex;
+            const trace = plot.data[traceIndex];
+            if (trace == null) {
+                return;
+            }
+
+            let target = trace[attribute];
+            if (isTypedArraySpec(target)) {
+                const decoded = decodeTypedArraySpec(target);
+                if (decoded == null) {
+                    return;
+                }
+                // Written back so the next extend finds a real array and this runs once per trace.
+                trace[attribute] = decoded;
+                target = decoded;
+            }
+
+            let insert = inserts[position];
+            if (isTypedArraySpec(insert)) {
+                const decoded = decodeTypedArraySpec(insert);
+                if (decoded != null) {
+                    insert = decoded;
+                }
+            }
+
+            if (target != null && insert != null && target.constructor !== insert.constructor) {
+                // null marks a gap in a plain array; a typed array would turn it into 0, NaN keeps the gap.
+                insert = ArrayBuffer.isView(target)
+                    ? target.constructor.from(insert, value => value == null ? NaN : value)
+                    : Array.from(insert);
+            }
+
+            inserts[position] = insert;
+        });
+    });
+}
+
 export function extendTraces(id, x, y, indices, max) {
     onPlotlyReady(id, () => {
         var data = {};
@@ -90,6 +194,7 @@ export function extendTraces(id, x, y, indices, max) {
         if (y != null) {
             data["y"] = y;
         }
+        normalizeForExtend(id, data, indices);
         if (max != null) {
             window.Plotly.extendTraces(id, data, indices, max);
         } else {
@@ -111,6 +216,7 @@ export function extendTraces3D(id, x, y, z, indices, max) {
             data["z"] = z;
         }
 
+        normalizeForExtend(id, data, indices);
         if (max != null) {
             window.Plotly.extendTraces(id, data, indices, max);
         } else {
@@ -128,6 +234,7 @@ export function prependTraces(id, x = null, y = null, indices = [0], max) {
         if (y != null) {
             data["y"] = y;
         }
+        normalizeForExtend(id, data, indices);
         if (max != null) {
             window.Plotly.prependTraces(id, data, indices, max);
         }
@@ -150,6 +257,7 @@ export function prependTraces3D(id, x = null, y = null, z = null, indices = [0],
             data["z"] = z;
         }
 
+        normalizeForExtend(id, data, indices);
         if (max != null) {
             window.Plotly.prependTraces(id, data, indices, max);
         }
@@ -303,6 +411,8 @@ export function subscribeRelayoutEvent(dotNetObj, id) {
         var plot = document.getElementById(id);
 
         plot.on('plotly_relayout', function (eventdata) {
+            // A script that moves the range itself, e.g. every animation frame, marks its own relayouts so .NET is not called for each.
+            if (typeof plot.__ignoreRelayout === 'function' && plot.__ignoreRelayout(eventdata)) return;
             var x = eventdata["xaxis.range"] ?? eventdata.xaxis?.range;
             var x1 = eventdata["xaxis.range[0]"];
             var x2 = eventdata["xaxis.range[1]"];

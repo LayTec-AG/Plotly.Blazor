@@ -76,10 +76,10 @@ namespace Plotly.Blazor.LayoutLib
         ///     set to a x axis ID followed by <c>domain</c> (separated by a space), the
         ///     position behaves like for <c>paper</c>, but refers to the distance in fractions
         ///     of the domain length from the left of the domain of that axis: e.g., &#39;x2
-        ///     domain&#39; refers to the domain of the second x  axis and a x position
-        ///     of 0.5 refers to the point between the left and the right of the domain
-        ///     of the second x axis. In order for absolute positioning of the arrow to
-        ///     work, <c>axref</c> must be exactly the same as <c>xref</c>, otherwise <c>axref</c>
+        ///     domain&#39; refers to the domain of the second x axis and a x position of
+        ///     0.5 refers to the point between the left and the right of the domain of
+        ///     the second x axis. In order for absolute positioning of the arrow to work,
+        ///     <c>axref</c> must be exactly the same as <c>xref</c>, otherwise <c>axref</c>
         ///     will revert to <c>pixel</c> (explained next). For relative positioning,
         ///     <c>axref</c> can be set to <c>pixel</c>, in which case the <c>ax</c> value
         ///     is specified in pixels relative to <c>x</c>. Absolute positioning is useful
@@ -109,10 +109,10 @@ namespace Plotly.Blazor.LayoutLib
         ///     set to a y axis ID followed by <c>domain</c> (separated by a space), the
         ///     position behaves like for <c>paper</c>, but refers to the distance in fractions
         ///     of the domain length from the bottom of the domain of that axis: e.g., &#39;y2
-        ///     domain&#39; refers to the domain of the second y  axis and a y position
-        ///     of 0.5 refers to the point between the bottom and the top of the domain
-        ///     of the second y axis. In order for absolute positioning of the arrow to
-        ///     work, <c>ayref</c> must be exactly the same as <c>yref</c>, otherwise <c>ayref</c>
+        ///     domain&#39; refers to the domain of the second y axis and a y position of
+        ///     0.5 refers to the point between the bottom and the top of the domain of
+        ///     the second y axis. In order for absolute positioning of the arrow to work,
+        ///     <c>ayref</c> must be exactly the same as <c>yref</c>, otherwise <c>ayref</c>
         ///     will revert to <c>pixel</c> (explained next). For relative positioning,
         ///     <c>ayref</c> can be set to <c>pixel</c>, in which case the <c>ay</c> value
         ///     is specified in pixels relative to <c>y</c>. Absolute positioning is useful
@@ -347,7 +347,7 @@ namespace Plotly.Blazor.LayoutLib
         ///     (separated by a space), the position behaves like for <c>paper</c>, but
         ///     refers to the distance in fractions of the domain length from the left of
         ///     the domain of that axis: e.g., &#39;x2 domain&#39; refers to the domain
-        ///     of the second x  axis and a x position of 0.5 refers to the point between
+        ///     of the second x axis and a x position of 0.5 refers to the point between
         ///     the left and the right of the domain of the second x axis.
         /// </summary>
         [JsonPropertyName(@"xref")]
@@ -401,7 +401,7 @@ namespace Plotly.Blazor.LayoutLib
         ///     by <c>domain</c> (separated by a space), the position behaves like for <c>paper</c>,
         ///     but refers to the distance in fractions of the domain length from the bottom
         ///     of the domain of that axis: e.g., &#39;y2 domain&#39; refers to the domain
-        ///     of the second y  axis and a y position of 0.5 refers to the point between
+        ///     of the second y axis and a y position of 0.5 refers to the point between
         ///     the bottom and the top of the domain of the second y axis.
         /// </summary>
         [JsonPropertyName(@"yref")]

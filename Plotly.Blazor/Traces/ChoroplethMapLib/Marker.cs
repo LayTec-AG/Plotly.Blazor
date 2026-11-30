@@ -39,12 +39,6 @@ namespace Plotly.Blazor.Traces.ChoroplethMapLib
         [Array]
         public IList<decimal?> OpacityArray { get; set;} 
 
-        /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>opacity</c>.
-        /// </summary>
-        [JsonPropertyName(@"opacitysrc")]
-        public string OpacitySrc { get; set;} 
-
         /// <inheritdoc />
         public override bool Equals(object obj)
         {
@@ -74,11 +68,6 @@ namespace Plotly.Blazor.Traces.ChoroplethMapLib
                     Equals(OpacityArray, other.OpacityArray) ||
                     OpacityArray != null && other.OpacityArray != null &&
                     OpacityArray.SequenceEqual(other.OpacityArray)
-                ) &&
-                (
-                    OpacitySrc == other.OpacitySrc ||
-                    OpacitySrc != null &&
-                    OpacitySrc.Equals(other.OpacitySrc)
                 );
         }
 
@@ -91,7 +80,6 @@ namespace Plotly.Blazor.Traces.ChoroplethMapLib
                 if (Line != null) hashCode = hashCode * 59 + Line.GetHashCode();
                 if (Opacity != null) hashCode = hashCode * 59 + Opacity.GetHashCode();
                 if (OpacityArray != null) hashCode = hashCode * 59 + OpacityArray.GetHashCode();
-                if (OpacitySrc != null) hashCode = hashCode * 59 + OpacitySrc.GetHashCode();
                 return hashCode;
             }
         }

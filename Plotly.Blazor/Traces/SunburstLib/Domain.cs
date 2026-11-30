@@ -21,14 +21,14 @@ namespace Plotly.Blazor.Traces.SunburstLib
     {
         /// <summary>
         ///     If there is a layout grid, use the domain for this column in the grid for
-        ///     this sunburst trace .
+        ///     this sunburst trace.
         /// </summary>
         [JsonPropertyName(@"column")]
         public int? Column { get; set;} 
 
         /// <summary>
         ///     If there is a layout grid, use the domain for this row in the grid for this
-        ///     sunburst trace .
+        ///     sunburst trace.
         /// </summary>
         [JsonPropertyName(@"row")]
         public int? Row { get; set;} 

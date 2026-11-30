@@ -34,12 +34,6 @@ namespace Plotly.Blazor.Traces
         public IList<object> CustomData { get; set;} 
 
         /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>customdata</c>.
-        /// </summary>
-        [JsonPropertyName(@"customdatasrc")]
-        public string CustomDataSrc { get; set;} 
-
-        /// <summary>
         ///     Gets or sets the Dimensions.
         /// </summary>
         [JsonPropertyName(@"dimensions")]
@@ -58,12 +52,6 @@ namespace Plotly.Blazor.Traces
         /// </summary>
         [JsonPropertyName(@"ids")]
         public IList<object> Ids { get; set;} 
-
-        /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>ids</c>.
-        /// </summary>
-        [JsonPropertyName(@"idssrc")]
-        public string IdsSrc { get; set;} 
 
         /// <summary>
         ///     Sets the angle of the labels with respect to the horizontal. For example,
@@ -158,12 +146,6 @@ namespace Plotly.Blazor.Traces
         public IList<object> MetaArray { get; set;} 
 
         /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>meta</c>.
-        /// </summary>
-        [JsonPropertyName(@"metasrc")]
-        public string MetaSrc { get; set;} 
-
-        /// <summary>
         ///     Sets the trace name. The trace name appears as the legend item and on hover.
         /// </summary>
         [JsonPropertyName(@"name")]
@@ -174,12 +156,6 @@ namespace Plotly.Blazor.Traces
         /// </summary>
         [JsonPropertyName(@"rangefont")]
         public Plotly.Blazor.Traces.ParCoordsLib.RangeFont RangeFont { get; set;} 
-
-        /// <summary>
-        ///     Gets or sets the Stream.
-        /// </summary>
-        [JsonPropertyName(@"stream")]
-        public Plotly.Blazor.Traces.ParCoordsLib.Stream Stream { get; set;} 
 
         /// <summary>
         ///     Sets the font for the <c>dimension</c> tick values.
@@ -251,11 +227,6 @@ namespace Plotly.Blazor.Traces
                     CustomData.SequenceEqual(other.CustomData)
                 ) &&
                 (
-                    CustomDataSrc == other.CustomDataSrc ||
-                    CustomDataSrc != null &&
-                    CustomDataSrc.Equals(other.CustomDataSrc)
-                ) && 
-                (
                     Equals(Dimensions, other.Dimensions) ||
                     Dimensions != null && other.Dimensions != null &&
                     Dimensions.SequenceEqual(other.Dimensions)
@@ -270,11 +241,6 @@ namespace Plotly.Blazor.Traces
                     Ids != null && other.Ids != null &&
                     Ids.SequenceEqual(other.Ids)
                 ) &&
-                (
-                    IdsSrc == other.IdsSrc ||
-                    IdsSrc != null &&
-                    IdsSrc.Equals(other.IdsSrc)
-                ) && 
                 (
                     LabelAngle == other.LabelAngle ||
                     LabelAngle != null &&
@@ -326,11 +292,6 @@ namespace Plotly.Blazor.Traces
                     MetaArray.SequenceEqual(other.MetaArray)
                 ) &&
                 (
-                    MetaSrc == other.MetaSrc ||
-                    MetaSrc != null &&
-                    MetaSrc.Equals(other.MetaSrc)
-                ) && 
-                (
                     Name == other.Name ||
                     Name != null &&
                     Name.Equals(other.Name)
@@ -339,11 +300,6 @@ namespace Plotly.Blazor.Traces
                     RangeFont == other.RangeFont ||
                     RangeFont != null &&
                     RangeFont.Equals(other.RangeFont)
-                ) && 
-                (
-                    Stream == other.Stream ||
-                    Stream != null &&
-                    Stream.Equals(other.Stream)
                 ) && 
                 (
                     TickFont == other.TickFont ||
@@ -380,11 +336,9 @@ namespace Plotly.Blazor.Traces
                 var hashCode = 41;
                 if (Type != null) hashCode = hashCode * 59 + Type.GetHashCode();
                 if (CustomData != null) hashCode = hashCode * 59 + CustomData.GetHashCode();
-                if (CustomDataSrc != null) hashCode = hashCode * 59 + CustomDataSrc.GetHashCode();
                 if (Dimensions != null) hashCode = hashCode * 59 + Dimensions.GetHashCode();
                 if (Domain != null) hashCode = hashCode * 59 + Domain.GetHashCode();
                 if (Ids != null) hashCode = hashCode * 59 + Ids.GetHashCode();
-                if (IdsSrc != null) hashCode = hashCode * 59 + IdsSrc.GetHashCode();
                 if (LabelAngle != null) hashCode = hashCode * 59 + LabelAngle.GetHashCode();
                 if (LabelFont != null) hashCode = hashCode * 59 + LabelFont.GetHashCode();
                 if (LabelSide != null) hashCode = hashCode * 59 + LabelSide.GetHashCode();
@@ -395,10 +349,8 @@ namespace Plotly.Blazor.Traces
                 if (Line != null) hashCode = hashCode * 59 + Line.GetHashCode();
                 if (Meta != null) hashCode = hashCode * 59 + Meta.GetHashCode();
                 if (MetaArray != null) hashCode = hashCode * 59 + MetaArray.GetHashCode();
-                if (MetaSrc != null) hashCode = hashCode * 59 + MetaSrc.GetHashCode();
                 if (Name != null) hashCode = hashCode * 59 + Name.GetHashCode();
                 if (RangeFont != null) hashCode = hashCode * 59 + RangeFont.GetHashCode();
-                if (Stream != null) hashCode = hashCode * 59 + Stream.GetHashCode();
                 if (TickFont != null) hashCode = hashCode * 59 + TickFont.GetHashCode();
                 if (UId != null) hashCode = hashCode * 59 + UId.GetHashCode();
                 if (UiRevision != null) hashCode = hashCode * 59 + UiRevision.GetHashCode();

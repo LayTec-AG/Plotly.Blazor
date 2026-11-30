@@ -40,8 +40,8 @@ namespace Plotly.Blazor.Traces.ContourLib
         public decimal? Smoothing { get; set;} 
 
         /// <summary>
-        ///     Sets the contour line width in (in px) Defaults to <c>0.5</c> when <c>contours.type</c>
-        ///     is <c>levels</c>. Defaults to <c>2</c> when <c>contour.type</c> is <c>constraint</c>.
+        ///     Sets the contour line width (in px) Defaults to <c>0.5</c> when <c>contours.type</c>
+        ///     is <c>levels</c>. Defaults to <c>2</c> when <c>contours.type</c> is <c>constraint</c>.
         /// </summary>
         [JsonPropertyName(@"width")]
         public decimal? Width { get; set;} 

@@ -26,34 +26,16 @@ namespace Plotly.Blazor.Traces.StreamTubeLib
         public IList<object> X { get; set;} 
 
         /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>x</c>.
-        /// </summary>
-        [JsonPropertyName(@"xsrc")]
-        public string XSrc { get; set;} 
-
-        /// <summary>
         ///     Sets the y components of the starting position of the streamtubes
         /// </summary>
         [JsonPropertyName(@"y")]
         public IList<object> Y { get; set;} 
 
         /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>y</c>.
-        /// </summary>
-        [JsonPropertyName(@"ysrc")]
-        public string YSrc { get; set;} 
-
-        /// <summary>
         ///     Sets the z components of the starting position of the streamtubes
         /// </summary>
         [JsonPropertyName(@"z")]
         public IList<object> Z { get; set;} 
-
-        /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>z</c>.
-        /// </summary>
-        [JsonPropertyName(@"zsrc")]
-        public string ZSrc { get; set;} 
 
         /// <inheritdoc />
         public override bool Equals(object obj)
@@ -76,29 +58,14 @@ namespace Plotly.Blazor.Traces.StreamTubeLib
                     X.SequenceEqual(other.X)
                 ) &&
                 (
-                    XSrc == other.XSrc ||
-                    XSrc != null &&
-                    XSrc.Equals(other.XSrc)
-                ) && 
-                (
                     Equals(Y, other.Y) ||
                     Y != null && other.Y != null &&
                     Y.SequenceEqual(other.Y)
                 ) &&
                 (
-                    YSrc == other.YSrc ||
-                    YSrc != null &&
-                    YSrc.Equals(other.YSrc)
-                ) && 
-                (
                     Equals(Z, other.Z) ||
                     Z != null && other.Z != null &&
                     Z.SequenceEqual(other.Z)
-                ) &&
-                (
-                    ZSrc == other.ZSrc ||
-                    ZSrc != null &&
-                    ZSrc.Equals(other.ZSrc)
                 );
         }
 
@@ -109,11 +76,8 @@ namespace Plotly.Blazor.Traces.StreamTubeLib
             {
                 var hashCode = 41;
                 if (X != null) hashCode = hashCode * 59 + X.GetHashCode();
-                if (XSrc != null) hashCode = hashCode * 59 + XSrc.GetHashCode();
                 if (Y != null) hashCode = hashCode * 59 + Y.GetHashCode();
-                if (YSrc != null) hashCode = hashCode * 59 + YSrc.GetHashCode();
                 if (Z != null) hashCode = hashCode * 59 + Z.GetHashCode();
-                if (ZSrc != null) hashCode = hashCode * 59 + ZSrc.GetHashCode();
                 return hashCode;
             }
         }

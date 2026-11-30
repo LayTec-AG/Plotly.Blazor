@@ -133,12 +133,6 @@ namespace Plotly.Blazor
         public IList<object> HiddenLabels { get; set;} 
 
         /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>hiddenlabels</c>.
-        /// </summary>
-        [JsonPropertyName(@"hiddenlabelssrc")]
-        public string HiddenLabelsSrc { get; set;} 
-
-        /// <summary>
         ///     If <c>true</c>, the icicle slice colors (whether given by <c>iciclecolorway</c>
         ///     or inherited from <c>colorway</c>) will be extended to three times its original
         ///     length by first repeating every color 20% lighter then each color 20% darker.
@@ -323,7 +317,9 @@ namespace Plotly.Blazor
         ///     If true, <c>plotly_click</c> events will fire for any click position within
         ///     the plot area, not just over traces. When clicking where there is no trace
         ///     data, the event will have an empty <c>points</c> array but will include
-        ///     <c>xvals</c> and <c>yvals</c> with click coordinates in data space.
+        ///     <c>xvals</c> and <c>yvals</c> with click coordinates in data space, and
+        ///     <c>xPixel</c> and <c>yPixel</c> with click coordinates in pixels, relative
+        ///     to the top-left corner of the graph div.
         /// </summary>
         [JsonPropertyName(@"clickanywhere")]
         public bool? ClickAnywhere { get; set;} 
@@ -425,19 +421,13 @@ namespace Plotly.Blazor
         public decimal? Height { get; set;} 
 
         /// <summary>
-        ///     Determines whether or not a text link citing the data source is placed at
-        ///     the bottom-right cored of the figure. Has only an effect only on graphs
-        ///     that have been generated via forked graphs from the Chart Studio Cloud (at
-        ///     https://chart-studio.plotly.com or on-premise).
-        /// </summary>
-        [JsonPropertyName(@"hidesources")]
-        public bool? HideSources { get; set;} 
-
-        /// <summary>
         ///     If true, <c>plotly_hover</c> events will fire for any cursor position within
         ///     the plot area, not just over traces. When the cursor is not over a trace,
         ///     the event will have an empty <c>points</c> array but will include <c>xvals</c>
-        ///     and <c>yvals</c> with cursor coordinates in data space.
+        ///     and <c>yvals</c> with cursor coordinates in data space, and <c>xPixel</c>
+        ///     and <c>yPixel</c> with cursor coordinates in pixels, relative to the top-left
+        ///     corner of the graph div. A <c>plotly_unhover</c> event fires when the cursor
+        ///     leaves the plot area.
         /// </summary>
         [JsonPropertyName(@"hoveranywhere")]
         public bool? HoverAnywhere { get; set;} 
@@ -448,7 +438,9 @@ namespace Plotly.Blazor
         ///     for hovering on point-like objects, like scatter points. For area-like objects
         ///     (bars, scatter fills, etc) hovering is on inside the area and off outside,
         ///     but these objects will not supersede hover on point-like objects in case
-        ///     of conflict.
+        ///     of conflict. For hovermodes <c>x</c>, <c>y</c>, &#39;x unified&#39; and
+        ///     &#39;y unified&#39; on a category axis, only points that fall in the hovered
+        ///     category are shown in the hover label, regardless of this distance.
         /// </summary>
         [JsonPropertyName(@"hoverdistance")]
         public int? HoverDistance { get; set;} 
@@ -516,13 +508,6 @@ namespace Plotly.Blazor
         public IList<Plotly.Blazor.LayoutLib.Map> Map { get; set;} 
 
         /// <summary>
-        ///     Gets or sets the MapBox.
-        /// </summary>
-        [JsonPropertyName(@"mapbox")]
-        [Subplot]
-        public IList<Plotly.Blazor.LayoutLib.MapBox> MapBox { get; set;} 
-
-        /// <summary>
         ///     Gets or sets the Margin.
         /// </summary>
         [JsonPropertyName(@"margin")]
@@ -552,12 +537,6 @@ namespace Plotly.Blazor
         [JsonPropertyName(@"meta")]
         [Array]
         public IList<object> MetaArray { get; set;} 
-
-        /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>meta</c>.
-        /// </summary>
-        [JsonPropertyName(@"metasrc")]
-        public string MetaSrc { get; set;} 
 
         /// <summary>
         ///     Minimum height of the plot with margin.automargin applied (in px)
@@ -857,11 +836,6 @@ namespace Plotly.Blazor
                     HiddenLabels.SequenceEqual(other.HiddenLabels)
                 ) &&
                 (
-                    HiddenLabelsSrc == other.HiddenLabelsSrc ||
-                    HiddenLabelsSrc != null &&
-                    HiddenLabelsSrc.Equals(other.HiddenLabelsSrc)
-                ) && 
-                (
                     ExtendIcicleColors == other.ExtendIcicleColors ||
                     ExtendIcicleColors != null &&
                     ExtendIcicleColors.Equals(other.ExtendIcicleColors)
@@ -1037,11 +1011,6 @@ namespace Plotly.Blazor
                     Height.Equals(other.Height)
                 ) && 
                 (
-                    HideSources == other.HideSources ||
-                    HideSources != null &&
-                    HideSources.Equals(other.HideSources)
-                ) && 
-                (
                     HoverAnywhere == other.HoverAnywhere ||
                     HoverAnywhere != null &&
                     HoverAnywhere.Equals(other.HoverAnywhere)
@@ -1087,11 +1056,6 @@ namespace Plotly.Blazor
                     Map.SequenceEqual(other.Map)
                 ) &&
                 (
-                    Equals(MapBox, other.MapBox) ||
-                    MapBox != null && other.MapBox != null &&
-                    MapBox.SequenceEqual(other.MapBox)
-                ) &&
-                (
                     Margin == other.Margin ||
                     Margin != null &&
                     Margin.Equals(other.Margin)
@@ -1106,11 +1070,6 @@ namespace Plotly.Blazor
                     MetaArray != null && other.MetaArray != null &&
                     MetaArray.SequenceEqual(other.MetaArray)
                 ) &&
-                (
-                    MetaSrc == other.MetaSrc ||
-                    MetaSrc != null &&
-                    MetaSrc.Equals(other.MetaSrc)
-                ) && 
                 (
                     MinReducedHeight == other.MinReducedHeight ||
                     MinReducedHeight != null &&
@@ -1273,7 +1232,6 @@ namespace Plotly.Blazor
                 if (ExtendFunnelAreaColors != null) hashCode = hashCode * 59 + ExtendFunnelAreaColors.GetHashCode();
                 if (FunnelAreaColorway != null) hashCode = hashCode * 59 + FunnelAreaColorway.GetHashCode();
                 if (HiddenLabels != null) hashCode = hashCode * 59 + HiddenLabels.GetHashCode();
-                if (HiddenLabelsSrc != null) hashCode = hashCode * 59 + HiddenLabelsSrc.GetHashCode();
                 if (ExtendIcicleColors != null) hashCode = hashCode * 59 + ExtendIcicleColors.GetHashCode();
                 if (IcicleColorway != null) hashCode = hashCode * 59 + IcicleColorway.GetHashCode();
                 if (ExtendPieColors != null) hashCode = hashCode * 59 + ExtendPieColors.GetHashCode();
@@ -1309,7 +1267,6 @@ namespace Plotly.Blazor
                 if (Geo != null) hashCode = hashCode * 59 + Geo.GetHashCode();
                 if (Grid != null) hashCode = hashCode * 59 + Grid.GetHashCode();
                 if (Height != null) hashCode = hashCode * 59 + Height.GetHashCode();
-                if (HideSources != null) hashCode = hashCode * 59 + HideSources.GetHashCode();
                 if (HoverAnywhere != null) hashCode = hashCode * 59 + HoverAnywhere.GetHashCode();
                 if (HoverDistance != null) hashCode = hashCode * 59 + HoverDistance.GetHashCode();
                 if (HoverLabel != null) hashCode = hashCode * 59 + HoverLabel.GetHashCode();
@@ -1319,11 +1276,9 @@ namespace Plotly.Blazor
                 if (Images != null) hashCode = hashCode * 59 + Images.GetHashCode();
                 if (Legend != null) hashCode = hashCode * 59 + Legend.GetHashCode();
                 if (Map != null) hashCode = hashCode * 59 + Map.GetHashCode();
-                if (MapBox != null) hashCode = hashCode * 59 + MapBox.GetHashCode();
                 if (Margin != null) hashCode = hashCode * 59 + Margin.GetHashCode();
                 if (Meta != null) hashCode = hashCode * 59 + Meta.GetHashCode();
                 if (MetaArray != null) hashCode = hashCode * 59 + MetaArray.GetHashCode();
-                if (MetaSrc != null) hashCode = hashCode * 59 + MetaSrc.GetHashCode();
                 if (MinReducedHeight != null) hashCode = hashCode * 59 + MinReducedHeight.GetHashCode();
                 if (MinReducedWidth != null) hashCode = hashCode * 59 + MinReducedWidth.GetHashCode();
                 if (ModeBar != null) hashCode = hashCode * 59 + ModeBar.GetHashCode();

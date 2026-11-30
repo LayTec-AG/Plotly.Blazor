@@ -36,12 +36,6 @@ namespace Plotly.Blazor.Traces.ScatterTernaryLib.MarkerLib
         public IList<object> ColorArray { get; set;} 
 
         /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>color</c>.
-        /// </summary>
-        [JsonPropertyName(@"colorsrc")]
-        public string ColorSrc { get; set;} 
-
-        /// <summary>
         ///     Sets the type of gradient used to fill the markers
         /// </summary>
         [JsonPropertyName(@"type")]
@@ -53,12 +47,6 @@ namespace Plotly.Blazor.Traces.ScatterTernaryLib.MarkerLib
         [JsonPropertyName(@"type")]
         [Array]
         public IList<Plotly.Blazor.Traces.ScatterTernaryLib.MarkerLib.GradientLib.TypeEnum?> TypeArray { get; set;} 
-
-        /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>type</c>.
-        /// </summary>
-        [JsonPropertyName(@"typesrc")]
-        public string TypeSrc { get; set;} 
 
         /// <inheritdoc />
         public override bool Equals(object obj)
@@ -86,11 +74,6 @@ namespace Plotly.Blazor.Traces.ScatterTernaryLib.MarkerLib
                     ColorArray.SequenceEqual(other.ColorArray)
                 ) &&
                 (
-                    ColorSrc == other.ColorSrc ||
-                    ColorSrc != null &&
-                    ColorSrc.Equals(other.ColorSrc)
-                ) && 
-                (
                     Type == other.Type ||
                     Type != null &&
                     Type.Equals(other.Type)
@@ -99,11 +82,6 @@ namespace Plotly.Blazor.Traces.ScatterTernaryLib.MarkerLib
                     Equals(TypeArray, other.TypeArray) ||
                     TypeArray != null && other.TypeArray != null &&
                     TypeArray.SequenceEqual(other.TypeArray)
-                ) &&
-                (
-                    TypeSrc == other.TypeSrc ||
-                    TypeSrc != null &&
-                    TypeSrc.Equals(other.TypeSrc)
                 );
         }
 
@@ -115,10 +93,8 @@ namespace Plotly.Blazor.Traces.ScatterTernaryLib.MarkerLib
                 var hashCode = 41;
                 if (Color != null) hashCode = hashCode * 59 + Color.GetHashCode();
                 if (ColorArray != null) hashCode = hashCode * 59 + ColorArray.GetHashCode();
-                if (ColorSrc != null) hashCode = hashCode * 59 + ColorSrc.GetHashCode();
                 if (Type != null) hashCode = hashCode * 59 + Type.GetHashCode();
                 if (TypeArray != null) hashCode = hashCode * 59 + TypeArray.GetHashCode();
-                if (TypeSrc != null) hashCode = hashCode * 59 + TypeSrc.GetHashCode();
                 return hashCode;
             }
         }

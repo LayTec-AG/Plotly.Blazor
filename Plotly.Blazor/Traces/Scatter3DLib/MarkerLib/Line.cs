@@ -99,8 +99,8 @@ namespace Plotly.Blazor.Traces.Scatter3DLib.MarkerLib
         /// <summary>
         ///     Sets the colorscale. Has an effect only if in <c>marker.line.color</c> is
         ///     set to a numerical array. The colorscale must be an array containing arrays
-        ///     mapping a normalized value to an rgb, rgba, hex, hsl, hsv, or named color
-        ///     string. At minimum, a mapping for the lowest (0) and highest (1) values
+        ///     mapping a normalized value to an rgb, rgba, hex, hsl, hsla, hwb, or named
+        ///     color string. At minimum, a mapping for the lowest (0) and highest (1) values
         ///     are required. For example, &#39;[[0, <c>rgb(0,0,255)</c>], [1, <c>rgb(255,0,0)</c>]]&#39;.
         ///     To control the bounds of the colorscale in color space, use <c>marker.line.cmin</c>
         ///     and <c>marker.line.cmax</c>. Alternatively, <c>colorscale</c> may be a palette
@@ -108,12 +108,6 @@ namespace Plotly.Blazor.Traces.Scatter3DLib.MarkerLib
         /// </summary>
         [JsonPropertyName(@"colorscale")]
         public object ColorScale { get; set;} 
-
-        /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>color</c>.
-        /// </summary>
-        [JsonPropertyName(@"colorsrc")]
-        public string ColorSrc { get; set;} 
 
         /// <summary>
         ///     Reverses the color mapping if true. Has an effect only if in <c>marker.line.color</c>
@@ -191,11 +185,6 @@ namespace Plotly.Blazor.Traces.Scatter3DLib.MarkerLib
                     ColorScale.Equals(other.ColorScale)
                 ) && 
                 (
-                    ColorSrc == other.ColorSrc ||
-                    ColorSrc != null &&
-                    ColorSrc.Equals(other.ColorSrc)
-                ) && 
-                (
                     ReverseScale == other.ReverseScale ||
                     ReverseScale != null &&
                     ReverseScale.Equals(other.ReverseScale)
@@ -222,7 +211,6 @@ namespace Plotly.Blazor.Traces.Scatter3DLib.MarkerLib
                 if (ColorArray != null) hashCode = hashCode * 59 + ColorArray.GetHashCode();
                 if (ColorAxis != null) hashCode = hashCode * 59 + ColorAxis.GetHashCode();
                 if (ColorScale != null) hashCode = hashCode * 59 + ColorScale.GetHashCode();
-                if (ColorSrc != null) hashCode = hashCode * 59 + ColorSrc.GetHashCode();
                 if (ReverseScale != null) hashCode = hashCode * 59 + ReverseScale.GetHashCode();
                 if (Width != null) hashCode = hashCode * 59 + Width.GetHashCode();
                 return hashCode;

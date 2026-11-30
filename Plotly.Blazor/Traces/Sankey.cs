@@ -45,10 +45,12 @@ namespace Plotly.Blazor.Traces
         public IList<object> CustomData { get; set;} 
 
         /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>customdata</c>.
+        ///     Sets the direction of the flow along the <c>orientation</c> axis. With <c>forward</c>
+        ///     (the default), sources are on the left (horizontal) or top (vertical). With
+        ///     <c>reversed</c>, sources are on the right (horizontal) or bottom (vertical).
         /// </summary>
-        [JsonPropertyName(@"customdatasrc")]
-        public string CustomDataSrc { get; set;} 
+        [JsonPropertyName(@"direction")]
+        public Plotly.Blazor.Traces.SankeyLib.DirectionEnum? Direction { get; set;} 
 
         /// <summary>
         ///     Gets or sets the Domain.
@@ -57,7 +59,7 @@ namespace Plotly.Blazor.Traces
         public Plotly.Blazor.Traces.SankeyLib.Domain Domain { get; set;} 
 
         /// <summary>
-        ///     Determines which trace information appear on hover. If <c>none</c> or <c>skip</c>
+        ///     Determines what trace information appears on hover. If <c>none</c> or <c>skip</c>
         ///     are set, no information is displayed upon hovering. But, if <c>none</c>
         ///     is set, click and hover events are still fired. Note that this attribute
         ///     is superseded by <c>node.hoverinfo</c> and <c>node.hoverinfo</c> for nodes
@@ -79,12 +81,6 @@ namespace Plotly.Blazor.Traces
         /// </summary>
         [JsonPropertyName(@"ids")]
         public IList<object> Ids { get; set;} 
-
-        /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>ids</c>.
-        /// </summary>
-        [JsonPropertyName(@"idssrc")]
-        public string IdsSrc { get; set;} 
 
         /// <summary>
         ///     Sets the reference to a legend to show this trace in. References to these
@@ -155,12 +151,6 @@ namespace Plotly.Blazor.Traces
         public IList<object> MetaArray { get; set;} 
 
         /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>meta</c>.
-        /// </summary>
-        [JsonPropertyName(@"metasrc")]
-        public string MetaSrc { get; set;} 
-
-        /// <summary>
         ///     Sets the trace name. The trace name appears as the legend item and on hover.
         /// </summary>
         [JsonPropertyName(@"name")]
@@ -173,7 +163,9 @@ namespace Plotly.Blazor.Traces
         public Plotly.Blazor.Traces.SankeyLib.Node Node { get; set;} 
 
         /// <summary>
-        ///     Sets the orientation of the Sankey diagram.
+        ///     Sets the orientation of the Sankey diagram. With <c>h</c> (the default),
+        ///     the flow runs horizontally. With <c>v</c>, the flow runs vertically. Use
+        ///     <c>direction</c> to control which side the sources are placed on.
         /// </summary>
         [JsonPropertyName(@"orientation")]
         public Plotly.Blazor.Traces.SankeyLib.OrientationEnum? Orientation { get; set;} 
@@ -187,12 +179,6 @@ namespace Plotly.Blazor.Traces
         /// </summary>
         [JsonPropertyName(@"selectedpoints")]
         public object SelectedPoints { get; set;} 
-
-        /// <summary>
-        ///     Gets or sets the Stream.
-        /// </summary>
-        [JsonPropertyName(@"stream")]
-        public Plotly.Blazor.Traces.SankeyLib.Stream Stream { get; set;} 
 
         /// <summary>
         ///     Sets the font for node labels
@@ -277,9 +263,9 @@ namespace Plotly.Blazor.Traces
                     CustomData.SequenceEqual(other.CustomData)
                 ) &&
                 (
-                    CustomDataSrc == other.CustomDataSrc ||
-                    CustomDataSrc != null &&
-                    CustomDataSrc.Equals(other.CustomDataSrc)
+                    Direction == other.Direction ||
+                    Direction != null &&
+                    Direction.Equals(other.Direction)
                 ) && 
                 (
                     Domain == other.Domain ||
@@ -301,11 +287,6 @@ namespace Plotly.Blazor.Traces
                     Ids != null && other.Ids != null &&
                     Ids.SequenceEqual(other.Ids)
                 ) &&
-                (
-                    IdsSrc == other.IdsSrc ||
-                    IdsSrc != null &&
-                    IdsSrc.Equals(other.IdsSrc)
-                ) && 
                 (
                     Legend == other.Legend ||
                     Legend != null &&
@@ -342,11 +323,6 @@ namespace Plotly.Blazor.Traces
                     MetaArray.SequenceEqual(other.MetaArray)
                 ) &&
                 (
-                    MetaSrc == other.MetaSrc ||
-                    MetaSrc != null &&
-                    MetaSrc.Equals(other.MetaSrc)
-                ) && 
-                (
                     Name == other.Name ||
                     Name != null &&
                     Name.Equals(other.Name)
@@ -365,11 +341,6 @@ namespace Plotly.Blazor.Traces
                     SelectedPoints == other.SelectedPoints ||
                     SelectedPoints != null &&
                     SelectedPoints.Equals(other.SelectedPoints)
-                ) && 
-                (
-                    Stream == other.Stream ||
-                    Stream != null &&
-                    Stream.Equals(other.Stream)
                 ) && 
                 (
                     TextFont == other.TextFont ||
@@ -412,12 +383,11 @@ namespace Plotly.Blazor.Traces
                 if (Type != null) hashCode = hashCode * 59 + Type.GetHashCode();
                 if (Arrangement != null) hashCode = hashCode * 59 + Arrangement.GetHashCode();
                 if (CustomData != null) hashCode = hashCode * 59 + CustomData.GetHashCode();
-                if (CustomDataSrc != null) hashCode = hashCode * 59 + CustomDataSrc.GetHashCode();
+                if (Direction != null) hashCode = hashCode * 59 + Direction.GetHashCode();
                 if (Domain != null) hashCode = hashCode * 59 + Domain.GetHashCode();
                 if (HoverInfo != null) hashCode = hashCode * 59 + HoverInfo.GetHashCode();
                 if (HoverLabel != null) hashCode = hashCode * 59 + HoverLabel.GetHashCode();
                 if (Ids != null) hashCode = hashCode * 59 + Ids.GetHashCode();
-                if (IdsSrc != null) hashCode = hashCode * 59 + IdsSrc.GetHashCode();
                 if (Legend != null) hashCode = hashCode * 59 + Legend.GetHashCode();
                 if (LegendGroupTitle != null) hashCode = hashCode * 59 + LegendGroupTitle.GetHashCode();
                 if (LegendRank != null) hashCode = hashCode * 59 + LegendRank.GetHashCode();
@@ -425,12 +395,10 @@ namespace Plotly.Blazor.Traces
                 if (Link != null) hashCode = hashCode * 59 + Link.GetHashCode();
                 if (Meta != null) hashCode = hashCode * 59 + Meta.GetHashCode();
                 if (MetaArray != null) hashCode = hashCode * 59 + MetaArray.GetHashCode();
-                if (MetaSrc != null) hashCode = hashCode * 59 + MetaSrc.GetHashCode();
                 if (Name != null) hashCode = hashCode * 59 + Name.GetHashCode();
                 if (Node != null) hashCode = hashCode * 59 + Node.GetHashCode();
                 if (Orientation != null) hashCode = hashCode * 59 + Orientation.GetHashCode();
                 if (SelectedPoints != null) hashCode = hashCode * 59 + SelectedPoints.GetHashCode();
-                if (Stream != null) hashCode = hashCode * 59 + Stream.GetHashCode();
                 if (TextFont != null) hashCode = hashCode * 59 + TextFont.GetHashCode();
                 if (UId != null) hashCode = hashCode * 59 + UId.GetHashCode();
                 if (UiRevision != null) hashCode = hashCode * 59 + UiRevision.GetHashCode();

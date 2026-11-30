@@ -36,12 +36,6 @@ namespace Plotly.Blazor.Traces.IsoSurfaceLib.SlicesLib
         public IList<object> Locations { get; set;} 
 
         /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>locations</c>.
-        /// </summary>
-        [JsonPropertyName(@"locationssrc")]
-        public string LocationsSrc { get; set;} 
-
-        /// <summary>
         ///     Determines whether or not slice planes about the y dimension are drawn.
         /// </summary>
         [JsonPropertyName(@"show")]
@@ -73,11 +67,6 @@ namespace Plotly.Blazor.Traces.IsoSurfaceLib.SlicesLib
                     Locations.SequenceEqual(other.Locations)
                 ) &&
                 (
-                    LocationsSrc == other.LocationsSrc ||
-                    LocationsSrc != null &&
-                    LocationsSrc.Equals(other.LocationsSrc)
-                ) && 
-                (
                     Show == other.Show ||
                     Show != null &&
                     Show.Equals(other.Show)
@@ -92,7 +81,6 @@ namespace Plotly.Blazor.Traces.IsoSurfaceLib.SlicesLib
                 var hashCode = 41;
                 if (Fill != null) hashCode = hashCode * 59 + Fill.GetHashCode();
                 if (Locations != null) hashCode = hashCode * 59 + Locations.GetHashCode();
-                if (LocationsSrc != null) hashCode = hashCode * 59 + LocationsSrc.GetHashCode();
                 if (Show != null) hashCode = hashCode * 59 + Show.GetHashCode();
                 return hashCode;
             }

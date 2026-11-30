@@ -29,8 +29,6 @@ namespace Plotly.Blazor
         Choropleth,
         [EnumMember(Value=@"choroplethmap")]
         ChoroplethMap,
-        [EnumMember(Value=@"choroplethmapbox")]
-        ChoroplethMapBox,
         [EnumMember(Value=@"cone")]
         Cone,
         [EnumMember(Value=@"contour")]
@@ -39,8 +37,6 @@ namespace Plotly.Blazor
         ContourCarpet,
         [EnumMember(Value=@"densitymap")]
         DensityMap,
-        [EnumMember(Value=@"densitymapbox")]
-        DensityMapBox,
         [EnumMember(Value=@"funnel")]
         Funnel,
         [EnumMember(Value=@"funnelarea")]
@@ -71,6 +67,8 @@ namespace Plotly.Blazor
         ParCoords,
         [EnumMember(Value=@"pie")]
         Pie,
+        [EnumMember(Value=@"quiver")]
+        Quiver,
         [EnumMember(Value=@"sankey")]
         Sankey,
         [EnumMember(Value=@"scatter")]
@@ -85,8 +83,6 @@ namespace Plotly.Blazor
         ScatterGl,
         [EnumMember(Value=@"scattermap")]
         ScatterMap,
-        [EnumMember(Value=@"scattermapbox")]
-        ScatterMapBox,
         [EnumMember(Value=@"scatterpolar")]
         ScatterPolar,
         [EnumMember(Value=@"scatterpolargl")]

@@ -27,12 +27,6 @@ namespace Plotly.Blazor.LayoutLib.MapLib.LayerLib
         public IList<object> Dash { get; set;} 
 
         /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>dash</c>.
-        /// </summary>
-        [JsonPropertyName(@"dashsrc")]
-        public string DashSrc { get; set;} 
-
-        /// <summary>
         ///     Sets the line width (map.layer.paint.line-width). Has an effect only when
         ///     <c>type</c> is set to <c>line</c>.
         /// </summary>
@@ -60,11 +54,6 @@ namespace Plotly.Blazor.LayoutLib.MapLib.LayerLib
                     Dash.SequenceEqual(other.Dash)
                 ) &&
                 (
-                    DashSrc == other.DashSrc ||
-                    DashSrc != null &&
-                    DashSrc.Equals(other.DashSrc)
-                ) && 
-                (
                     Width == other.Width ||
                     Width != null &&
                     Width.Equals(other.Width)
@@ -78,7 +67,6 @@ namespace Plotly.Blazor.LayoutLib.MapLib.LayerLib
             {
                 var hashCode = 41;
                 if (Dash != null) hashCode = hashCode * 59 + Dash.GetHashCode();
-                if (DashSrc != null) hashCode = hashCode * 59 + DashSrc.GetHashCode();
                 if (Width != null) hashCode = hashCode * 59 + Width.GetHashCode();
                 return hashCode;
             }

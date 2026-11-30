@@ -198,12 +198,6 @@ namespace Plotly.Blazor.LayoutLib.SmithLib
         public IList<object> TickVals { get; set;} 
 
         /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>tickvals</c>.
-        /// </summary>
-        [JsonPropertyName(@"tickvalssrc")]
-        public string TickValsSrc { get; set;} 
-
-        /// <summary>
         ///     Sets the tick width (in px).
         /// </summary>
         [JsonPropertyName(@"tickwidth")]
@@ -352,11 +346,6 @@ namespace Plotly.Blazor.LayoutLib.SmithLib
                     TickVals.SequenceEqual(other.TickVals)
                 ) &&
                 (
-                    TickValsSrc == other.TickValsSrc ||
-                    TickValsSrc != null &&
-                    TickValsSrc.Equals(other.TickValsSrc)
-                ) && 
-                (
                     TickWidth == other.TickWidth ||
                     TickWidth != null &&
                     TickWidth.Equals(other.TickWidth)
@@ -398,7 +387,6 @@ namespace Plotly.Blazor.LayoutLib.SmithLib
                 if (Ticks != null) hashCode = hashCode * 59 + Ticks.GetHashCode();
                 if (TickSuffix != null) hashCode = hashCode * 59 + TickSuffix.GetHashCode();
                 if (TickVals != null) hashCode = hashCode * 59 + TickVals.GetHashCode();
-                if (TickValsSrc != null) hashCode = hashCode * 59 + TickValsSrc.GetHashCode();
                 if (TickWidth != null) hashCode = hashCode * 59 + TickWidth.GetHashCode();
                 if (Visible != null) hashCode = hashCode * 59 + Visible.GetHashCode();
                 return hashCode;

@@ -9,7 +9,9 @@ using System.Runtime.Serialization;
 namespace Plotly.Blazor.Traces.SankeyLib
 {
     /// <summary>
-    ///     Sets the orientation of the Sankey diagram.
+    ///     Sets the orientation of the Sankey diagram. With <c>h</c> (the default),
+    ///     the flow runs horizontally. With <c>v</c>, the flow runs vertically. Use
+    ///     <c>direction</c> to control which side the sources are placed on.
     /// </summary>
     [System.CodeDom.Compiler.GeneratedCode("Plotly.Blazor.Generator", null)]
     [JsonConverter(typeof(EnumConverter))]

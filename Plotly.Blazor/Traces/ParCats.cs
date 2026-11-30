@@ -56,12 +56,6 @@ namespace Plotly.Blazor.Traces
         public IList<decimal?> CountsArray { get; set;} 
 
         /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>counts</c>.
-        /// </summary>
-        [JsonPropertyName(@"countssrc")]
-        public string CountsSrc { get; set;} 
-
-        /// <summary>
         ///     Gets or sets the Dimensions.
         /// </summary>
         [JsonPropertyName(@"dimensions")]
@@ -74,7 +68,7 @@ namespace Plotly.Blazor.Traces
         public Plotly.Blazor.Traces.ParCatsLib.Domain Domain { get; set;} 
 
         /// <summary>
-        ///     Determines which trace information appear on hover. If <c>none</c> or <c>skip</c>
+        ///     Determines what trace information appears on hover. If <c>none</c> or <c>skip</c>
         ///     are set, no information is displayed upon hovering. But, if <c>none</c>
         ///     is set, click and hover events are still fired.
         /// </summary>
@@ -182,12 +176,6 @@ namespace Plotly.Blazor.Traces
         public IList<object> MetaArray { get; set;} 
 
         /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>meta</c>.
-        /// </summary>
-        [JsonPropertyName(@"metasrc")]
-        public string MetaSrc { get; set;} 
-
-        /// <summary>
         ///     Sets the trace name. The trace name appears as the legend item and on hover.
         /// </summary>
         [JsonPropertyName(@"name")]
@@ -200,12 +188,6 @@ namespace Plotly.Blazor.Traces
         /// </summary>
         [JsonPropertyName(@"sortpaths")]
         public Plotly.Blazor.Traces.ParCatsLib.SortPathsEnum? SortPaths { get; set;} 
-
-        /// <summary>
-        ///     Gets or sets the Stream.
-        /// </summary>
-        [JsonPropertyName(@"stream")]
-        public Plotly.Blazor.Traces.ParCatsLib.Stream Stream { get; set;} 
 
         /// <summary>
         ///     Sets the font for the <c>category</c> labels.
@@ -286,11 +268,6 @@ namespace Plotly.Blazor.Traces
                     CountsArray.SequenceEqual(other.CountsArray)
                 ) &&
                 (
-                    CountsSrc == other.CountsSrc ||
-                    CountsSrc != null &&
-                    CountsSrc.Equals(other.CountsSrc)
-                ) && 
-                (
                     Equals(Dimensions, other.Dimensions) ||
                     Dimensions != null && other.Dimensions != null &&
                     Dimensions.SequenceEqual(other.Dimensions)
@@ -351,11 +328,6 @@ namespace Plotly.Blazor.Traces
                     MetaArray.SequenceEqual(other.MetaArray)
                 ) &&
                 (
-                    MetaSrc == other.MetaSrc ||
-                    MetaSrc != null &&
-                    MetaSrc.Equals(other.MetaSrc)
-                ) && 
-                (
                     Name == other.Name ||
                     Name != null &&
                     Name.Equals(other.Name)
@@ -364,11 +336,6 @@ namespace Plotly.Blazor.Traces
                     SortPaths == other.SortPaths ||
                     SortPaths != null &&
                     SortPaths.Equals(other.SortPaths)
-                ) && 
-                (
-                    Stream == other.Stream ||
-                    Stream != null &&
-                    Stream.Equals(other.Stream)
                 ) && 
                 (
                     TickFont == other.TickFont ||
@@ -403,7 +370,6 @@ namespace Plotly.Blazor.Traces
                 if (BundleColors != null) hashCode = hashCode * 59 + BundleColors.GetHashCode();
                 if (Counts != null) hashCode = hashCode * 59 + Counts.GetHashCode();
                 if (CountsArray != null) hashCode = hashCode * 59 + CountsArray.GetHashCode();
-                if (CountsSrc != null) hashCode = hashCode * 59 + CountsSrc.GetHashCode();
                 if (Dimensions != null) hashCode = hashCode * 59 + Dimensions.GetHashCode();
                 if (Domain != null) hashCode = hashCode * 59 + Domain.GetHashCode();
                 if (HoverInfo != null) hashCode = hashCode * 59 + HoverInfo.GetHashCode();
@@ -416,10 +382,8 @@ namespace Plotly.Blazor.Traces
                 if (Line != null) hashCode = hashCode * 59 + Line.GetHashCode();
                 if (Meta != null) hashCode = hashCode * 59 + Meta.GetHashCode();
                 if (MetaArray != null) hashCode = hashCode * 59 + MetaArray.GetHashCode();
-                if (MetaSrc != null) hashCode = hashCode * 59 + MetaSrc.GetHashCode();
                 if (Name != null) hashCode = hashCode * 59 + Name.GetHashCode();
                 if (SortPaths != null) hashCode = hashCode * 59 + SortPaths.GetHashCode();
-                if (Stream != null) hashCode = hashCode * 59 + Stream.GetHashCode();
                 if (TickFont != null) hashCode = hashCode * 59 + TickFont.GetHashCode();
                 if (UId != null) hashCode = hashCode * 59 + UId.GetHashCode();
                 if (UiRevision != null) hashCode = hashCode * 59 + UiRevision.GetHashCode();

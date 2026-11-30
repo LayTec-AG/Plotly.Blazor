@@ -21,16 +21,16 @@ namespace Plotly.Blazor.LayoutLib.GeoLib
     {
         /// <summary>
         ///     If there is a layout grid, use the domain for this column in the grid for
-        ///     this geo subplot . Note that geo subplots are constrained by domain. In
-        ///     general, when <c>projection.scale</c> is set to 1. a map will fit either
-        ///     its x or y domain, but not both.
+        ///     this geo subplot. Note that geo subplots are constrained by domain. In general,
+        ///     when <c>projection.scale</c> is set to 1. a map will fit either its x or
+        ///     y domain, but not both.
         /// </summary>
         [JsonPropertyName(@"column")]
         public int? Column { get; set;} 
 
         /// <summary>
         ///     If there is a layout grid, use the domain for this row in the grid for this
-        ///     geo subplot . Note that geo subplots are constrained by domain. In general,
+        ///     geo subplot. Note that geo subplots are constrained by domain. In general,
         ///     when <c>projection.scale</c> is set to 1. a map will fit either its x or
         ///     y domain, but not both.
         /// </summary>

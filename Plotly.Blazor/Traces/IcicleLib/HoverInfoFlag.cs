@@ -10,9 +10,9 @@ using System.Runtime.Serialization;
 namespace Plotly.Blazor.Traces.IcicleLib
 {
     /// <summary>
-    ///     Determines which trace information appear on hover. If <c>none</c> or <c>skip</c>
-    ///     are set, no information is displayed upon hovering. But, if <c>none</c>
-    ///     is set, click and hover events are still fired.
+    ///     Determines what trace information appears on hover. Flags are rendered in
+    ///     a fixed order; use <c>hovertemplate</c> if you need explicit control over
+    ///     the rendered string, including the order of fields and surrounding text.
     /// </summary>
     [System.CodeDom.Compiler.GeneratedCode("Plotly.Blazor.Generator", null)]
     [Flags]

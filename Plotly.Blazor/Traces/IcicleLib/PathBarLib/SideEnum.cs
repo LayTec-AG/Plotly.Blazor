@@ -9,8 +9,7 @@ using System.Runtime.Serialization;
 namespace Plotly.Blazor.Traces.IcicleLib.PathBarLib
 {
     /// <summary>
-    ///     Determines on which side of the the treemap the <c>pathbar</c> should be
-    ///     presented.
+    ///     Determines on which side of the treemap the <c>pathbar</c> should be presented.
     /// </summary>
     [System.CodeDom.Compiler.GeneratedCode("Plotly.Blazor.Generator", null)]
     [JsonConverter(typeof(EnumConverter))]

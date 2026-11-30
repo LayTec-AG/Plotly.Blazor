@@ -89,7 +89,7 @@ namespace Plotly.Blazor.LayoutLib
         ///     (separated by a space), the position behaves like for <c>paper</c>, but
         ///     refers to the distance in fractions of the domain length from the left of
         ///     the domain of that axis: e.g., &#39;x2 domain&#39; refers to the domain
-        ///     of the second x  axis and a x position of 0.5 refers to the point between
+        ///     of the second x axis and a x position of 0.5 refers to the point between
         ///     the left and the right of the domain of the second x axis.
         /// </summary>
         [JsonPropertyName(@"xref")]
@@ -116,7 +116,7 @@ namespace Plotly.Blazor.LayoutLib
         ///     by <c>domain</c> (separated by a space), the position behaves like for <c>paper</c>,
         ///     but refers to the distance in fractions of the domain length from the bottom
         ///     of the domain of that axis: e.g., &#39;y2 domain&#39; refers to the domain
-        ///     of the second y  axis and a y position of 0.5 refers to the point between
+        ///     of the second y axis and a y position of 0.5 refers to the point between
         ///     the bottom and the top of the domain of the second y axis.
         /// </summary>
         [JsonPropertyName(@"yref")]

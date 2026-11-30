@@ -90,7 +90,7 @@ namespace Plotly.Blazor.Traces.TreeMapLib
         /// <summary>
         ///     Sets the colorscale. Has an effect only if colors is set to a numerical
         ///     array. The colorscale must be an array containing arrays mapping a normalized
-        ///     value to an rgb, rgba, hex, hsl, hsv, or named color string. At minimum,
+        ///     value to an rgb, rgba, hex, hsl, hsla, hwb, or named color string. At minimum,
         ///     a mapping for the lowest (0) and highest (1) values are required. For example,
         ///     &#39;[[0, <c>rgb(0,0,255)</c>], [1, <c>rgb(255,0,0)</c>]]&#39;. To control
         ///     the bounds of the colorscale in color space, use <c>marker.cmin</c> and
@@ -99,12 +99,6 @@ namespace Plotly.Blazor.Traces.TreeMapLib
         /// </summary>
         [JsonPropertyName(@"colorscale")]
         public object ColorScale { get; set;} 
-
-        /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>colors</c>.
-        /// </summary>
-        [JsonPropertyName(@"colorssrc")]
-        public string ColorsSrc { get; set;} 
 
         /// <summary>
         ///     Sets the maximum rounding of corners (in px).
@@ -218,11 +212,6 @@ namespace Plotly.Blazor.Traces.TreeMapLib
                     ColorScale.Equals(other.ColorScale)
                 ) && 
                 (
-                    ColorsSrc == other.ColorsSrc ||
-                    ColorsSrc != null &&
-                    ColorsSrc.Equals(other.ColorsSrc)
-                ) && 
-                (
                     CornerRadius == other.CornerRadius ||
                     CornerRadius != null &&
                     CornerRadius.Equals(other.CornerRadius)
@@ -274,7 +263,6 @@ namespace Plotly.Blazor.Traces.TreeMapLib
                 if (ColorBar != null) hashCode = hashCode * 59 + ColorBar.GetHashCode();
                 if (Colors != null) hashCode = hashCode * 59 + Colors.GetHashCode();
                 if (ColorScale != null) hashCode = hashCode * 59 + ColorScale.GetHashCode();
-                if (ColorsSrc != null) hashCode = hashCode * 59 + ColorsSrc.GetHashCode();
                 if (CornerRadius != null) hashCode = hashCode * 59 + CornerRadius.GetHashCode();
                 if (DepthFade != null) hashCode = hashCode * 59 + DepthFade.GetHashCode();
                 if (Line != null) hashCode = hashCode * 59 + Line.GetHashCode();

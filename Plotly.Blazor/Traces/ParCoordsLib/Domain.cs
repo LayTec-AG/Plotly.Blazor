@@ -21,14 +21,14 @@ namespace Plotly.Blazor.Traces.ParCoordsLib
     {
         /// <summary>
         ///     If there is a layout grid, use the domain for this column in the grid for
-        ///     this parcoords trace .
+        ///     this parcoords trace.
         /// </summary>
         [JsonPropertyName(@"column")]
         public int? Column { get; set;} 
 
         /// <summary>
         ///     If there is a layout grid, use the domain for this row in the grid for this
-        ///     parcoords trace .
+        ///     parcoords trace.
         /// </summary>
         [JsonPropertyName(@"row")]
         public int? Row { get; set;} 

@@ -228,7 +228,7 @@ namespace Plotly.Blazor.LayoutLib
         ///     (separated by a space), the position behaves like for <c>paper</c>, but
         ///     refers to the distance in fractions of the domain length from the left of
         ///     the domain of that axis: e.g., &#39;x2 domain&#39; refers to the domain
-        ///     of the second x  axis and a x position of 0.5 refers to the point between
+        ///     of the second x axis and a x position of 0.5 refers to the point between
         ///     the left and the right of the domain of the second x axis. If an array of
         ///     axis IDs is provided, each <c>x</c> value will refer to the corresponding
         ///     axis, e.g., [<c>x</c>, <c>x2</c>] for a rectangle, line, or circle means
@@ -248,7 +248,7 @@ namespace Plotly.Blazor.LayoutLib
         ///     (separated by a space), the position behaves like for <c>paper</c>, but
         ///     refers to the distance in fractions of the domain length from the left of
         ///     the domain of that axis: e.g., &#39;x2 domain&#39; refers to the domain
-        ///     of the second x  axis and a x position of 0.5 refers to the point between
+        ///     of the second x axis and a x position of 0.5 refers to the point between
         ///     the left and the right of the domain of the second x axis. If an array of
         ///     axis IDs is provided, each <c>x</c> value will refer to the corresponding
         ///     axis, e.g., [<c>x</c>, <c>x2</c>] for a rectangle, line, or circle means
@@ -259,12 +259,6 @@ namespace Plotly.Blazor.LayoutLib
         [JsonPropertyName(@"xref")]
         [Array]
         public IList<string> XRefArray { get; set;} 
-
-        /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>xref</c>.
-        /// </summary>
-        [JsonPropertyName(@"xrefsrc")]
-        public string XRefSrc { get; set;} 
 
         /// <summary>
         ///     Sets the shapes&#39;s sizing mode along the x axis. If set to <c>scaled</c>,
@@ -329,7 +323,7 @@ namespace Plotly.Blazor.LayoutLib
         ///     (separated by a space), the position behaves like for <c>paper</c>, but
         ///     refers to the distance in fractions of the domain length from the bottom
         ///     of the domain of that axis: e.g., &#39;y2 domain&#39; refers to the domain
-        ///     of the second y  axis and a y position of 0.5 refers to the point between
+        ///     of the second y axis and a y position of 0.5 refers to the point between
         ///     the bottom and the top of the domain of the second y axis. If an array of
         ///     axis IDs is provided, each <c>y</c> value will refer to the corresponding
         ///     axis, e.g., [<c>y</c>, <c>y2</c>] for a rectangle, line, or circle means
@@ -349,7 +343,7 @@ namespace Plotly.Blazor.LayoutLib
         ///     (separated by a space), the position behaves like for <c>paper</c>, but
         ///     refers to the distance in fractions of the domain length from the bottom
         ///     of the domain of that axis: e.g., &#39;y2 domain&#39; refers to the domain
-        ///     of the second y  axis and a y position of 0.5 refers to the point between
+        ///     of the second y axis and a y position of 0.5 refers to the point between
         ///     the bottom and the top of the domain of the second y axis. If an array of
         ///     axis IDs is provided, each <c>y</c> value will refer to the corresponding
         ///     axis, e.g., [<c>y</c>, <c>y2</c>] for a rectangle, line, or circle means
@@ -360,12 +354,6 @@ namespace Plotly.Blazor.LayoutLib
         [JsonPropertyName(@"yref")]
         [Array]
         public IList<string> YRefArray { get; set;} 
-
-        /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>yref</c>.
-        /// </summary>
-        [JsonPropertyName(@"yrefsrc")]
-        public string YRefSrc { get; set;} 
 
         /// <summary>
         ///     Sets the shapes&#39;s sizing mode along the y axis. If set to <c>scaled</c>,
@@ -522,11 +510,6 @@ namespace Plotly.Blazor.LayoutLib
                     XRefArray.SequenceEqual(other.XRefArray)
                 ) &&
                 (
-                    XRefSrc == other.XRefSrc ||
-                    XRefSrc != null &&
-                    XRefSrc.Equals(other.XRefSrc)
-                ) && 
-                (
                     XSizeMode == other.XSizeMode ||
                     XSizeMode != null &&
                     XSizeMode.Equals(other.XSizeMode)
@@ -567,11 +550,6 @@ namespace Plotly.Blazor.LayoutLib
                     YRefArray.SequenceEqual(other.YRefArray)
                 ) &&
                 (
-                    YRefSrc == other.YRefSrc ||
-                    YRefSrc != null &&
-                    YRefSrc.Equals(other.YRefSrc)
-                ) && 
-                (
                     YSizeMode == other.YSizeMode ||
                     YSizeMode != null &&
                     YSizeMode.Equals(other.YSizeMode)
@@ -609,7 +587,6 @@ namespace Plotly.Blazor.LayoutLib
                 if (XAnchor != null) hashCode = hashCode * 59 + XAnchor.GetHashCode();
                 if (XRef != null) hashCode = hashCode * 59 + XRef.GetHashCode();
                 if (XRefArray != null) hashCode = hashCode * 59 + XRefArray.GetHashCode();
-                if (XRefSrc != null) hashCode = hashCode * 59 + XRefSrc.GetHashCode();
                 if (XSizeMode != null) hashCode = hashCode * 59 + XSizeMode.GetHashCode();
                 if (Y0 != null) hashCode = hashCode * 59 + Y0.GetHashCode();
                 if (Y0Shift != null) hashCode = hashCode * 59 + Y0Shift.GetHashCode();
@@ -618,7 +595,6 @@ namespace Plotly.Blazor.LayoutLib
                 if (YAnchor != null) hashCode = hashCode * 59 + YAnchor.GetHashCode();
                 if (YRef != null) hashCode = hashCode * 59 + YRef.GetHashCode();
                 if (YRefArray != null) hashCode = hashCode * 59 + YRefArray.GetHashCode();
-                if (YRefSrc != null) hashCode = hashCode * 59 + YRefSrc.GetHashCode();
                 if (YSizeMode != null) hashCode = hashCode * 59 + YSizeMode.GetHashCode();
                 return hashCode;
             }

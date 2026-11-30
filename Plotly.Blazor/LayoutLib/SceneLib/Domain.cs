@@ -21,14 +21,14 @@ namespace Plotly.Blazor.LayoutLib.SceneLib
     {
         /// <summary>
         ///     If there is a layout grid, use the domain for this column in the grid for
-        ///     this scene subplot .
+        ///     this scene subplot.
         /// </summary>
         [JsonPropertyName(@"column")]
         public int? Column { get; set;} 
 
         /// <summary>
         ///     If there is a layout grid, use the domain for this row in the grid for this
-        ///     scene subplot .
+        ///     scene subplot.
         /// </summary>
         [JsonPropertyName(@"row")]
         public int? Row { get; set;} 

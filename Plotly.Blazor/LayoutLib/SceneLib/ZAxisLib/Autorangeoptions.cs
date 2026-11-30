@@ -35,23 +35,23 @@ namespace Plotly.Blazor.LayoutLib.SceneLib.ZAxisLib
         public object ClipMin { get; set;} 
 
         /// <summary>
-        ///     Ensure this value is included in autorange.
+        ///     Extends the autorange to include this value or array of values, even when
+        ///     they fall outside the data range. Has no effect on endpoints set by <c>autorangeoptions.minallowed</c>
+        ///     or <c>autorangeoptions.maxallowed</c>. Subject to <c>autorangeoptions.clipmin</c>
+        ///     and <c>autorangeoptions.clipmax</c>.
         /// </summary>
         [JsonPropertyName(@"include")]
         public object Include { get; set;} 
 
         /// <summary>
-        ///     Ensure this value is included in autorange.
+        ///     Extends the autorange to include this value or array of values, even when
+        ///     they fall outside the data range. Has no effect on endpoints set by <c>autorangeoptions.minallowed</c>
+        ///     or <c>autorangeoptions.maxallowed</c>. Subject to <c>autorangeoptions.clipmin</c>
+        ///     and <c>autorangeoptions.clipmax</c>.
         /// </summary>
         [JsonPropertyName(@"include")]
         [Array]
         public IList<object> IncludeArray { get; set;} 
-
-        /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>include</c>.
-        /// </summary>
-        [JsonPropertyName(@"includesrc")]
-        public string IncludeSrc { get; set;} 
 
         /// <summary>
         ///     Use this value exactly as autorange maximum.
@@ -101,11 +101,6 @@ namespace Plotly.Blazor.LayoutLib.SceneLib.ZAxisLib
                     IncludeArray.SequenceEqual(other.IncludeArray)
                 ) &&
                 (
-                    IncludeSrc == other.IncludeSrc ||
-                    IncludeSrc != null &&
-                    IncludeSrc.Equals(other.IncludeSrc)
-                ) && 
-                (
                     MaxAllowed == other.MaxAllowed ||
                     MaxAllowed != null &&
                     MaxAllowed.Equals(other.MaxAllowed)
@@ -127,7 +122,6 @@ namespace Plotly.Blazor.LayoutLib.SceneLib.ZAxisLib
                 if (ClipMin != null) hashCode = hashCode * 59 + ClipMin.GetHashCode();
                 if (Include != null) hashCode = hashCode * 59 + Include.GetHashCode();
                 if (IncludeArray != null) hashCode = hashCode * 59 + IncludeArray.GetHashCode();
-                if (IncludeSrc != null) hashCode = hashCode * 59 + IncludeSrc.GetHashCode();
                 if (MaxAllowed != null) hashCode = hashCode * 59 + MaxAllowed.GetHashCode();
                 if (MinAllowed != null) hashCode = hashCode * 59 + MinAllowed.GetHashCode();
                 return hashCode;

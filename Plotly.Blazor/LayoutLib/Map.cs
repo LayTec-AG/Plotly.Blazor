@@ -45,6 +45,17 @@ namespace Plotly.Blazor.LayoutLib
         public Plotly.Blazor.LayoutLib.MapLib.Domain Domain { get; set;} 
 
         /// <summary>
+        ///     Determines if this subplot&#39;s view settings are auto-computed to fit
+        ///     trace data. If <c>locations</c> (default), the view is auto-fit to the lon/lat
+        ///     coordinates of the visible trace data. If <c>false</c>, the view settings
+        ///     are used as-is; set this to opt out of auto-fitting. If <c>fitbounds</c>
+        ///     is enabled but a user provides <c>center</c> or <c>zoom</c>, auto-fit will
+        ///     be skipped.
+        /// </summary>
+        [JsonPropertyName(@"fitbounds")]
+        public Plotly.Blazor.LayoutLib.MapLib.FitBoundsEnum? FitBounds { get; set;} 
+
+        /// <summary>
         ///     Gets or sets the Layers.
         /// </summary>
         [JsonPropertyName(@"layers")]
@@ -123,6 +134,11 @@ namespace Plotly.Blazor.LayoutLib
                     Domain.Equals(other.Domain)
                 ) && 
                 (
+                    FitBounds == other.FitBounds ||
+                    FitBounds != null &&
+                    FitBounds.Equals(other.FitBounds)
+                ) && 
+                (
                     Equals(Layers, other.Layers) ||
                     Layers != null && other.Layers != null &&
                     Layers.SequenceEqual(other.Layers)
@@ -159,6 +175,7 @@ namespace Plotly.Blazor.LayoutLib
                 if (Bounds != null) hashCode = hashCode * 59 + Bounds.GetHashCode();
                 if (Center != null) hashCode = hashCode * 59 + Center.GetHashCode();
                 if (Domain != null) hashCode = hashCode * 59 + Domain.GetHashCode();
+                if (FitBounds != null) hashCode = hashCode * 59 + FitBounds.GetHashCode();
                 if (Layers != null) hashCode = hashCode * 59 + Layers.GetHashCode();
                 if (Pitch != null) hashCode = hashCode * 59 + Pitch.GetHashCode();
                 if (Style != null) hashCode = hashCode * 59 + Style.GetHashCode();

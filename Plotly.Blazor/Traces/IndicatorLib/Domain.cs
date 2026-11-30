@@ -21,14 +21,14 @@ namespace Plotly.Blazor.Traces.IndicatorLib
     {
         /// <summary>
         ///     If there is a layout grid, use the domain for this column in the grid for
-        ///     this indicator trace .
+        ///     this indicator trace.
         /// </summary>
         [JsonPropertyName(@"column")]
         public int? Column { get; set;} 
 
         /// <summary>
         ///     If there is a layout grid, use the domain for this row in the grid for this
-        ///     indicator trace .
+        ///     indicator trace.
         /// </summary>
         [JsonPropertyName(@"row")]
         public int? Row { get; set;} 

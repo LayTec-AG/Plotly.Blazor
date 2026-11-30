@@ -21,14 +21,14 @@ namespace Plotly.Blazor.Traces.FunnelAreaLib
     {
         /// <summary>
         ///     If there is a layout grid, use the domain for this column in the grid for
-        ///     this funnelarea trace .
+        ///     this funnelarea trace.
         /// </summary>
         [JsonPropertyName(@"column")]
         public int? Column { get; set;} 
 
         /// <summary>
         ///     If there is a layout grid, use the domain for this row in the grid for this
-        ///     funnelarea trace .
+        ///     funnelarea trace.
         /// </summary>
         [JsonPropertyName(@"row")]
         public int? Row { get; set;} 

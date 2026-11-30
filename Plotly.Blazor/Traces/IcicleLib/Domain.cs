@@ -21,14 +21,14 @@ namespace Plotly.Blazor.Traces.IcicleLib
     {
         /// <summary>
         ///     If there is a layout grid, use the domain for this column in the grid for
-        ///     this icicle trace .
+        ///     this icicle trace.
         /// </summary>
         [JsonPropertyName(@"column")]
         public int? Column { get; set;} 
 
         /// <summary>
         ///     If there is a layout grid, use the domain for this row in the grid for this
-        ///     icicle trace .
+        ///     icicle trace.
         /// </summary>
         [JsonPropertyName(@"row")]
         public int? Row { get; set;} 

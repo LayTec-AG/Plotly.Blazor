@@ -22,24 +22,18 @@ namespace Plotly.Blazor.Traces.ScatterLib
     {
         /// <summary>
         ///     Sets the horizontal alignment of the text content within hover label box.
-        ///     Has an effect only if the hover label text spans more two or more lines
+        ///     Has an effect only if the hover label text spans two or more lines
         /// </summary>
         [JsonPropertyName(@"align")]
         public Plotly.Blazor.Traces.ScatterLib.HoverLabelLib.AlignEnum? Align { get; set;} 
 
         /// <summary>
         ///     Sets the horizontal alignment of the text content within hover label box.
-        ///     Has an effect only if the hover label text spans more two or more lines
+        ///     Has an effect only if the hover label text spans two or more lines
         /// </summary>
         [JsonPropertyName(@"align")]
         [Array]
         public IList<Plotly.Blazor.Traces.ScatterLib.HoverLabelLib.AlignEnum?> AlignArray { get; set;} 
-
-        /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>align</c>.
-        /// </summary>
-        [JsonPropertyName(@"alignsrc")]
-        public string AlignSrc { get; set;} 
 
         /// <summary>
         ///     Sets the background color of the hover labels for this trace
@@ -55,12 +49,6 @@ namespace Plotly.Blazor.Traces.ScatterLib
         public IList<object> BgColorArray { get; set;} 
 
         /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>bgcolor</c>.
-        /// </summary>
-        [JsonPropertyName(@"bgcolorsrc")]
-        public string BgColorSrc { get; set;} 
-
-        /// <summary>
         ///     Sets the border color of the hover labels for this trace.
         /// </summary>
         [JsonPropertyName(@"bordercolor")]
@@ -72,12 +60,6 @@ namespace Plotly.Blazor.Traces.ScatterLib
         [JsonPropertyName(@"bordercolor")]
         [Array]
         public IList<object> BorderColorArray { get; set;} 
-
-        /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>bordercolor</c>.
-        /// </summary>
-        [JsonPropertyName(@"bordercolorsrc")]
-        public string BorderColorSrc { get; set;} 
 
         /// <summary>
         ///     Sets the font used in hover labels.
@@ -105,12 +87,6 @@ namespace Plotly.Blazor.Traces.ScatterLib
         [JsonPropertyName(@"namelength")]
         [Array]
         public IList<int?> NameLengthArray { get; set;} 
-
-        /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>namelength</c>.
-        /// </summary>
-        [JsonPropertyName(@"namelengthsrc")]
-        public string NameLengthSrc { get; set;} 
 
         /// <summary>
         ///     Sets whether or not to show the hover label arrow/triangle pointing to the
@@ -145,11 +121,6 @@ namespace Plotly.Blazor.Traces.ScatterLib
                     AlignArray.SequenceEqual(other.AlignArray)
                 ) &&
                 (
-                    AlignSrc == other.AlignSrc ||
-                    AlignSrc != null &&
-                    AlignSrc.Equals(other.AlignSrc)
-                ) && 
-                (
                     BgColor == other.BgColor ||
                     BgColor != null &&
                     BgColor.Equals(other.BgColor)
@@ -160,11 +131,6 @@ namespace Plotly.Blazor.Traces.ScatterLib
                     BgColorArray.SequenceEqual(other.BgColorArray)
                 ) &&
                 (
-                    BgColorSrc == other.BgColorSrc ||
-                    BgColorSrc != null &&
-                    BgColorSrc.Equals(other.BgColorSrc)
-                ) && 
-                (
                     BorderColor == other.BorderColor ||
                     BorderColor != null &&
                     BorderColor.Equals(other.BorderColor)
@@ -174,11 +140,6 @@ namespace Plotly.Blazor.Traces.ScatterLib
                     BorderColorArray != null && other.BorderColorArray != null &&
                     BorderColorArray.SequenceEqual(other.BorderColorArray)
                 ) &&
-                (
-                    BorderColorSrc == other.BorderColorSrc ||
-                    BorderColorSrc != null &&
-                    BorderColorSrc.Equals(other.BorderColorSrc)
-                ) && 
                 (
                     Font == other.Font ||
                     Font != null &&
@@ -195,11 +156,6 @@ namespace Plotly.Blazor.Traces.ScatterLib
                     NameLengthArray.SequenceEqual(other.NameLengthArray)
                 ) &&
                 (
-                    NameLengthSrc == other.NameLengthSrc ||
-                    NameLengthSrc != null &&
-                    NameLengthSrc.Equals(other.NameLengthSrc)
-                ) && 
-                (
                     ShowArrow == other.ShowArrow ||
                     ShowArrow != null &&
                     ShowArrow.Equals(other.ShowArrow)
@@ -214,17 +170,13 @@ namespace Plotly.Blazor.Traces.ScatterLib
                 var hashCode = 41;
                 if (Align != null) hashCode = hashCode * 59 + Align.GetHashCode();
                 if (AlignArray != null) hashCode = hashCode * 59 + AlignArray.GetHashCode();
-                if (AlignSrc != null) hashCode = hashCode * 59 + AlignSrc.GetHashCode();
                 if (BgColor != null) hashCode = hashCode * 59 + BgColor.GetHashCode();
                 if (BgColorArray != null) hashCode = hashCode * 59 + BgColorArray.GetHashCode();
-                if (BgColorSrc != null) hashCode = hashCode * 59 + BgColorSrc.GetHashCode();
                 if (BorderColor != null) hashCode = hashCode * 59 + BorderColor.GetHashCode();
                 if (BorderColorArray != null) hashCode = hashCode * 59 + BorderColorArray.GetHashCode();
-                if (BorderColorSrc != null) hashCode = hashCode * 59 + BorderColorSrc.GetHashCode();
                 if (Font != null) hashCode = hashCode * 59 + Font.GetHashCode();
                 if (NameLength != null) hashCode = hashCode * 59 + NameLength.GetHashCode();
                 if (NameLengthArray != null) hashCode = hashCode * 59 + NameLengthArray.GetHashCode();
-                if (NameLengthSrc != null) hashCode = hashCode * 59 + NameLengthSrc.GetHashCode();
                 if (ShowArrow != null) hashCode = hashCode * 59 + ShowArrow.GetHashCode();
                 return hashCode;
             }

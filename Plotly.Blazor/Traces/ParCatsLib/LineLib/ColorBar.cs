@@ -38,25 +38,11 @@ namespace Plotly.Blazor.Traces.ParCatsLib.LineLib
         public decimal? BorderWidth { get; set;} 
 
         /// <summary>
-        ///     Sets the step in-between ticks on this axis. Use with <c>tick0</c>. Must
-        ///     be a positive number, or special strings available to <c>log</c> and <c>date</c>
-        ///     axes. If the axis <c>type</c> is <c>log</c>, then ticks are set every 10^(n*dtick)
-        ///     where n is the tick number. For example, to set a tick mark at 1, 10, 100,
-        ///     1000, ... set dtick to 1. To set tick marks at 1, 100, 10000, ... set dtick
-        ///     to 2. To set tick marks at 1, 5, 25, 125, 625, 3125, ... set dtick to log_10(5),
-        ///     or 0.69897000433. <c>log</c> has several special values; <c>L&lt;f&gt;</c>,
-        ///     where <c>f</c> is a positive number, gives ticks linearly spaced in value
-        ///     (but not position). For example <c>tick0</c> = 0.1, <c>dtick</c> = <c>L0.5</c>
-        ///     will put ticks at 0.1, 0.6, 1.1, 1.6 etc. To show powers of 10 plus small
-        ///     digits between, use <c>D1</c> (all digits) or <c>D2</c> (only 2 and 5).
-        ///     <c>tick0</c> is ignored for <c>D1</c> and <c>D2</c>. If the axis <c>type</c>
-        ///     is <c>date</c>, then you must convert the time to milliseconds. For example,
-        ///     to set the interval between ticks to one day, set <c>dtick</c> to 86400000.0.
-        ///     <c>date</c> also has special values <c>M&lt;n&gt;</c> gives ticks spaced
-        ///     by a number of months. <c>n</c> must be a positive integer. To set ticks
-        ///     on the 15th of every third month, set <c>tick0</c> to <c>2000-01-15</c>
-        ///     and <c>dtick</c> to <c>M3</c>. To set ticks every 4 years, set <c>dtick</c>
-        ///     to <c>M48</c>
+        ///     Sets the step in-between ticks on this color bar. Use with <c>tick0</c>.
+        ///     Must be a positive number. Note: unlike on x/y axes, the special <c>log</c>
+        ///     and <c>date</c> string forms (<c>L&lt;f&gt;</c>, <c>D1</c>, <c>D2</c>, <c>M&lt;n&gt;</c>)
+        ///     are not supported here: this axis is always linear, so such strings are
+        ///     silently ignored and the step is set to 1.
         /// </summary>
         [JsonPropertyName(@"dtick")]
         public object DTick { get; set;} 
@@ -310,23 +296,11 @@ namespace Plotly.Blazor.Traces.ParCatsLib.LineLib
         public IList<object> TickText { get; set;} 
 
         /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>ticktext</c>.
-        /// </summary>
-        [JsonPropertyName(@"ticktextsrc")]
-        public string TickTextSrc { get; set;} 
-
-        /// <summary>
         ///     Sets the values at which ticks on this axis appear. Only has an effect if
         ///     <c>tickmode</c> is set to <c>array</c>. Used with <c>ticktext</c>.
         /// </summary>
         [JsonPropertyName(@"tickvals")]
         public IList<object> TickVals { get; set;} 
-
-        /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>tickvals</c>.
-        /// </summary>
-        [JsonPropertyName(@"tickvalssrc")]
-        public string TickValsSrc { get; set;} 
 
         /// <summary>
         ///     Sets the tick width (in px).
@@ -601,20 +575,10 @@ namespace Plotly.Blazor.Traces.ParCatsLib.LineLib
                     TickText.SequenceEqual(other.TickText)
                 ) &&
                 (
-                    TickTextSrc == other.TickTextSrc ||
-                    TickTextSrc != null &&
-                    TickTextSrc.Equals(other.TickTextSrc)
-                ) && 
-                (
                     Equals(TickVals, other.TickVals) ||
                     TickVals != null && other.TickVals != null &&
                     TickVals.SequenceEqual(other.TickVals)
                 ) &&
-                (
-                    TickValsSrc == other.TickValsSrc ||
-                    TickValsSrc != null &&
-                    TickValsSrc.Equals(other.TickValsSrc)
-                ) && 
                 (
                     TickWidth == other.TickWidth ||
                     TickWidth != null &&
@@ -708,9 +672,7 @@ namespace Plotly.Blazor.Traces.ParCatsLib.LineLib
                 if (Ticks != null) hashCode = hashCode * 59 + Ticks.GetHashCode();
                 if (TickSuffix != null) hashCode = hashCode * 59 + TickSuffix.GetHashCode();
                 if (TickText != null) hashCode = hashCode * 59 + TickText.GetHashCode();
-                if (TickTextSrc != null) hashCode = hashCode * 59 + TickTextSrc.GetHashCode();
                 if (TickVals != null) hashCode = hashCode * 59 + TickVals.GetHashCode();
-                if (TickValsSrc != null) hashCode = hashCode * 59 + TickValsSrc.GetHashCode();
                 if (TickWidth != null) hashCode = hashCode * 59 + TickWidth.GetHashCode();
                 if (Title != null) hashCode = hashCode * 59 + Title.GetHashCode();
                 if (X != null) hashCode = hashCode * 59 + X.GetHashCode();

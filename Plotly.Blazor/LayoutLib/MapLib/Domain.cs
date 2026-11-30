@@ -21,14 +21,14 @@ namespace Plotly.Blazor.LayoutLib.MapLib
     {
         /// <summary>
         ///     If there is a layout grid, use the domain for this column in the grid for
-        ///     this map subplot .
+        ///     this map subplot.
         /// </summary>
         [JsonPropertyName(@"column")]
         public int? Column { get; set;} 
 
         /// <summary>
         ///     If there is a layout grid, use the domain for this row in the grid for this
-        ///     map subplot .
+        ///     map subplot.
         /// </summary>
         [JsonPropertyName(@"row")]
         public int? Row { get; set;} 

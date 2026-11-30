@@ -50,22 +50,10 @@ namespace Plotly.Blazor.Traces.SankeyLib
         public IList<Plotly.Blazor.Traces.SankeyLib.LinkLib.ConcentrationScales> ColorScales { get; set;} 
 
         /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>color</c>.
-        /// </summary>
-        [JsonPropertyName(@"colorsrc")]
-        public string ColorSrc { get; set;} 
-
-        /// <summary>
         ///     Assigns extra data to each link.
         /// </summary>
         [JsonPropertyName(@"customdata")]
         public IList<object> CustomData { get; set;} 
-
-        /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>customdata</c>.
-        /// </summary>
-        [JsonPropertyName(@"customdatasrc")]
-        public string CustomDataSrc { get; set;} 
 
         /// <summary>
         ///     Sets the <c>link</c> hover color. It can be a single value, or an array
@@ -87,13 +75,7 @@ namespace Plotly.Blazor.Traces.SankeyLib
         public IList<object> HoverColorArray { get; set;} 
 
         /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>hovercolor</c>.
-        /// </summary>
-        [JsonPropertyName(@"hovercolorsrc")]
-        public string HoverColorSrc { get; set;} 
-
-        /// <summary>
-        ///     Determines which trace information appear when hovering links. If <c>none</c>
+        ///     Determines what trace information appears when hovering links. If <c>none</c>
         ///     or <c>skip</c> are set, no information is displayed upon hovering. But,
         ///     if <c>none</c> is set, click and hover events are still fired.
         /// </summary>
@@ -174,28 +156,24 @@ namespace Plotly.Blazor.Traces.SankeyLib
         public object HoverTemplateFallback { get; set;} 
 
         /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>hovertemplate</c>.
-        /// </summary>
-        [JsonPropertyName(@"hovertemplatesrc")]
-        public string HoverTemplateSrc { get; set;} 
-
-        /// <summary>
         ///     The shown name of the link.
         /// </summary>
         [JsonPropertyName(@"label")]
         public IList<object> Label { get; set;} 
 
         /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>label</c>.
-        /// </summary>
-        [JsonPropertyName(@"labelsrc")]
-        public string LabelSrc { get; set;} 
-
-        /// <summary>
         ///     Gets or sets the Line.
         /// </summary>
         [JsonPropertyName(@"line")]
         public Plotly.Blazor.Traces.SankeyLib.LinkLib.Line Line { get; set;} 
+
+        /// <summary>
+        ///     For <c>auto</c> (the default), the order of links attached to each node
+        ///     is determined automatically by the layout. For <c>input</c>, the order of
+        ///     links at each node is kept the same as the order in the input array.
+        /// </summary>
+        [JsonPropertyName(@"sort")]
+        public Plotly.Blazor.Traces.SankeyLib.LinkLib.SortEnum? Sort { get; set;} 
 
         /// <summary>
         ///     An integer number &#39;[0..nodes.length - 1]&#39; that represents the source
@@ -205,12 +183,6 @@ namespace Plotly.Blazor.Traces.SankeyLib
         public IList<object> Source { get; set;} 
 
         /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>source</c>.
-        /// </summary>
-        [JsonPropertyName(@"sourcesrc")]
-        public string SourceSrc { get; set;} 
-
-        /// <summary>
         ///     An integer number &#39;[0..nodes.length - 1]&#39; that represents the target
         ///     node.
         /// </summary>
@@ -218,22 +190,10 @@ namespace Plotly.Blazor.Traces.SankeyLib
         public IList<object> Target { get; set;} 
 
         /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>target</c>.
-        /// </summary>
-        [JsonPropertyName(@"targetsrc")]
-        public string TargetSrc { get; set;} 
-
-        /// <summary>
         ///     A numeric value representing the flow volume value.
         /// </summary>
         [JsonPropertyName(@"value")]
         public IList<object> Value { get; set;} 
-
-        /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>value</c>.
-        /// </summary>
-        [JsonPropertyName(@"valuesrc")]
-        public string ValueSrc { get; set;} 
 
         /// <inheritdoc />
         public override bool Equals(object obj)
@@ -271,20 +231,10 @@ namespace Plotly.Blazor.Traces.SankeyLib
                     ColorScales.SequenceEqual(other.ColorScales)
                 ) &&
                 (
-                    ColorSrc == other.ColorSrc ||
-                    ColorSrc != null &&
-                    ColorSrc.Equals(other.ColorSrc)
-                ) && 
-                (
                     Equals(CustomData, other.CustomData) ||
                     CustomData != null && other.CustomData != null &&
                     CustomData.SequenceEqual(other.CustomData)
                 ) &&
-                (
-                    CustomDataSrc == other.CustomDataSrc ||
-                    CustomDataSrc != null &&
-                    CustomDataSrc.Equals(other.CustomDataSrc)
-                ) && 
                 (
                     HoverColor == other.HoverColor ||
                     HoverColor != null &&
@@ -295,11 +245,6 @@ namespace Plotly.Blazor.Traces.SankeyLib
                     HoverColorArray != null && other.HoverColorArray != null &&
                     HoverColorArray.SequenceEqual(other.HoverColorArray)
                 ) &&
-                (
-                    HoverColorSrc == other.HoverColorSrc ||
-                    HoverColorSrc != null &&
-                    HoverColorSrc.Equals(other.HoverColorSrc)
-                ) && 
                 (
                     HoverInfo == other.HoverInfo ||
                     HoverInfo != null &&
@@ -326,24 +271,19 @@ namespace Plotly.Blazor.Traces.SankeyLib
                     HoverTemplateFallback.Equals(other.HoverTemplateFallback)
                 ) && 
                 (
-                    HoverTemplateSrc == other.HoverTemplateSrc ||
-                    HoverTemplateSrc != null &&
-                    HoverTemplateSrc.Equals(other.HoverTemplateSrc)
-                ) && 
-                (
                     Equals(Label, other.Label) ||
                     Label != null && other.Label != null &&
                     Label.SequenceEqual(other.Label)
                 ) &&
                 (
-                    LabelSrc == other.LabelSrc ||
-                    LabelSrc != null &&
-                    LabelSrc.Equals(other.LabelSrc)
-                ) && 
-                (
                     Line == other.Line ||
                     Line != null &&
                     Line.Equals(other.Line)
+                ) && 
+                (
+                    Sort == other.Sort ||
+                    Sort != null &&
+                    Sort.Equals(other.Sort)
                 ) && 
                 (
                     Equals(Source, other.Source) ||
@@ -351,29 +291,14 @@ namespace Plotly.Blazor.Traces.SankeyLib
                     Source.SequenceEqual(other.Source)
                 ) &&
                 (
-                    SourceSrc == other.SourceSrc ||
-                    SourceSrc != null &&
-                    SourceSrc.Equals(other.SourceSrc)
-                ) && 
-                (
                     Equals(Target, other.Target) ||
                     Target != null && other.Target != null &&
                     Target.SequenceEqual(other.Target)
                 ) &&
                 (
-                    TargetSrc == other.TargetSrc ||
-                    TargetSrc != null &&
-                    TargetSrc.Equals(other.TargetSrc)
-                ) && 
-                (
                     Equals(Value, other.Value) ||
                     Value != null && other.Value != null &&
                     Value.SequenceEqual(other.Value)
-                ) &&
-                (
-                    ValueSrc == other.ValueSrc ||
-                    ValueSrc != null &&
-                    ValueSrc.Equals(other.ValueSrc)
                 );
         }
 
@@ -387,27 +312,20 @@ namespace Plotly.Blazor.Traces.SankeyLib
                 if (Color != null) hashCode = hashCode * 59 + Color.GetHashCode();
                 if (ColorArray != null) hashCode = hashCode * 59 + ColorArray.GetHashCode();
                 if (ColorScales != null) hashCode = hashCode * 59 + ColorScales.GetHashCode();
-                if (ColorSrc != null) hashCode = hashCode * 59 + ColorSrc.GetHashCode();
                 if (CustomData != null) hashCode = hashCode * 59 + CustomData.GetHashCode();
-                if (CustomDataSrc != null) hashCode = hashCode * 59 + CustomDataSrc.GetHashCode();
                 if (HoverColor != null) hashCode = hashCode * 59 + HoverColor.GetHashCode();
                 if (HoverColorArray != null) hashCode = hashCode * 59 + HoverColorArray.GetHashCode();
-                if (HoverColorSrc != null) hashCode = hashCode * 59 + HoverColorSrc.GetHashCode();
                 if (HoverInfo != null) hashCode = hashCode * 59 + HoverInfo.GetHashCode();
                 if (HoverLabel != null) hashCode = hashCode * 59 + HoverLabel.GetHashCode();
                 if (HoverTemplate != null) hashCode = hashCode * 59 + HoverTemplate.GetHashCode();
                 if (HoverTemplateArray != null) hashCode = hashCode * 59 + HoverTemplateArray.GetHashCode();
                 if (HoverTemplateFallback != null) hashCode = hashCode * 59 + HoverTemplateFallback.GetHashCode();
-                if (HoverTemplateSrc != null) hashCode = hashCode * 59 + HoverTemplateSrc.GetHashCode();
                 if (Label != null) hashCode = hashCode * 59 + Label.GetHashCode();
-                if (LabelSrc != null) hashCode = hashCode * 59 + LabelSrc.GetHashCode();
                 if (Line != null) hashCode = hashCode * 59 + Line.GetHashCode();
+                if (Sort != null) hashCode = hashCode * 59 + Sort.GetHashCode();
                 if (Source != null) hashCode = hashCode * 59 + Source.GetHashCode();
-                if (SourceSrc != null) hashCode = hashCode * 59 + SourceSrc.GetHashCode();
                 if (Target != null) hashCode = hashCode * 59 + Target.GetHashCode();
-                if (TargetSrc != null) hashCode = hashCode * 59 + TargetSrc.GetHashCode();
                 if (Value != null) hashCode = hashCode * 59 + Value.GetHashCode();
-                if (ValueSrc != null) hashCode = hashCode * 59 + ValueSrc.GetHashCode();
                 return hashCode;
             }
         }

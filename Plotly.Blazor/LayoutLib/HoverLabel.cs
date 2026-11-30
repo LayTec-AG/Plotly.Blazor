@@ -19,7 +19,7 @@ namespace Plotly.Blazor.LayoutLib
     {
         /// <summary>
         ///     Sets the horizontal alignment of the text content within hover label box.
-        ///     Has an effect only if the hover label text spans more two or more lines
+        ///     Has an effect only if the hover label text spans two or more lines
         /// </summary>
         [JsonPropertyName(@"align")]
         public Plotly.Blazor.LayoutLib.HoverLabelLib.AlignEnum? Align { get; set;} 

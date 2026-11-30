@@ -359,3 +359,4 @@ titledoubleclick=titleDoubleClick
 xrefsrc=xRefSrc
 yrefsrc=yRefSrc
 legendranksrc=legendRankSrc
+groupdoubleclick=groupDoubleClick

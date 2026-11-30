@@ -21,14 +21,14 @@ namespace Plotly.Blazor.LayoutLib.SmithLib
     {
         /// <summary>
         ///     If there is a layout grid, use the domain for this column in the grid for
-        ///     this smith subplot .
+        ///     this smith subplot.
         /// </summary>
         [JsonPropertyName(@"column")]
         public int? Column { get; set;} 
 
         /// <summary>
         ///     If there is a layout grid, use the domain for this row in the grid for this
-        ///     smith subplot .
+        ///     smith subplot.
         /// </summary>
         [JsonPropertyName(@"row")]
         public int? Row { get; set;} 

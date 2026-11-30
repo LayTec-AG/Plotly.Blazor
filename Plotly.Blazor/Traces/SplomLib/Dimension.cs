@@ -61,12 +61,6 @@ namespace Plotly.Blazor.Traces.SplomLib
         public IList<object> Values { get; set;} 
 
         /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>values</c>.
-        /// </summary>
-        [JsonPropertyName(@"valuessrc")]
-        public string ValuesSrc { get; set;} 
-
-        /// <summary>
         ///     Determines whether or not this dimension is shown on the graph. Note that
         ///     even visible false dimension contribute to the default grid generate by
         ///     this splom trace.
@@ -115,11 +109,6 @@ namespace Plotly.Blazor.Traces.SplomLib
                     Values.SequenceEqual(other.Values)
                 ) &&
                 (
-                    ValuesSrc == other.ValuesSrc ||
-                    ValuesSrc != null &&
-                    ValuesSrc.Equals(other.ValuesSrc)
-                ) && 
-                (
                     Visible == other.Visible ||
                     Visible != null &&
                     Visible.Equals(other.Visible)
@@ -137,7 +126,6 @@ namespace Plotly.Blazor.Traces.SplomLib
                 if (Name != null) hashCode = hashCode * 59 + Name.GetHashCode();
                 if (TemplateItemName != null) hashCode = hashCode * 59 + TemplateItemName.GetHashCode();
                 if (Values != null) hashCode = hashCode * 59 + Values.GetHashCode();
-                if (ValuesSrc != null) hashCode = hashCode * 59 + ValuesSrc.GetHashCode();
                 if (Visible != null) hashCode = hashCode * 59 + Visible.GetHashCode();
                 return hashCode;
             }

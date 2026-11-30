@@ -40,12 +40,6 @@ namespace Plotly.Blazor.Traces.ChoroplethLib.MarkerLib
         public IList<object> ColorArray { get; set;} 
 
         /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>color</c>.
-        /// </summary>
-        [JsonPropertyName(@"colorsrc")]
-        public string ColorSrc { get; set;} 
-
-        /// <summary>
         ///     Sets the width (in px) of the lines bounding the marker points.
         /// </summary>
         [JsonPropertyName(@"width")]
@@ -57,12 +51,6 @@ namespace Plotly.Blazor.Traces.ChoroplethLib.MarkerLib
         [JsonPropertyName(@"width")]
         [Array]
         public IList<decimal?> WidthArray { get; set;} 
-
-        /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>width</c>.
-        /// </summary>
-        [JsonPropertyName(@"widthsrc")]
-        public string WidthSrc { get; set;} 
 
         /// <inheritdoc />
         public override bool Equals(object obj)
@@ -90,11 +78,6 @@ namespace Plotly.Blazor.Traces.ChoroplethLib.MarkerLib
                     ColorArray.SequenceEqual(other.ColorArray)
                 ) &&
                 (
-                    ColorSrc == other.ColorSrc ||
-                    ColorSrc != null &&
-                    ColorSrc.Equals(other.ColorSrc)
-                ) && 
-                (
                     Width == other.Width ||
                     Width != null &&
                     Width.Equals(other.Width)
@@ -103,11 +86,6 @@ namespace Plotly.Blazor.Traces.ChoroplethLib.MarkerLib
                     Equals(WidthArray, other.WidthArray) ||
                     WidthArray != null && other.WidthArray != null &&
                     WidthArray.SequenceEqual(other.WidthArray)
-                ) &&
-                (
-                    WidthSrc == other.WidthSrc ||
-                    WidthSrc != null &&
-                    WidthSrc.Equals(other.WidthSrc)
                 );
         }
 
@@ -119,10 +97,8 @@ namespace Plotly.Blazor.Traces.ChoroplethLib.MarkerLib
                 var hashCode = 41;
                 if (Color != null) hashCode = hashCode * 59 + Color.GetHashCode();
                 if (ColorArray != null) hashCode = hashCode * 59 + ColorArray.GetHashCode();
-                if (ColorSrc != null) hashCode = hashCode * 59 + ColorSrc.GetHashCode();
                 if (Width != null) hashCode = hashCode * 59 + Width.GetHashCode();
                 if (WidthArray != null) hashCode = hashCode * 59 + WidthArray.GetHashCode();
-                if (WidthSrc != null) hashCode = hashCode * 59 + WidthSrc.GetHashCode();
                 return hashCode;
             }
         }

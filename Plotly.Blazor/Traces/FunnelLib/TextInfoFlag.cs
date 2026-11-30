@@ -10,9 +10,11 @@ using System.Runtime.Serialization;
 namespace Plotly.Blazor.Traces.FunnelLib
 {
     /// <summary>
-    ///     Determines which trace information appear on the graph. In the case of having
+    ///     Determines what trace information appears on the graph. In the case of having
     ///     multiple funnels, percentages &amp; totals are computed separately (per
-    ///     trace).
+    ///     trace). Flags are rendered in a fixed order; use <c>texttemplate</c> if
+    ///     you need explicit control over the rendered string, including the order
+    ///     of fields and surrounding text.
     /// </summary>
     [System.CodeDom.Compiler.GeneratedCode("Plotly.Blazor.Generator", null)]
     [Flags]

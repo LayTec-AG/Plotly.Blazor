@@ -27,12 +27,6 @@ namespace Plotly.Blazor.Traces.PieLib
         public IList<object> Colors { get; set;} 
 
         /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>colors</c>.
-        /// </summary>
-        [JsonPropertyName(@"colorssrc")]
-        public string ColorsSrc { get; set;} 
-
-        /// <summary>
         ///     Gets or sets the Line.
         /// </summary>
         [JsonPropertyName(@"line")]
@@ -65,11 +59,6 @@ namespace Plotly.Blazor.Traces.PieLib
                     Colors.SequenceEqual(other.Colors)
                 ) &&
                 (
-                    ColorsSrc == other.ColorsSrc ||
-                    ColorsSrc != null &&
-                    ColorsSrc.Equals(other.ColorsSrc)
-                ) && 
-                (
                     Line == other.Line ||
                     Line != null &&
                     Line.Equals(other.Line)
@@ -88,7 +77,6 @@ namespace Plotly.Blazor.Traces.PieLib
             {
                 var hashCode = 41;
                 if (Colors != null) hashCode = hashCode * 59 + Colors.GetHashCode();
-                if (ColorsSrc != null) hashCode = hashCode * 59 + ColorsSrc.GetHashCode();
                 if (Line != null) hashCode = hashCode * 59 + Line.GetHashCode();
                 if (Pattern != null) hashCode = hashCode * 59 + Pattern.GetHashCode();
                 return hashCode;

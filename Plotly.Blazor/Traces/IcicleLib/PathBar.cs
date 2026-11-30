@@ -24,8 +24,7 @@ namespace Plotly.Blazor.Traces.IcicleLib
         public Plotly.Blazor.Traces.IcicleLib.PathBarLib.EdgeShapeEnum? EdgeShape { get; set;} 
 
         /// <summary>
-        ///     Determines on which side of the the treemap the <c>pathbar</c> should be
-        ///     presented.
+        ///     Determines on which side of the treemap the <c>pathbar</c> should be presented.
         /// </summary>
         [JsonPropertyName(@"side")]
         public Plotly.Blazor.Traces.IcicleLib.PathBarLib.SideEnum? Side { get; set;} 

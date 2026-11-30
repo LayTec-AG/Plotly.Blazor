@@ -40,12 +40,6 @@ namespace Plotly.Blazor.Traces.ScatterPolarLib
         public IList<decimal?> BackOffArray { get; set;} 
 
         /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>backoff</c>.
-        /// </summary>
-        [JsonPropertyName(@"backoffsrc")]
-        public string BackoffSrc { get; set;} 
-
-        /// <summary>
         ///     Sets the line color.
         /// </summary>
         [JsonPropertyName(@"color")]
@@ -107,11 +101,6 @@ namespace Plotly.Blazor.Traces.ScatterPolarLib
                     BackOffArray.SequenceEqual(other.BackOffArray)
                 ) &&
                 (
-                    BackoffSrc == other.BackoffSrc ||
-                    BackoffSrc != null &&
-                    BackoffSrc.Equals(other.BackoffSrc)
-                ) && 
-                (
                     Color == other.Color ||
                     Color != null &&
                     Color.Equals(other.Color)
@@ -146,7 +135,6 @@ namespace Plotly.Blazor.Traces.ScatterPolarLib
                 var hashCode = 41;
                 if (BackOff != null) hashCode = hashCode * 59 + BackOff.GetHashCode();
                 if (BackOffArray != null) hashCode = hashCode * 59 + BackOffArray.GetHashCode();
-                if (BackoffSrc != null) hashCode = hashCode * 59 + BackoffSrc.GetHashCode();
                 if (Color != null) hashCode = hashCode * 59 + Color.GetHashCode();
                 if (Dash != null) hashCode = hashCode * 59 + Dash.GetHashCode();
                 if (Shape != null) hashCode = hashCode * 59 + Shape.GetHashCode();

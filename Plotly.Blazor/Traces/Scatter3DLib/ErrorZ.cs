@@ -35,18 +35,6 @@ namespace Plotly.Blazor.Traces.Scatter3DLib
         public IList<object> ArrayMinus { get; set;} 
 
         /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>arrayminus</c>.
-        /// </summary>
-        [JsonPropertyName(@"arrayminussrc")]
-        public string ArrayMinusSrc { get; set;} 
-
-        /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>array</c>.
-        /// </summary>
-        [JsonPropertyName(@"arraysrc")]
-        public string ArraySrc { get; set;} 
-
-        /// <summary>
         ///     Sets the stroke color of the error bars.
         /// </summary>
         [JsonPropertyName(@"color")]
@@ -143,16 +131,6 @@ namespace Plotly.Blazor.Traces.Scatter3DLib
                     ArrayMinus.SequenceEqual(other.ArrayMinus)
                 ) &&
                 (
-                    ArrayMinusSrc == other.ArrayMinusSrc ||
-                    ArrayMinusSrc != null &&
-                    ArrayMinusSrc.Equals(other.ArrayMinusSrc)
-                ) && 
-                (
-                    ArraySrc == other.ArraySrc ||
-                    ArraySrc != null &&
-                    ArraySrc.Equals(other.ArraySrc)
-                ) && 
-                (
                     Color == other.Color ||
                     Color != null &&
                     Color.Equals(other.Color)
@@ -212,8 +190,6 @@ namespace Plotly.Blazor.Traces.Scatter3DLib
                 var hashCode = 41;
                 if (Array != null) hashCode = hashCode * 59 + Array.GetHashCode();
                 if (ArrayMinus != null) hashCode = hashCode * 59 + ArrayMinus.GetHashCode();
-                if (ArrayMinusSrc != null) hashCode = hashCode * 59 + ArrayMinusSrc.GetHashCode();
-                if (ArraySrc != null) hashCode = hashCode * 59 + ArraySrc.GetHashCode();
                 if (Color != null) hashCode = hashCode * 59 + Color.GetHashCode();
                 if (Symmetric != null) hashCode = hashCode * 59 + Symmetric.GetHashCode();
                 if (Thickness != null) hashCode = hashCode * 59 + Thickness.GetHashCode();

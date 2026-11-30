@@ -32,7 +32,7 @@ namespace Plotly.Blazor.LayoutLib
         ///     in a graph. Similar to <c>config.modeBarButtonsToAdd</c> option. This may
         ///     include <c>v1hovermode</c>, <c>hoverclosest</c>, <c>hovercompare</c>, <c>togglehover</c>,
         ///     <c>togglespikelines</c>, <c>drawline</c>, <c>drawopenpath</c>, <c>drawclosedpath</c>,
-        ///     <c>drawcircle</c>, <c>drawrect</c>, <c>eraseshape</c>.
+        ///     <c>drawcircle</c>, <c>drawrect</c>, <c>eraseshape</c>, <c>downloadJson</c>.
         /// </summary>
         [JsonPropertyName(@"add")]
         public string Add { get; set;} 
@@ -43,17 +43,11 @@ namespace Plotly.Blazor.LayoutLib
         ///     in a graph. Similar to <c>config.modeBarButtonsToAdd</c> option. This may
         ///     include <c>v1hovermode</c>, <c>hoverclosest</c>, <c>hovercompare</c>, <c>togglehover</c>,
         ///     <c>togglespikelines</c>, <c>drawline</c>, <c>drawopenpath</c>, <c>drawclosedpath</c>,
-        ///     <c>drawcircle</c>, <c>drawrect</c>, <c>eraseshape</c>.
+        ///     <c>drawcircle</c>, <c>drawrect</c>, <c>eraseshape</c>, <c>downloadJson</c>.
         /// </summary>
         [JsonPropertyName(@"add")]
         [Array]
         public IList<string> AddArray { get; set;} 
-
-        /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>add</c>.
-        /// </summary>
-        [JsonPropertyName(@"addsrc")]
-        public string AddSrc { get; set;} 
 
         /// <summary>
         ///     Sets the background color of the modebar.
@@ -79,15 +73,14 @@ namespace Plotly.Blazor.LayoutLib
         ///     <c>hovercompare</c>, <c>lasso</c>, <c>lasso2d</c>, <c>orbitRotation</c>,
         ///     <c>orbitrotation</c>, <c>pan</c>, <c>pan2d</c>, <c>pan3d</c>, <c>reset</c>,
         ///     <c>resetCameraDefault3d</c>, <c>resetCameraLastSave3d</c>, <c>resetGeo</c>,
-        ///     <c>resetSankeyGroup</c>, <c>resetScale2d</c>, <c>resetViewMap</c>, <c>resetViewMapbox</c>,
-        ///     <c>resetViews</c>, <c>resetcameradefault</c>, <c>resetcameralastsave</c>,
-        ///     <c>resetsankeygroup</c>, <c>resetscale</c>, <c>resetview</c>, <c>resetviews</c>,
-        ///     <c>select</c>, <c>select2d</c>, <c>sendChartToCloud</c>, <c>sendcharttocloud</c>,
-        ///     <c>tableRotation</c>, <c>tablerotation</c>, <c>toImage</c>, <c>toggleHover</c>,
-        ///     <c>toggleSpikelines</c>, <c>togglehover</c>, <c>togglespikelines</c>, <c>toimage</c>,
-        ///     <c>zoom</c>, <c>zoom2d</c>, <c>zoom3d</c>, <c>zoomIn2d</c>, <c>zoomInGeo</c>,
-        ///     <c>zoomInMap</c>, <c>zoomInMapbox</c>, <c>zoomOut2d</c>, <c>zoomOutGeo</c>,
-        ///     <c>zoomOutMap</c>, <c>zoomOutMapbox</c>, <c>zoomin</c>, <c>zoomout</c>.
+        ///     <c>resetSankeyGroup</c>, <c>resetScale2d</c>, <c>resetViewMap</c>, <c>resetViews</c>,
+        ///     <c>resetcameradefault</c>, <c>resetcameralastsave</c>, <c>resetsankeygroup</c>,
+        ///     <c>resetscale</c>, <c>resetview</c>, <c>resetviews</c>, <c>select</c>, <c>select2d</c>,
+        ///     <c>sendChartToCloud</c>, <c>sendcharttocloud</c>, <c>tableRotation</c>,
+        ///     <c>tablerotation</c>, <c>toImage</c>, <c>toggleHover</c>, <c>toggleSpikelines</c>,
+        ///     <c>togglehover</c>, <c>togglespikelines</c>, <c>toimage</c>, <c>zoom</c>,
+        ///     <c>zoom2d</c>, <c>zoom3d</c>, <c>zoomIn2d</c>, <c>zoomInGeo</c>, <c>zoomInMap</c>,
+        ///     <c>zoomOut2d</c>, <c>zoomOutGeo</c>, <c>zoomOutMap</c>, <c>zoomin</c>, <c>zoomout</c>.
         /// </summary>
         [JsonPropertyName(@"remove")]
         public string Remove { get; set;} 
@@ -98,25 +91,18 @@ namespace Plotly.Blazor.LayoutLib
         ///     <c>hovercompare</c>, <c>lasso</c>, <c>lasso2d</c>, <c>orbitRotation</c>,
         ///     <c>orbitrotation</c>, <c>pan</c>, <c>pan2d</c>, <c>pan3d</c>, <c>reset</c>,
         ///     <c>resetCameraDefault3d</c>, <c>resetCameraLastSave3d</c>, <c>resetGeo</c>,
-        ///     <c>resetSankeyGroup</c>, <c>resetScale2d</c>, <c>resetViewMap</c>, <c>resetViewMapbox</c>,
-        ///     <c>resetViews</c>, <c>resetcameradefault</c>, <c>resetcameralastsave</c>,
-        ///     <c>resetsankeygroup</c>, <c>resetscale</c>, <c>resetview</c>, <c>resetviews</c>,
-        ///     <c>select</c>, <c>select2d</c>, <c>sendChartToCloud</c>, <c>sendcharttocloud</c>,
-        ///     <c>tableRotation</c>, <c>tablerotation</c>, <c>toImage</c>, <c>toggleHover</c>,
-        ///     <c>toggleSpikelines</c>, <c>togglehover</c>, <c>togglespikelines</c>, <c>toimage</c>,
-        ///     <c>zoom</c>, <c>zoom2d</c>, <c>zoom3d</c>, <c>zoomIn2d</c>, <c>zoomInGeo</c>,
-        ///     <c>zoomInMap</c>, <c>zoomInMapbox</c>, <c>zoomOut2d</c>, <c>zoomOutGeo</c>,
-        ///     <c>zoomOutMap</c>, <c>zoomOutMapbox</c>, <c>zoomin</c>, <c>zoomout</c>.
+        ///     <c>resetSankeyGroup</c>, <c>resetScale2d</c>, <c>resetViewMap</c>, <c>resetViews</c>,
+        ///     <c>resetcameradefault</c>, <c>resetcameralastsave</c>, <c>resetsankeygroup</c>,
+        ///     <c>resetscale</c>, <c>resetview</c>, <c>resetviews</c>, <c>select</c>, <c>select2d</c>,
+        ///     <c>sendChartToCloud</c>, <c>sendcharttocloud</c>, <c>tableRotation</c>,
+        ///     <c>tablerotation</c>, <c>toImage</c>, <c>toggleHover</c>, <c>toggleSpikelines</c>,
+        ///     <c>togglehover</c>, <c>togglespikelines</c>, <c>toimage</c>, <c>zoom</c>,
+        ///     <c>zoom2d</c>, <c>zoom3d</c>, <c>zoomIn2d</c>, <c>zoomInGeo</c>, <c>zoomInMap</c>,
+        ///     <c>zoomOut2d</c>, <c>zoomOutGeo</c>, <c>zoomOutMap</c>, <c>zoomin</c>, <c>zoomout</c>.
         /// </summary>
         [JsonPropertyName(@"remove")]
         [Array]
         public IList<string> RemoveArray { get; set;} 
-
-        /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>remove</c>.
-        /// </summary>
-        [JsonPropertyName(@"removesrc")]
-        public string RemoveSrc { get; set;} 
 
         /// <summary>
         ///     Controls persistence of user-driven changes related to the modebar, including
@@ -157,11 +143,6 @@ namespace Plotly.Blazor.LayoutLib
                     AddArray.SequenceEqual(other.AddArray)
                 ) &&
                 (
-                    AddSrc == other.AddSrc ||
-                    AddSrc != null &&
-                    AddSrc.Equals(other.AddSrc)
-                ) && 
-                (
                     BgColor == other.BgColor ||
                     BgColor != null &&
                     BgColor.Equals(other.BgColor)
@@ -187,11 +168,6 @@ namespace Plotly.Blazor.LayoutLib
                     RemoveArray.SequenceEqual(other.RemoveArray)
                 ) &&
                 (
-                    RemoveSrc == other.RemoveSrc ||
-                    RemoveSrc != null &&
-                    RemoveSrc.Equals(other.RemoveSrc)
-                ) && 
-                (
                     UiRevision == other.UiRevision ||
                     UiRevision != null &&
                     UiRevision.Equals(other.UiRevision)
@@ -207,13 +183,11 @@ namespace Plotly.Blazor.LayoutLib
                 if (ActiveColor != null) hashCode = hashCode * 59 + ActiveColor.GetHashCode();
                 if (Add != null) hashCode = hashCode * 59 + Add.GetHashCode();
                 if (AddArray != null) hashCode = hashCode * 59 + AddArray.GetHashCode();
-                if (AddSrc != null) hashCode = hashCode * 59 + AddSrc.GetHashCode();
                 if (BgColor != null) hashCode = hashCode * 59 + BgColor.GetHashCode();
                 if (Color != null) hashCode = hashCode * 59 + Color.GetHashCode();
                 if (Orientation != null) hashCode = hashCode * 59 + Orientation.GetHashCode();
                 if (Remove != null) hashCode = hashCode * 59 + Remove.GetHashCode();
                 if (RemoveArray != null) hashCode = hashCode * 59 + RemoveArray.GetHashCode();
-                if (RemoveSrc != null) hashCode = hashCode * 59 + RemoveSrc.GetHashCode();
                 if (UiRevision != null) hashCode = hashCode * 59 + UiRevision.GetHashCode();
                 return hashCode;
             }

@@ -43,12 +43,6 @@ namespace Plotly.Blazor.Traces.ScatterGeoLib
         public Plotly.Blazor.Traces.ScatterGeoLib.MarkerLib.AngleRefEnum? AngleRef { get; set;} 
 
         /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>angle</c>.
-        /// </summary>
-        [JsonPropertyName(@"anglesrc")]
-        public string AngleSrc { get; set;} 
-
-        /// <summary>
         ///     Determines whether the colorscale is a default palette (&#39;autocolorscale:
         ///     true&#39;) or the palette determined by <c>marker.colorscale</c>. Has an
         ///     effect only if in <c>marker.color</c> is set to a numerical array. In case
@@ -133,8 +127,8 @@ namespace Plotly.Blazor.Traces.ScatterGeoLib
         /// <summary>
         ///     Sets the colorscale. Has an effect only if in <c>marker.color</c> is set
         ///     to a numerical array. The colorscale must be an array containing arrays
-        ///     mapping a normalized value to an rgb, rgba, hex, hsl, hsv, or named color
-        ///     string. At minimum, a mapping for the lowest (0) and highest (1) values
+        ///     mapping a normalized value to an rgb, rgba, hex, hsl, hsla, hwb, or named
+        ///     color string. At minimum, a mapping for the lowest (0) and highest (1) values
         ///     are required. For example, &#39;[[0, <c>rgb(0,0,255)</c>], [1, <c>rgb(255,0,0)</c>]]&#39;.
         ///     To control the bounds of the colorscale in color space, use <c>marker.cmin</c>
         ///     and <c>marker.cmax</c>. Alternatively, <c>colorscale</c> may be a palette
@@ -142,12 +136,6 @@ namespace Plotly.Blazor.Traces.ScatterGeoLib
         /// </summary>
         [JsonPropertyName(@"colorscale")]
         public object ColorScale { get; set;} 
-
-        /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>color</c>.
-        /// </summary>
-        [JsonPropertyName(@"colorsrc")]
-        public string ColorSrc { get; set;} 
 
         /// <summary>
         ///     Gets or sets the Gradient.
@@ -173,12 +161,6 @@ namespace Plotly.Blazor.Traces.ScatterGeoLib
         [JsonPropertyName(@"opacity")]
         [Array]
         public IList<decimal?> OpacityArray { get; set;} 
-
-        /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>opacity</c>.
-        /// </summary>
-        [JsonPropertyName(@"opacitysrc")]
-        public string OpacitySrc { get; set;} 
 
         /// <summary>
         ///     Reverses the color mapping if true. Has an effect only if in <c>marker.color</c>
@@ -232,12 +214,6 @@ namespace Plotly.Blazor.Traces.ScatterGeoLib
         public decimal? SizeRef { get; set;} 
 
         /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>size</c>.
-        /// </summary>
-        [JsonPropertyName(@"sizesrc")]
-        public string SizeSrc { get; set;} 
-
-        /// <summary>
         ///     Moves the marker away from the data point in the direction of <c>angle</c>
         ///     (in px). This can be useful for example if you have another marker at this
         ///     location and you want to point an arrowhead marker at it.
@@ -253,12 +229,6 @@ namespace Plotly.Blazor.Traces.ScatterGeoLib
         [JsonPropertyName(@"standoff")]
         [Array]
         public IList<decimal?> StandoffArray { get; set;} 
-
-        /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>standoff</c>.
-        /// </summary>
-        [JsonPropertyName(@"standoffsrc")]
-        public string StandoffSrc { get; set;} 
 
         /// <summary>
         ///     Sets the marker symbol type. Adding 100 is equivalent to appending <c>-open</c>
@@ -278,12 +248,6 @@ namespace Plotly.Blazor.Traces.ScatterGeoLib
         [JsonPropertyName(@"symbol")]
         [Array]
         public IList<Plotly.Blazor.Traces.ScatterGeoLib.MarkerLib.SymbolEnum?> SymbolArray { get; set;} 
-
-        /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>symbol</c>.
-        /// </summary>
-        [JsonPropertyName(@"symbolsrc")]
-        public string SymbolSrc { get; set;} 
 
         /// <inheritdoc />
         public override bool Equals(object obj)
@@ -314,11 +278,6 @@ namespace Plotly.Blazor.Traces.ScatterGeoLib
                     AngleRef == other.AngleRef ||
                     AngleRef != null &&
                     AngleRef.Equals(other.AngleRef)
-                ) && 
-                (
-                    AngleSrc == other.AngleSrc ||
-                    AngleSrc != null &&
-                    AngleSrc.Equals(other.AngleSrc)
                 ) && 
                 (
                     AutoColorScale == other.AutoColorScale ||
@@ -371,11 +330,6 @@ namespace Plotly.Blazor.Traces.ScatterGeoLib
                     ColorScale.Equals(other.ColorScale)
                 ) && 
                 (
-                    ColorSrc == other.ColorSrc ||
-                    ColorSrc != null &&
-                    ColorSrc.Equals(other.ColorSrc)
-                ) && 
-                (
                     Gradient == other.Gradient ||
                     Gradient != null &&
                     Gradient.Equals(other.Gradient)
@@ -395,11 +349,6 @@ namespace Plotly.Blazor.Traces.ScatterGeoLib
                     OpacityArray != null && other.OpacityArray != null &&
                     OpacityArray.SequenceEqual(other.OpacityArray)
                 ) &&
-                (
-                    OpacitySrc == other.OpacitySrc ||
-                    OpacitySrc != null &&
-                    OpacitySrc.Equals(other.OpacitySrc)
-                ) && 
                 (
                     ReverseScale == other.ReverseScale ||
                     ReverseScale != null &&
@@ -436,11 +385,6 @@ namespace Plotly.Blazor.Traces.ScatterGeoLib
                     SizeRef.Equals(other.SizeRef)
                 ) && 
                 (
-                    SizeSrc == other.SizeSrc ||
-                    SizeSrc != null &&
-                    SizeSrc.Equals(other.SizeSrc)
-                ) && 
-                (
                     Standoff == other.Standoff ||
                     Standoff != null &&
                     Standoff.Equals(other.Standoff)
@@ -451,11 +395,6 @@ namespace Plotly.Blazor.Traces.ScatterGeoLib
                     StandoffArray.SequenceEqual(other.StandoffArray)
                 ) &&
                 (
-                    StandoffSrc == other.StandoffSrc ||
-                    StandoffSrc != null &&
-                    StandoffSrc.Equals(other.StandoffSrc)
-                ) && 
-                (
                     Symbol == other.Symbol ||
                     Symbol != null &&
                     Symbol.Equals(other.Symbol)
@@ -464,11 +403,6 @@ namespace Plotly.Blazor.Traces.ScatterGeoLib
                     Equals(SymbolArray, other.SymbolArray) ||
                     SymbolArray != null && other.SymbolArray != null &&
                     SymbolArray.SequenceEqual(other.SymbolArray)
-                ) &&
-                (
-                    SymbolSrc == other.SymbolSrc ||
-                    SymbolSrc != null &&
-                    SymbolSrc.Equals(other.SymbolSrc)
                 );
         }
 
@@ -481,7 +415,6 @@ namespace Plotly.Blazor.Traces.ScatterGeoLib
                 if (Angle != null) hashCode = hashCode * 59 + Angle.GetHashCode();
                 if (AngleArray != null) hashCode = hashCode * 59 + AngleArray.GetHashCode();
                 if (AngleRef != null) hashCode = hashCode * 59 + AngleRef.GetHashCode();
-                if (AngleSrc != null) hashCode = hashCode * 59 + AngleSrc.GetHashCode();
                 if (AutoColorScale != null) hashCode = hashCode * 59 + AutoColorScale.GetHashCode();
                 if (CAuto != null) hashCode = hashCode * 59 + CAuto.GetHashCode();
                 if (CMax != null) hashCode = hashCode * 59 + CMax.GetHashCode();
@@ -492,12 +425,10 @@ namespace Plotly.Blazor.Traces.ScatterGeoLib
                 if (ColorAxis != null) hashCode = hashCode * 59 + ColorAxis.GetHashCode();
                 if (ColorBar != null) hashCode = hashCode * 59 + ColorBar.GetHashCode();
                 if (ColorScale != null) hashCode = hashCode * 59 + ColorScale.GetHashCode();
-                if (ColorSrc != null) hashCode = hashCode * 59 + ColorSrc.GetHashCode();
                 if (Gradient != null) hashCode = hashCode * 59 + Gradient.GetHashCode();
                 if (Line != null) hashCode = hashCode * 59 + Line.GetHashCode();
                 if (Opacity != null) hashCode = hashCode * 59 + Opacity.GetHashCode();
                 if (OpacityArray != null) hashCode = hashCode * 59 + OpacityArray.GetHashCode();
-                if (OpacitySrc != null) hashCode = hashCode * 59 + OpacitySrc.GetHashCode();
                 if (ReverseScale != null) hashCode = hashCode * 59 + ReverseScale.GetHashCode();
                 if (ShowScale != null) hashCode = hashCode * 59 + ShowScale.GetHashCode();
                 if (Size != null) hashCode = hashCode * 59 + Size.GetHashCode();
@@ -505,13 +436,10 @@ namespace Plotly.Blazor.Traces.ScatterGeoLib
                 if (SizeMin != null) hashCode = hashCode * 59 + SizeMin.GetHashCode();
                 if (SizeMode != null) hashCode = hashCode * 59 + SizeMode.GetHashCode();
                 if (SizeRef != null) hashCode = hashCode * 59 + SizeRef.GetHashCode();
-                if (SizeSrc != null) hashCode = hashCode * 59 + SizeSrc.GetHashCode();
                 if (Standoff != null) hashCode = hashCode * 59 + Standoff.GetHashCode();
                 if (StandoffArray != null) hashCode = hashCode * 59 + StandoffArray.GetHashCode();
-                if (StandoffSrc != null) hashCode = hashCode * 59 + StandoffSrc.GetHashCode();
                 if (Symbol != null) hashCode = hashCode * 59 + Symbol.GetHashCode();
                 if (SymbolArray != null) hashCode = hashCode * 59 + SymbolArray.GetHashCode();
-                if (SymbolSrc != null) hashCode = hashCode * 59 + SymbolSrc.GetHashCode();
                 return hashCode;
             }
         }

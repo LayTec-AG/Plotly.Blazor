@@ -1,0 +1,81 @@
+@using Plotly.Blazor.AnimationLib
+@using Animation = Plotly.Blazor.Animation
+@using Transition = Plotly.Blazor.AnimationLib.Transition
+@using Frame = Plotly.Blazor.AnimationLib.Frame
+@using Plotly.Blazor.LayoutLib
+@using Plotly.Blazor.Traces.ScatterLib
+
+<MudStack Row="true" Class="mb-2">
+    <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="PlayGrowth">Play "growth"</MudButton>
+    <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="PlayAll">Play all frames</MudButton>
+    <MudButton Variant="Variant.Outlined" OnClick="AddFrame">Add a frame</MudButton>
+</MudStack>
+
+<PlotlyChart style="height: 60vh; min-height: 350px" @ref="chart"
+             @bind-Config="config" @bind-Layout="layout" @bind-Data="data" @bind-Frames="frames"/>
+
+<MudText Typo="Typo.body2">Frames: @string.Join(", ", frames.Select(f => $"{f.Name} ({f.Group})"))</MudText>
+
+@code
+{
+    [CascadingParameter]
+    private MudTheme Theme { get; set; }
+
+    private PlotlyChart chart;
+    private Config config;
+    private Layout layout;
+    private IList<ITrace> data;
+    private IList<Frames> frames;
+
+    protected override void OnInitialized()
+    {
+        config = new Config { Responsive = true };
+
+        layout = new Layout
+        {
+            Title = new Title { Text = GetType().Name },
+            PaperBgColor = Theme.PaletteDark.Surface.ToString(),
+            PlotBgColor = Theme.PaletteDark.Surface.ToString(),
+            Font = new Font { Color = Theme.PaletteDark.TextPrimary.ToString() },
+            YAxis = [new YAxis { Range = [0, 12] }]
+        };
+
+        data = [Points("start", 1)];
+
+        // the frames given to the chart are registered with plotly.js and can be animated right away
+        frames =
+        [
+            new Frames { Name = "small", Group = "growth", Data = Points("small", 3) },
+            new Frames { Name = "medium", Group = "growth", Data = Points("medium", 6) },
+            new Frames { Name = "large", Group = "growth", Data = Points("large", 9) }
+        ];
+    }
+
+    private static Scatter Points(string name, double height) => new()
+    {
+        Name = name,
+        Mode = ModeFlag.Lines | ModeFlag.Markers,
+        X = Enumerable.Range(0, 8).Cast<object>().ToList(),
+        Y = Enumerable.Range(0, 8).Select(i => (object)(height * (1 + Math.Sin(i)) / 2 + 1)).ToList()
+    };
+
+    private static Animation Smooth => new()
+    {
+        Frame = new Frame { Duration = 500, Redraw = false },
+        Transition = new Transition { Duration = 400 },
+        Mode = ModeEnum.Immediate
+    };
+
+    // a string animates through a group (or a single frame of that name)
+    private Task PlayGrowth() => chart.Animate("growth", Smooth);
+
+    // null animates through all frames in order
+    private Task PlayAll() => chart.Animate((IEnumerable<string>)null, Smooth);
+
+    private async Task AddFrame()
+    {
+        var name = $"extra {frames.Count(f => f.Group == "extra") + 1}";
+        await chart.AddFrames([new Frames { Name = name, Group = "extra", Data = Points(name, Random.Shared.Next(2, 11)) }]);
+        await chart.Animate([name], Smooth);
+    }
+}

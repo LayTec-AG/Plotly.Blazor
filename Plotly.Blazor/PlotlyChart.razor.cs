@@ -1161,7 +1161,8 @@ namespace Plotly.Blazor
         public Action<IEnumerable<EventDataPoint>> UnhoverAction { get; set; }
 
         /// <summary>
-        ///     Called on a double click into the plot (plotly resets the axes then), after <see cref="SubscribeDoubleClickEvent" />.
+        ///     Called on a double click into a plot with axes, where plotly.js resets the zoom; pies and other plots without axes
+        ///     raise no double click. Needs <see cref="SubscribeDoubleClickEvent" />.
         /// </summary>
         [Parameter]
         public Action DoubleClickAction { get; set; }

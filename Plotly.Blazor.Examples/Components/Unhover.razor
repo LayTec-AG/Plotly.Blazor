@@ -1,0 +1,62 @@
+@using Plotly.Blazor.Interop
+@using Plotly.Blazor.LayoutLib
+
+<PlotlyChart style="height: 60vh; min-height: 350px" @ref="chart"
+             @bind-Config="config" @bind-Layout="layout" @bind-Data="data"
+             HoverAction="Hovered" UnhoverAction="Unhovered" AfterRender="SubscribeEvents"/>
+
+<MudText>@(hovered == null ? "Not hovering" : $"Hovering {hovered.Label}: {hovered.Value} (customdata {hovered.CustomData})")</MudText>
+
+@code
+{
+    [CascadingParameter]
+    private MudTheme Theme { get; set; }
+
+    private PlotlyChart chart;
+    private Config config;
+    private Layout layout;
+    private IList<ITrace> data;
+    private EventDataPoint hovered;
+
+    protected override void OnInitialized()
+    {
+        config = new Config { Responsive = true };
+
+        layout = new Layout
+        {
+            Title = new Title { Text = GetType().Name },
+            PaperBgColor = Theme.PaletteDark.Surface.ToString(),
+            Font = new Font { Color = Theme.PaletteDark.TextPrimary.ToString() }
+        };
+
+        // a pie reports Label and Value instead of X and Y; CustomData comes back as given
+        data =
+        [
+            new Pie
+            {
+                Labels = new List<object> { "Oxygen", "Hydrogen", "Carbon", "Nitrogen" },
+                Values = new List<object> { 4500, 2500, 1053, 500 },
+                CustomData = new List<object> { "O", "H", "C", "N" }
+            }
+        ];
+    }
+
+    private void Hovered(IEnumerable<EventDataPoint> points)
+    {
+        hovered = points.FirstOrDefault();
+        StateHasChanged();
+    }
+
+    // plotly.js raises unhover when the mouse leaves the hovered points
+    private void Unhovered(IEnumerable<EventDataPoint> points)
+    {
+        hovered = null;
+        StateHasChanged();
+    }
+
+    private async void SubscribeEvents()
+    {
+        await chart.SubscribeHoverEvent();
+        await chart.SubscribeUnhoverEvent();
+    }
+}

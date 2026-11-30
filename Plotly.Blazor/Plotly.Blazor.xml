@@ -797,6 +797,12 @@
                 trace definition.
             </summary>
         </member>
+        <member name="P:Plotly.Blazor.Frames.DataArray">
+            <summary>
+                A list of traces this frame modifies. The format is identical to the normal
+                trace definition.
+            </summary>
+        </member>
         <member name="P:Plotly.Blazor.Frames.Group">
             <summary>
                 An identifier that specifies the group to which the frame belongs, used
@@ -911,6 +917,21 @@
         <member name="P:Plotly.Blazor.Interop.EventDataPoint.Lon">
             <summary>
                 The Lon as an object to be compatible to multiple data types.
+            </summary>
+        </member>
+        <member name="P:Plotly.Blazor.Interop.EventDataPoint.Label">
+            <summary>
+                The label of the point, e.g. the slice of a pie or sunburst chart.
+            </summary>
+        </member>
+        <member name="P:Plotly.Blazor.Interop.EventDataPoint.Value">
+            <summary>
+                The value of the point, e.g. the size of a pie slice.
+            </summary>
+        </member>
+        <member name="P:Plotly.Blazor.Interop.EventDataPoint.CustomData">
+            <summary>
+                The customdata entry of the point, as given in the trace.
             </summary>
         </member>
         <member name="T:Plotly.Blazor.Interop.LegendEventDataPoint">
@@ -23741,6 +23762,63 @@
             <param name = "cancellationToken">CancellationToken</param>
             <returns>Task</returns>
         </member>
+        <member name="M:Plotly.Blazor.PlotlyChart.AddTraces(System.Collections.Generic.IEnumerable{Plotly.Blazor.ITrace},System.Collections.Generic.IEnumerable{System.Int32},System.Threading.CancellationToken)">
+            <summary>
+                Adds several traces with one call. Without indices they are appended; otherwise trace i ends up at indices[i]
+                (negative indices count from the end), as in Plotly.addTraces.
+            </summary>
+            <param name="traces">Traces to be added.</param>
+            <param name="indices">Optional target index per trace.</param>
+            <param name="cancellationToken">CancellationToken</param>
+            <returns>Task</returns>
+        </member>
+        <member name="M:Plotly.Blazor.PlotlyChart.DeleteTraces(System.Collections.Generic.IEnumerable{System.Int32},System.Threading.CancellationToken)">
+            <summary>
+                Removes several traces with one call. Negative indices count from the end. An index outside the data or a
+                repeated one throws and removes nothing, as plotly.js rejects the whole call.
+            </summary>
+            <param name="indices">Indices of the traces to be removed.</param>
+            <param name="cancellationToken">CancellationToken</param>
+            <returns>Task</returns>
+        </member>
+        <member name="M:Plotly.Blazor.PlotlyChart.MoveTraces(System.Collections.Generic.IEnumerable{System.Int32},System.Collections.Generic.IEnumerable{System.Int32},System.Threading.CancellationToken)">
+            <summary>
+                Moves traces to new positions, as Plotly.moveTraces: trace currentIndices[i] ends up at newIndices[i]; without
+                newIndices the traces go to the end in the given order. Negative indices count from the end.
+            </summary>
+            <param name="currentIndices">Indices of the traces to be moved.</param>
+            <param name="newIndices">Optional target index per trace.</param>
+            <param name="cancellationToken">CancellationToken</param>
+            <returns>Task</returns>
+        </member>
+        <member name="M:Plotly.Blazor.PlotlyChart.AddFrames(System.Collections.Generic.IEnumerable{Plotly.Blazor.Frames},System.Threading.CancellationToken)">
+            <summary>
+                Adds animation frames, as Plotly.addFrames: a frame named like one that existed before the call replaces it,
+                all others are appended. plotly.js names a frame without a name "frame N"; <see cref="P:Plotly.Blazor.PlotlyChart.Frames" /> keeps it unnamed.
+            </summary>
+            <param name="frames">Frames to be added.</param>
+            <param name="cancellationToken">CancellationToken</param>
+            <returns>Task</returns>
+        </member>
+        <member name="M:Plotly.Blazor.PlotlyChart.Animate(System.Collections.Generic.IEnumerable{System.String},Plotly.Blazor.Animation,System.Threading.CancellationToken)">
+            <summary>
+                Starts an animation through frames, as Plotly.animate. The task ends when plotly.js has the call, not when the
+                animation has finished, so that the next call can still interrupt a running animation.
+            </summary>
+            <param name="frameNames">Names of the frames to animate through; null animates through all frames.</param>
+            <param name="animation">How to animate (frame duration, transition, mode); null uses plotly's defaults.</param>
+            <param name="cancellationToken">CancellationToken</param>
+            <returns>Task</returns>
+        </member>
+        <member name="M:Plotly.Blazor.PlotlyChart.Animate(System.String,Plotly.Blazor.Animation,System.Threading.CancellationToken)">
+            <summary>
+                Starts an animation through the frames of a group (or the single frame of that name), as Plotly.animate with a name.
+            </summary>
+            <param name="frameOrGroupName">Name of a frame group, or of one frame.</param>
+            <param name="animation">How to animate; null uses the plotly.js defaults.</param>
+            <param name="cancellationToken">CancellationToken</param>
+            <returns>Task</returns>
+        </member>
         <member name="M:Plotly.Blazor.PlotlyChart.ExtendTrace(System.Object,System.Object,System.Int32,System.Nullable{System.Int32},System.Threading.CancellationToken)">
             <summary>
                 Extends a trace, determined by the index, with the specified object x, y.
@@ -23905,6 +23983,16 @@
                 Objects are currently required for accommodating different plot value types
             </summary>
         </member>
+        <member name="P:Plotly.Blazor.PlotlyChart.UnhoverAction">
+            <summary>
+                Called when the mouse leaves hovered points, after <see cref="M:Plotly.Blazor.PlotlyChart.SubscribeUnhoverEvent(System.Threading.CancellationToken)" />.
+            </summary>
+        </member>
+        <member name="P:Plotly.Blazor.PlotlyChart.DoubleClickAction">
+            <summary>
+                Called on a double click into the plot (plotly resets the axes then), after <see cref="M:Plotly.Blazor.PlotlyChart.SubscribeDoubleClickEvent(System.Threading.CancellationToken)" />.
+            </summary>
+        </member>
         <member name="P:Plotly.Blazor.PlotlyChart.SelectedAction">
             <summary>
                 Defines the action that should happen when the SelectedEvent is triggered.
@@ -23939,6 +24027,17 @@
                 Objects are currently required for accommodating different plot value types.
             </summary>
             <param name = "eventData"></param>
+        </member>
+        <member name="M:Plotly.Blazor.PlotlyChart.UnhoverEvent(System.Collections.Generic.IEnumerable{Plotly.Blazor.Interop.EventDataPoint})">
+            <summary>
+                Called by plotly.js when the mouse leaves hovered points.
+            </summary>
+            <param name="eventData">The points that were hovered.</param>
+        </member>
+        <member name="M:Plotly.Blazor.PlotlyChart.DoubleClickEvent">
+            <summary>
+                Called by plotly.js on a double click into the plot.
+            </summary>
         </member>
         <member name="M:Plotly.Blazor.PlotlyChart.SelectedEvent(System.Collections.Generic.IEnumerable{Plotly.Blazor.Interop.EventDataPoint})">
             <summary>
@@ -23976,6 +24075,20 @@
                 Subscribes to the hover event of the chart.
             </summary>
             <param name = "cancellationToken">CancellationToken</param>
+            <returns>Task</returns>
+        </member>
+        <member name="M:Plotly.Blazor.PlotlyChart.SubscribeUnhoverEvent(System.Threading.CancellationToken)">
+            <summary>
+                Subscribes the unhover event; <see cref="P:Plotly.Blazor.PlotlyChart.UnhoverAction" /> receives it.
+            </summary>
+            <param name="cancellationToken">CancellationToken</param>
+            <returns>Task</returns>
+        </member>
+        <member name="M:Plotly.Blazor.PlotlyChart.SubscribeDoubleClickEvent(System.Threading.CancellationToken)">
+            <summary>
+                Subscribes the double click event; <see cref="P:Plotly.Blazor.PlotlyChart.DoubleClickAction" /> receives it.
+            </summary>
+            <param name="cancellationToken">CancellationToken</param>
             <returns>Task</returns>
         </member>
         <member name="M:Plotly.Blazor.PlotlyChart.SubscribeSelectedEvent(System.Threading.CancellationToken)">
@@ -24066,6 +24179,44 @@
                 Can be used to delete a trace.
             </summary>
             <param name="index">The index of the trace, which should be removed.</param>
+            <param name="cancellationToken">CancellationToken</param>
+        </member>
+        <member name="M:Plotly.Blazor.PlotlyJsInterop.AddTraces(System.Collections.Generic.IEnumerable{Plotly.Blazor.ITrace},System.Collections.Generic.IEnumerable{System.Int32},System.Threading.CancellationToken)">
+            <summary>
+                Adds several traces with one call.
+            </summary>
+            <param name="traces">The traces.</param>
+            <param name="indices">Optional target index per trace.</param>
+            <param name="cancellationToken">CancellationToken</param>
+        </member>
+        <member name="M:Plotly.Blazor.PlotlyJsInterop.DeleteTraces(System.Collections.Generic.IEnumerable{System.Int32},System.Threading.CancellationToken)">
+            <summary>
+                Removes several traces with one call.
+            </summary>
+            <param name="indices">The indices of the traces.</param>
+            <param name="cancellationToken">CancellationToken</param>
+        </member>
+        <member name="M:Plotly.Blazor.PlotlyJsInterop.MoveTraces(System.Collections.Generic.IEnumerable{System.Int32},System.Collections.Generic.IEnumerable{System.Int32},System.Threading.CancellationToken)">
+            <summary>
+                Moves traces to new positions.
+            </summary>
+            <param name="currentIndices">The indices of the traces to move.</param>
+            <param name="newIndices">Optional target index per trace; without them the traces go to the end.</param>
+            <param name="cancellationToken">CancellationToken</param>
+        </member>
+        <member name="M:Plotly.Blazor.PlotlyJsInterop.AddFrames(System.Collections.Generic.IEnumerable{Plotly.Blazor.Frames},System.Threading.CancellationToken)">
+            <summary>
+                Adds animation frames.
+            </summary>
+            <param name="frames">The frames.</param>
+            <param name="cancellationToken">CancellationToken</param>
+        </member>
+        <member name="M:Plotly.Blazor.PlotlyJsInterop.Animate(System.Object,Plotly.Blazor.Animation,System.Threading.CancellationToken)">
+            <summary>
+                Animates to frames.
+            </summary>
+            <param name="frameOrGroupNames">Frame names (a list), a group or frame name (a string), or null for all frames.</param>
+            <param name="animation">The animation attributes; null for the plotly.js defaults.</param>
             <param name="cancellationToken">CancellationToken</param>
         </member>
         <member name="M:Plotly.Blazor.PlotlyJsInterop.DownloadImage(Plotly.Blazor.ImageFormat,System.UInt32,System.UInt32,System.String,System.Threading.CancellationToken)">
@@ -24177,6 +24328,13 @@
             </summary>
             <param name="cancellationToken">CancellationToken</param>
         </member>
+        <member name="M:Plotly.Blazor.PlotlyJsInterop.SubscribeEvent(System.String,System.Threading.CancellationToken)">
+            <summary>
+                Subscribes a plotly event through the interop function of that name.
+            </summary>
+            <param name="subscribeFunction">The exported subscribe function, e.g. subscribeUnhoverEvent.</param>
+            <param name="cancellationToken">CancellationToken</param>
+        </member>
         <member name="M:Plotly.Blazor.PlotlyJsInterop.SubscribeClickEvent(System.Threading.CancellationToken)">
             <summary>
                 Can be used to subscribe click events for points.
@@ -24239,6 +24397,27 @@
         </member>
         <member name="M:Plotly.Blazor.PolymorphicConverter.CreateConverter(System.Type,System.Text.Json.JsonSerializerOptions)">
             <inheritdoc />
+        </member>
+        <member name="T:Plotly.Blazor.TraceOrder">
+            <summary>
+                Keeps <see cref="P:Plotly.Blazor.PlotlyChart.Data" /> in the order plotly.js gives its traces, so .NET and the browser agree after
+                addTraces/moveTraces. The rules follow plotly.js (src/plot_api/plot_api.js, moveTraces and positivifyIndices).
+            </summary>
+        </member>
+        <member name="M:Plotly.Blazor.TraceOrder.Positive(System.Collections.Generic.IEnumerable{System.Int32},System.Int32)">
+            <summary>Negative indices count from the end: -1 is the last of <paramref name="count" /> items.</summary>
+        </member>
+        <member name="M:Plotly.Blazor.TraceOrder.Checked(System.Collections.Generic.IEnumerable{System.Int32},System.Int32,System.String)">
+            <summary>
+                The indices made positive; throws like plotly.js, which rejects the whole call, when one is outside the
+                <paramref name="count" /> items or two name the same item.
+            </summary>
+        </member>
+        <member name="M:Plotly.Blazor.TraceOrder.Move``1(System.Collections.Generic.IList{``0},System.Collections.Generic.IReadOnlyList{System.Int32},System.Collections.Generic.IReadOnlyList{System.Int32})">
+            <summary>
+                Moves the items at <paramref name="current" /> so that item current[i] ends up at target[i]; without targets they go
+                to the end in the given order.
+            </summary>
         </member>
         <member name="T:Plotly.Blazor.Traces.Bar">
             <summary>

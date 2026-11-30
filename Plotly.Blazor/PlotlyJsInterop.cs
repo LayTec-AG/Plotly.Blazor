@@ -20,12 +20,12 @@ namespace Plotly.Blazor;
 /// <param name="useBasicVersion"></param>
 public class PlotlyJsInterop(IJSRuntime jsRuntime, PlotlyChart chart, bool useBasicVersion) : IAsyncDisposable, IDisposable
 {
-    private const string InteropPath = "./_content/Plotly.Blazor/plotly-interop-7.2.0.js";
+    private const string InteropPath = "./_content/Plotly.Blazor/plotly-interop-8.0.0.js";
     private const string PlotlyPath = "./_content/Plotly.Blazor/plotly-4.3.1.min.js";
     private const string PlotlyBasicPath = "./_content/Plotly.Blazor/plotly-basic-4.3.1.min.js";
 
     private readonly DotNetObjectReference<PlotlyChart> dotNetObj = DotNetObjectReference.Create(chart);
-    private readonly Lazy<Task<IJSObjectReference>> moduleTask = new(LoadModulesAsync(jsRuntime, useBasicVersion));
+    private readonly Lazy<Task<IJSObjectReference>> moduleTask = new(() => LoadModulesAsync(jsRuntime, useBasicVersion));
     private readonly SemaphoreSlim lifecycleSemaphore = new(1, 1);
     private int disposeState;
 
@@ -164,6 +164,74 @@ public class PlotlyJsInterop(IJSRuntime jsRuntime, PlotlyChart chart, bool useBa
             runtime.InvokeVoidAsync("deleteTrace",
                 cancellationToken,
                 currentChart.Id, index), cancellationToken);
+    }
+
+    /// <summary>
+    ///     Adds several traces with one call.
+    /// </summary>
+    /// <param name="traces">The traces.</param>
+    /// <param name="indices">Optional target index per trace.</param>
+    /// <param name="cancellationToken">CancellationToken</param>
+    public async Task AddTraces(IEnumerable<ITrace> traces, IEnumerable<int> indices, CancellationToken cancellationToken)
+    {
+        await ExecuteAsync((runtime, currentChart) =>
+            runtime.InvokeVoidAsync("addTraces",
+                cancellationToken,
+                currentChart.Id,
+                traces.Select(trace => trace?.PrepareJsInterop(SerializerOptions)), indices), cancellationToken);
+    }
+
+    /// <summary>
+    ///     Removes several traces with one call.
+    /// </summary>
+    /// <param name="indices">The indices of the traces.</param>
+    /// <param name="cancellationToken">CancellationToken</param>
+    public async Task DeleteTraces(IEnumerable<int> indices, CancellationToken cancellationToken)
+    {
+        await ExecuteAsync((runtime, currentChart) =>
+            runtime.InvokeVoidAsync("deleteTraces", cancellationToken, currentChart.Id, indices), cancellationToken);
+    }
+
+    /// <summary>
+    ///     Moves traces to new positions.
+    /// </summary>
+    /// <param name="currentIndices">The indices of the traces to move.</param>
+    /// <param name="newIndices">Optional target index per trace; without them the traces go to the end.</param>
+    /// <param name="cancellationToken">CancellationToken</param>
+    public async Task MoveTraces(IEnumerable<int> currentIndices, IEnumerable<int> newIndices, CancellationToken cancellationToken)
+    {
+        await ExecuteAsync((runtime, currentChart) =>
+            runtime.InvokeVoidAsync("moveTraces", cancellationToken, currentChart.Id, currentIndices, newIndices), cancellationToken);
+    }
+
+    /// <summary>
+    ///     Adds animation frames.
+    /// </summary>
+    /// <param name="frames">The frames.</param>
+    /// <param name="cancellationToken">CancellationToken</param>
+    public async Task AddFrames(IEnumerable<Frames> frames, CancellationToken cancellationToken)
+    {
+        await ExecuteAsync((runtime, currentChart) =>
+            runtime.InvokeVoidAsync("addFrames",
+                cancellationToken,
+                currentChart.Id,
+                frames.PrepareJsInterop(SerializerOptions)), cancellationToken);
+    }
+
+    /// <summary>
+    ///     Animates to frames.
+    /// </summary>
+    /// <param name="frameOrGroupNames">Frame names (a list), a group or frame name (a string), or null for all frames.</param>
+    /// <param name="animation">The animation attributes; null for the plotly.js defaults.</param>
+    /// <param name="cancellationToken">CancellationToken</param>
+    public async Task Animate(object frameOrGroupNames, Animation animation, CancellationToken cancellationToken)
+    {
+        await ExecuteAsync((runtime, currentChart) =>
+            runtime.InvokeVoidAsync("animate",
+                cancellationToken,
+                currentChart.Id,
+                frameOrGroupNames,
+                animation?.PrepareJsInterop(SerializerOptions)), cancellationToken);
     }
 
     /// <summary>
@@ -363,6 +431,18 @@ public class PlotlyJsInterop(IJSRuntime jsRuntime, PlotlyChart chart, bool useBa
     {
         await ExecuteAsync((runtime, currentChart) =>
             runtime.InvokeVoidAsync("subscribeLegendClickEvent", cancellationToken, dotNetObj, currentChart.Id),
+            cancellationToken);
+    }
+
+    /// <summary>
+    ///     Subscribes a plotly event through the interop function of that name.
+    /// </summary>
+    /// <param name="subscribeFunction">The exported subscribe function, e.g. subscribeUnhoverEvent.</param>
+    /// <param name="cancellationToken">CancellationToken</param>
+    public async Task SubscribeEvent(string subscribeFunction, CancellationToken cancellationToken)
+    {
+        await ExecuteAsync((runtime, currentChart) =>
+            runtime.InvokeVoidAsync(subscribeFunction, cancellationToken, dotNetObj, currentChart.Id),
             cancellationToken);
     }
 

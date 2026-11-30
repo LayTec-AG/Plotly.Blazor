@@ -68,7 +68,7 @@ namespace Plotly.Blazor
             {
                 foreach (var item in items)
                 {
-                    list.Insert(0, item);
+                    list.Insert(index++, item);
                 }
             }
         }
@@ -144,51 +144,38 @@ namespace Plotly.Blazor
             options ??= new JsonSerializerOptions();
 
             var newObj = JsonSerializer.Deserialize(jsonString, obj.GetType(), options);
+            MergeInto(obj, newObj);
+            return obj;
+        }
 
-            foreach (var property in newObj.GetType()
-                .GetProperties(BindingFlags.Instance | BindingFlags.Public | BindingFlags.FlattenHierarchy)
-                .Where(p => p.CanWrite))
+        // Copies every value set in source onto target; a nested plotly object (Title, Marker, ...) that target already has is
+        // merged the same way, so a partial update keeps the target's other nested values.
+        private static void MergeInto(object target, object source)
+        {
+            foreach (var property in source.GetType()
+                         .GetProperties(BindingFlags.Instance | BindingFlags.Public | BindingFlags.FlattenHierarchy)
+                         .Where(p => p.CanWrite && p.CanRead && p.GetIndexParameters().Length == 0))
             {
-                if (!obj.GetType()
-                    .GetProperties(BindingFlags.Instance | BindingFlags.Public | BindingFlags.FlattenHierarchy)
-                    .Where(p => p.CanWrite).Any(x => x.Name == property.Name && property.GetValue(newObj) != default))
+                var value = property.GetValue(source);
+                if (value == null)
                 {
                     continue;
                 }
 
-                if (property.GetType().IsClass &&
-                    property.PropertyType.Assembly.FullName == typeof(T).Assembly.FullName)
+                var current = property.GetValue(target);
+                if (current != null && IsPlotlyObject(property.PropertyType))
                 {
-                    var mapMethod = typeof(Extensions).GetMethod("Populate");
-                    if (mapMethod == null)
-                    {
-                        throw new NullReferenceException(nameof(mapMethod));
-                    }
-
-                    var genericMethod = mapMethod.MakeGenericMethod(property.GetValue(newObj).GetType());
-                    var obj2 = genericMethod.Invoke(null,
-                        new[]
-                        {
-                            property.GetValue(newObj), JsonSerializer.Serialize(property.GetValue(newObj).ToString())
-                        });
-
-                    foreach (var property2 in obj2.GetType().GetProperties())
-                    {
-                        if (property2.GetValue(obj2) != null)
-                        {
-                            property?.GetValue(obj)?.GetType()?.GetProperty(property2.Name)
-                                ?.SetValue(property.GetValue(obj), property2.GetValue(obj2));
-                        }
-                    }
+                    MergeInto(current, value);
                 }
                 else
                 {
-                    property.SetValue(obj, property.GetValue(newObj));
+                    property.SetValue(target, value);
                 }
             }
-
-            return obj;
         }
+
+        private static bool IsPlotlyObject(Type type) =>
+            type.IsClass && type != typeof(string) && type.Assembly == typeof(Extensions).Assembly && !typeof(System.Collections.IEnumerable).IsAssignableFrom(type);
 
         /// <summary>
         ///     Updates the properties of a given object, using a json string.

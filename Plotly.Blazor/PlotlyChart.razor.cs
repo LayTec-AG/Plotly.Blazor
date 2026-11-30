@@ -204,7 +204,7 @@ namespace Plotly.Blazor
         /// <returns>Task</returns>
         public async Task Relayout<T>(T value, CancellationToken cancellationToken = default)
         {
-            if (value.Equals(default)) return;
+            if (value == null || value.Equals(default(T))) return;
 
             Layout ??= new Layout();
 
@@ -373,7 +373,7 @@ namespace Plotly.Blazor
             }
             else
             {
-                index = index < 0 ? Data.Count - index : index;
+                index = index < 0 ? Data.Count + index : index;
                 if (index > Data.Count - 1)
                 {
                     throw new ArgumentOutOfRangeException(nameof(index));
@@ -426,8 +426,8 @@ namespace Plotly.Blazor
                 return;
             }
 
-            index = index < 0 ? Data.Count - index : index;
-            if (index > Data.Count - 1)
+            index = index < 0 ? Data.Count + index : index;
+            if (index < 0 || index > Data.Count - 1)
             {
                 return;
             }
@@ -435,6 +435,174 @@ namespace Plotly.Blazor
             Data.RemoveAt(index);
             await DataChanged.InvokeAsync(Data);
             await Interop.DeleteTrace(index, cancellationToken);
+        }
+
+        /// <summary>
+        ///     Adds several traces with one call. Without indices they are appended; otherwise trace i ends up at indices[i]
+        ///     (negative indices count from the end), as in Plotly.addTraces.
+        /// </summary>
+        /// <param name="traces">Traces to be added.</param>
+        /// <param name="indices">Optional target index per trace.</param>
+        /// <param name="cancellationToken">CancellationToken</param>
+        /// <returns>Task</returns>
+        public async Task AddTraces(IEnumerable<ITrace> traces, IEnumerable<int> indices = null, CancellationToken cancellationToken = default)
+        {
+            ArgumentNullException.ThrowIfNull(traces);
+            var added = traces.ToArray();
+            if (added.Any(t => t == null))
+            {
+                throw new ArgumentException("A trace must not be null.", nameof(traces));
+            }
+
+            var targets = indices?.ToArray();
+            if (targets != null && targets.Length != added.Length)
+            {
+                throw new ArgumentException("One index per trace is needed.", nameof(indices));
+            }
+
+            Data ??= [];
+            var first = Data.Count;
+            if (targets != null)
+            {
+                TraceOrder.Checked(targets, first + added.Length, nameof(indices));
+            }
+
+            cancellationToken.ThrowIfCancellationRequested();
+            foreach (var trace in added)
+            {
+                Data.Add(trace);
+            }
+
+            if (targets != null)
+            {
+                TraceOrder.Move(Data, Enumerable.Range(first, added.Length).ToArray(), targets);
+            }
+
+            await DataChanged.InvokeAsync(Data);
+            await Interop.AddTraces(added, targets, cancellationToken);
+        }
+
+        /// <summary>
+        ///     Removes several traces with one call. Negative indices count from the end. An index outside the data or a
+        ///     repeated one throws and removes nothing, as plotly.js rejects the whole call.
+        /// </summary>
+        /// <param name="indices">Indices of the traces to be removed.</param>
+        /// <param name="cancellationToken">CancellationToken</param>
+        /// <returns>Task</returns>
+        public async Task DeleteTraces(IEnumerable<int> indices, CancellationToken cancellationToken = default)
+        {
+            ArgumentNullException.ThrowIfNull(indices);
+            if (Data == null)
+            {
+                return;
+            }
+
+            var remove = TraceOrder.Checked(indices, Data.Count, nameof(indices)).OrderByDescending(i => i).ToArray();
+            if (remove.Length == 0)
+            {
+                return;
+            }
+
+            cancellationToken.ThrowIfCancellationRequested();
+            foreach (var index in remove)
+            {
+                Data.RemoveAt(index);
+            }
+
+            await DataChanged.InvokeAsync(Data);
+            await Interop.DeleteTraces(remove, cancellationToken);
+        }
+
+        /// <summary>
+        ///     Moves traces to new positions, as Plotly.moveTraces: trace currentIndices[i] ends up at newIndices[i]; without
+        ///     newIndices the traces go to the end in the given order. Negative indices count from the end.
+        /// </summary>
+        /// <param name="currentIndices">Indices of the traces to be moved.</param>
+        /// <param name="newIndices">Optional target index per trace.</param>
+        /// <param name="cancellationToken">CancellationToken</param>
+        /// <returns>Task</returns>
+        public async Task MoveTraces(IEnumerable<int> currentIndices, IEnumerable<int> newIndices = null, CancellationToken cancellationToken = default)
+        {
+            ArgumentNullException.ThrowIfNull(currentIndices);
+            if (Data == null)
+            {
+                return;
+            }
+
+            var current = currentIndices.ToArray();
+            var targets = newIndices?.ToArray();
+            if (targets != null && targets.Length != current.Length)
+            {
+                throw new ArgumentException("One new index per current index is needed.", nameof(newIndices));
+            }
+
+            TraceOrder.Checked(current, Data.Count, nameof(currentIndices));
+            if (targets != null)
+            {
+                TraceOrder.Checked(targets, Data.Count, nameof(newIndices));
+            }
+
+            cancellationToken.ThrowIfCancellationRequested();
+            TraceOrder.Move(Data, current, targets);
+            await DataChanged.InvokeAsync(Data);
+            await Interop.MoveTraces(current, targets, cancellationToken);
+        }
+
+        /// <summary>
+        ///     Adds animation frames, as Plotly.addFrames: a frame named like one that existed before the call replaces it,
+        ///     all others are appended. plotly.js names a frame without a name "frame N"; <see cref="Frames" /> keeps it unnamed.
+        /// </summary>
+        /// <param name="frames">Frames to be added.</param>
+        /// <param name="cancellationToken">CancellationToken</param>
+        /// <returns>Task</returns>
+        public async Task AddFrames(IEnumerable<Frames> frames, CancellationToken cancellationToken = default)
+        {
+            ArgumentNullException.ThrowIfNull(frames);
+            var added = frames.ToArray();
+            cancellationToken.ThrowIfCancellationRequested();
+            Frames ??= [];
+            var before = Frames.Where(f => !string.IsNullOrEmpty(f.Name)).Select(f => f.Name).ToHashSet();
+            foreach (var frame in added)
+            {
+                var existing = !string.IsNullOrEmpty(frame.Name) && before.Contains(frame.Name) ? Frames.ToList().FindIndex(f => f.Name == frame.Name) : -1;
+                if (existing >= 0)
+                {
+                    Frames[existing] = frame;
+                }
+                else
+                {
+                    Frames.Add(frame);
+                }
+            }
+
+            await FramesChanged.InvokeAsync(Frames);
+            await Interop.AddFrames(added, cancellationToken);
+        }
+
+        /// <summary>
+        ///     Starts an animation through frames, as Plotly.animate. The task ends when plotly.js has the call, not when the
+        ///     animation has finished, so that the next call can still interrupt a running animation.
+        /// </summary>
+        /// <param name="frameNames">Names of the frames to animate through; null animates through all frames.</param>
+        /// <param name="animation">How to animate (frame duration, transition, mode); null uses plotly's defaults.</param>
+        /// <param name="cancellationToken">CancellationToken</param>
+        /// <returns>Task</returns>
+        public async Task Animate(IEnumerable<string> frameNames = null, Animation animation = null, CancellationToken cancellationToken = default)
+        {
+            await Interop.Animate(frameNames?.ToArray(), animation, cancellationToken);
+        }
+
+        /// <summary>
+        ///     Starts an animation through the frames of a group (or the single frame of that name), as Plotly.animate with a name.
+        /// </summary>
+        /// <param name="frameOrGroupName">Name of a frame group, or of one frame.</param>
+        /// <param name="animation">How to animate; null uses the plotly.js defaults.</param>
+        /// <param name="cancellationToken">CancellationToken</param>
+        /// <returns>Task</returns>
+        public async Task Animate(string frameOrGroupName, Animation animation = null, CancellationToken cancellationToken = default)
+        {
+            ArgumentNullException.ThrowIfNull(frameOrGroupName);
+            await Interop.Animate(frameOrGroupName, animation, cancellationToken);
         }
 
         /// <summary>
@@ -930,7 +1098,7 @@ namespace Plotly.Blazor
 
             if (zArr != null && zArr.Length != indicesArr.Length)
             {
-                throw new ArgumentException("Y must have as many elements as indices.");
+                throw new ArgumentException("Z must have as many elements as indices.");
             }
 
             for (var i = 0; i < indicesArr.Length; i++)
@@ -987,6 +1155,18 @@ namespace Plotly.Blazor
         public Action<IEnumerable<EventDataPoint>> HoverAction { get; set; }
 
         /// <summary>
+        ///     Called when the mouse leaves hovered points, after <see cref="SubscribeUnhoverEvent" />.
+        /// </summary>
+        [Parameter]
+        public Action<IEnumerable<EventDataPoint>> UnhoverAction { get; set; }
+
+        /// <summary>
+        ///     Called on a double click into the plot (plotly resets the axes then), after <see cref="SubscribeDoubleClickEvent" />.
+        /// </summary>
+        [Parameter]
+        public Action DoubleClickAction { get; set; }
+
+        /// <summary>
         ///     Defines the action that should happen when the SelectedEvent is triggered.
         ///     Objects are currently required for accommodating different plot value types
         /// </summary>
@@ -1036,6 +1216,25 @@ namespace Plotly.Blazor
         public void HoverEvent(IEnumerable<EventDataPoint> eventData)
         {
             HoverAction?.Invoke(eventData);
+        }
+
+        /// <summary>
+        ///     Called by plotly.js when the mouse leaves hovered points.
+        /// </summary>
+        /// <param name="eventData">The points that were hovered.</param>
+        [JSInvokable("UnhoverEvent")]
+        public void UnhoverEvent(IEnumerable<EventDataPoint> eventData)
+        {
+            UnhoverAction?.Invoke(eventData);
+        }
+
+        /// <summary>
+        ///     Called by plotly.js on a double click into the plot.
+        /// </summary>
+        [JSInvokable("DoubleClickEvent")]
+        public void DoubleClickEvent()
+        {
+            DoubleClickAction?.Invoke();
         }
 
         /// <summary>
@@ -1095,6 +1294,26 @@ namespace Plotly.Blazor
         public async Task SubscribeHoverEvent(CancellationToken cancellationToken = default)
         {
             await Interop.SubscribeHoverEvent(cancellationToken);
+        }
+
+        /// <summary>
+        ///     Subscribes the unhover event; <see cref="UnhoverAction" /> receives it.
+        /// </summary>
+        /// <param name="cancellationToken">CancellationToken</param>
+        /// <returns>Task</returns>
+        public async Task SubscribeUnhoverEvent(CancellationToken cancellationToken = default)
+        {
+            await Interop.SubscribeEvent("subscribeUnhoverEvent", cancellationToken);
+        }
+
+        /// <summary>
+        ///     Subscribes the double click event; <see cref="DoubleClickAction" /> receives it.
+        /// </summary>
+        /// <param name="cancellationToken">CancellationToken</param>
+        /// <returns>Task</returns>
+        public async Task SubscribeDoubleClickEvent(CancellationToken cancellationToken = default)
+        {
+            await Interop.SubscribeEvent("subscribeDoubleClickEvent", cancellationToken);
         }
 
         /// <summary>

@@ -1,17 +1,32 @@
 ﻿const scriptCache = new Map();
 let plotlyReady = false;
 const plotlyReadyCallbacks = [];
+const scriptLoads = new Map();
+let lastLoad = Promise.resolve();
+
+function setPlotlyReady() {
+    plotlyReady = true;
+    plotlyReadyCallbacks.forEach(callback => callback());
+    plotlyReadyCallbacks.length = 0;
+}
 
 export async function importScript(id, scriptUrl) {
-    return new Promise((resolve, reject) => {
-        var existingElement = document.getElementById(id);
-        if (existingElement) {
-            if (existingElement.dataset.originalSrc === scriptUrl) {
-                resolve();
-                return;
-            } else {
-                existingElement.remove();
-            }
+    // the same bundle again, while it loads or after: a chart created during the load waits for it, so its awaited
+    // NewPlot finds the plot
+    if (scriptLoads.has(scriptUrl)) {
+        return scriptLoads.get(scriptUrl);
+    }
+    var existingElement = document.getElementById(id);
+    if (existingElement && existingElement.dataset.originalSrc === scriptUrl && window.Plotly) {
+        setPlotlyReady();
+        return;
+    }
+    // one load at a time: a basic and a full bundle loading together would juggle window.define against each other
+    const previous = lastLoad;
+    const load = previous.catch(() => { }).then(() => new Promise((resolve, reject) => {
+        var current = document.getElementById(id);
+        if (current) {
+            current.remove();
         }
 
         // Temporarily disable AMD
@@ -28,40 +43,53 @@ export async function importScript(id, scriptUrl) {
         script.onload = () => {
             window.define = originalDefine; //restore AMD
             scriptCache.set(id, scriptUrl);
-            plotlyReady = true;
-            plotlyReadyCallbacks.forEach(callback => callback());
-            plotlyReadyCallbacks.length = 0;
+            setPlotlyReady();
             resolve();
         };
         script.onerror = (error) => {
             window.define = originalDefine; //restore AMD
+            scriptLoads.delete(scriptUrl);
+            script.remove();
             reject(new Error(`Failed to load script ${scriptUrl}: ${error.message}`));
         };
         document.head.appendChild(script);
-    });
+    }));
+    lastLoad = load;
+    // only the bundle loaded last is in the page
+    scriptLoads.clear();
+    scriptLoads.set(scriptUrl, load);
+    return load;
 }
 
+// Frames.Data is a single trace in .NET; plotly.js expects a list of trace updates per frame and ignores anything else
+function toPlotlyFrames(frames) {
+    return (frames ?? []).map(frame => frame && frame.data && !Array.isArray(frame.data) ? { ...frame, data: [frame.data] } : frame);
+}
+
+// false when the plot is gone and the callback will never run
 function onPlotlyReady(divId, callback) {
     //check the plot has not been derendered before attempting to do anything
     if (divId != null && document.getElementById(divId) == null) {
-        return;
+        return false;
     }
     else if (plotlyReady) {
         callback();
     } else {
         plotlyReadyCallbacks.push(callback);
     }
+    return true;
 }
 
 export function newPlot(id, data = [], layout = {}, config = {}, frames = []) {
     onPlotlyReady(id, () => {
-        window.Plotly.newPlot(id, data, layout, config, frames);
+        // plotly.js reads frames only from a figure object, not as a fifth argument
+        window.Plotly.newPlot(id, { data: data, layout: layout, config: config, frames: toPlotlyFrames(frames) });
     });
 }
 
 export function react(id, data = [], layout = {}, config = {}, frames = []) {
     onPlotlyReady(id, () => {
-        window.Plotly.react(id, data, layout, config, frames);
+        window.Plotly.react(id, { data: data, layout: layout, config: config, frames: toPlotlyFrames(frames) });
     });
 }
 
@@ -71,7 +99,7 @@ export function update(id, dataUpdate, layoutUpdate, indices) {
             layoutUpdate = {};
         }
         if (dataUpdate == null) {
-            dataUpdate == {};
+            dataUpdate = {};
         }
         if (indices == null) {
             window.Plotly.update(id, dataUpdate, layoutUpdate);
@@ -283,6 +311,44 @@ export function deleteTrace(id, index) {
     });
 }
 
+export function addTraces(id, data = [], indices = null) {
+    onPlotlyReady(id, () => {
+        if (indices != null) {
+            window.Plotly.addTraces(id, data, indices);
+        } else {
+            window.Plotly.addTraces(id, data);
+        }
+    });
+}
+
+export function deleteTraces(id, indices) {
+    onPlotlyReady(id, () => {
+        window.Plotly.deleteTraces(id, indices);
+    });
+}
+
+export function moveTraces(id, currentIndices, newIndices = null) {
+    onPlotlyReady(id, () => {
+        if (newIndices != null) {
+            window.Plotly.moveTraces(id, currentIndices, newIndices);
+        } else {
+            window.Plotly.moveTraces(id, currentIndices);
+        }
+    });
+}
+
+export function addFrames(id, frames = []) {
+    onPlotlyReady(id, () => {
+        window.Plotly.addFrames(id, toPlotlyFrames(frames));
+    });
+}
+
+export function animate(id, frameOrGroupNames = null, animation = null) {
+    onPlotlyReady(id, () => {
+        window.Plotly.animate(id, frameOrGroupNames, animation ?? {});
+    });
+}
+
 export function purge(id) {
     onPlotlyReady(id, () => {
         window.Plotly.purge(id);
@@ -303,9 +369,10 @@ export function restyle(id, data, indices) {
 
 export function toImage(id, format, height, width) {
     return new Promise((resolve) => {
-        onPlotlyReady(id, () => {
-            resolve(window.Plotly.toImage(id, { format: format, height: height, width: width }));
-        });
+        // a removed plot settles too: an open promise would hold the chart's interop lock and block Dispose
+        if (!onPlotlyReady(id, () => resolve(window.Plotly.toImage(id, { format: format, height: height, width: width })))) {
+            resolve();
+        }
     });
 }
 
@@ -319,8 +386,46 @@ export function toImageFromChartData(chartData, format, height, width) {
 
 export function downloadImage(id, format, height, width, filename) {
     return new Promise((resolve) => {
-        onPlotlyReady(id, () => {
-            resolve(window.Plotly.downloadImage(id, { format: format, height: height, width: width, filename: filename }));
+        // a removed plot settles too: an open promise would hold the chart's interop lock and block Dispose
+        if (!onPlotlyReady(id, () => resolve(window.Plotly.downloadImage(id, { format: format, height: height, width: width, filename: filename })))) {
+            resolve();
+        }
+    });
+}
+
+// The point data of click, hover, unhover and selection events; label/value/customdata cover pie, sunburst and the like.
+function toEventPoints(data) {
+    return (data?.points ?? []).map(function (d) {
+        return {
+            TraceIndex: d.fullData?.index,
+            PointIndex: d.pointIndex,
+            PointNumber: d.pointNumber,
+            CurveNumber: d.curveNumber,
+            Text: d.text,
+            X: d.x,
+            Y: d.y,
+            Z: d.z,
+            Lat: d.lat,
+            Lon: d.lon,
+            Label: d.label,
+            Value: d.value,
+            CustomData: d.customdata
+        };
+    });
+}
+
+export function subscribeUnhoverEvent(dotNetObj, id) {
+    onPlotlyReady(id, () => {
+        document.getElementById(id).on('plotly_unhover', function (data) {
+            dotNetObj.invokeMethodAsync('UnhoverEvent', toEventPoints(data));
+        });
+    });
+}
+
+export function subscribeDoubleClickEvent(dotNetObj, id) {
+    onPlotlyReady(id, () => {
+        document.getElementById(id).on('plotly_doubleclick', function () {
+            dotNetObj.invokeMethodAsync('DoubleClickEvent');
         });
     });
 }
@@ -342,20 +447,7 @@ export function subscribeSelectedEvent(dotNetObj, id) {
         var plot = document.getElementById(id);
         plot.on('plotly_selected', function (data) {
             dotNetObj.invokeMethodAsync('SelectedEvent',
-                data.points.map(function (d) {
-                    return {
-                        TraceIndex: d.fullData.index,
-                        PointIndex: d.pointIndex,
-                        PointNumber: d.pointNumber,
-                        CurveNumber: d.curveNumber,
-                        Text: d.text,
-                        X: d.x,
-                        Y: d.y,
-                        Z: d.z,
-                        Lat: d.lat,
-                        Lon: d.lon
-                    };
-                }));
+                toEventPoints(data));
         });
     });
 }
@@ -365,20 +457,7 @@ export function subscribeClickEvent(dotNetObj, id) {
         var plot = document.getElementById(id);
         plot.on('plotly_click', function (data) {
             dotNetObj.invokeMethodAsync('ClickEvent',
-                data.points.map(function (d) {
-                    return {
-                        TraceIndex: d.fullData.index,
-                        PointIndex: d.pointIndex,
-                        PointNumber: d.pointNumber,
-                        CurveNumber: d.curveNumber,
-                        Text: d.text,
-                        X: d.x,
-                        Y: d.y,
-                        Z: d.z,
-                        Lat: d.lat,
-                        Lon: d.lon
-                    };
-                }));
+                toEventPoints(data));
         });
     });
 }
@@ -388,20 +467,7 @@ export function subscribeHoverEvent(dotNetObj, id) {
         var plot = document.getElementById(id);
         plot.on('plotly_hover', function (data) {
             dotNetObj.invokeMethodAsync('HoverEvent',
-                data.points.map(function (d) {
-                    return {
-                        TraceIndex: d.fullData.index,
-                        PointIndex: d.pointIndex,
-                        PointNumber: d.pointNumber,
-                        CurveNumber: d.curveNumber,
-                        Text: d.text,
-                        X: d.x,
-                        Y: d.y,
-                        Z: d.z,
-                        Lat: d.lat,
-                        Lon: d.lon
-                    };
-                }));
+                toEventPoints(data));
         });
     });
 }
@@ -429,19 +495,19 @@ export function subscribeRelayoutEvent(dotNetObj, id) {
 
             if (x) {
                 result.XRange = x;
-            } else if (x1 && x2) {
+            } else if (x1 !== undefined && x2 !== undefined) {
                 result.XRange = [x1, x2];
             }
 
             if (y) {
                 result.YRange = y;
-            } else if (y1 && y2) {
+            } else if (y1 !== undefined && y2 !== undefined) {
                 result.YRange = [y1, y2];
             }
 
             if (z) {
                 result.ZRange = z;
-            } else if (z1 && z2) {
+            } else if (z1 !== undefined && z2 !== undefined) {
                 result.ZRange = [z1, z2];
             }
 

@@ -55,6 +55,21 @@
         ///     The Lon as an object to be compatible to multiple data types.
         /// </summary>
         public object Lon { get; set; }
+
+        /// <summary>
+        ///     The label of the point, e.g. the slice of a pie or sunburst chart.
+        /// </summary>
+        public object Label { get; set; }
+
+        /// <summary>
+        ///     The value of the point, e.g. the size of a pie slice.
+        /// </summary>
+        public object Value { get; set; }
+
+        /// <summary>
+        ///     The customdata entry of the point, as given in the trace.
+        /// </summary>
+        public object CustomData { get; set; }
     }
 
     /// <summary>

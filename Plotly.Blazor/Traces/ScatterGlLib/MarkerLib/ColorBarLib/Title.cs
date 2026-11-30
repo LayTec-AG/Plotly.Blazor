@@ -4,8 +4,6 @@
 
 using System;
 using System.Diagnostics.CodeAnalysis;
-using System.IO;
-using System.Runtime.Serialization.Formatters.Binary;
 using System.Text.Json.Serialization;
 
 namespace Plotly.Blazor.Traces.ScatterGlLib.MarkerLib.ColorBarLib
@@ -25,8 +23,8 @@ namespace Plotly.Blazor.Traces.ScatterGlLib.MarkerLib.ColorBarLib
 
         /// <summary>
         ///     Determines the location of color bar&#39;s title with respect to the color
-        ///     bar. Defaults to <c>top</c> when <c>orientation</c> if <c>v</c> and  defaults
-        ///     to <c>right</c> when <c>orientation</c> if <c>h</c>.
+        ///     bar. Defaults to <c>top</c> when <c>orientation</c> is <c>v</c> and defaults
+        ///     to <c>right</c> when <c>orientation</c> is <c>h</c>.
         /// </summary>
         [JsonPropertyName(@"side")]
         public Plotly.Blazor.Traces.ScatterGlLib.MarkerLib.ColorBarLib.TitleLib.SideEnum? Side { get; set;} 

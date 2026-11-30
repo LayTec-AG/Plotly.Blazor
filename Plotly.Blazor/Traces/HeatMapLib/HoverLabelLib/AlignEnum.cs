@@ -10,7 +10,7 @@ namespace Plotly.Blazor.Traces.HeatMapLib.HoverLabelLib
 {
     /// <summary>
     ///     Sets the horizontal alignment of the text content within hover label box.
-    ///     Has an effect only if the hover label text spans more two or more lines
+    ///     Has an effect only if the hover label text spans two or more lines
     /// </summary>
     [System.CodeDom.Compiler.GeneratedCode("Plotly.Blazor.Generator", null)]
     [JsonConverter(typeof(EnumConverter))]

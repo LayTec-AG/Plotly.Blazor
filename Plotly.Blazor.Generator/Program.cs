@@ -28,7 +28,7 @@ namespace Plotly.Blazor.Generator
     internal class Program
     {
         private const string NAMESPACE = "Plotly.Blazor";
-        private const string VERSION = "3.7.0";
+        private const string VERSION = "4.3.1";
 
         private static string PLOTLY_FILE_NAME => $"plotly-{VERSION}.min.js";
         private static string PLOTLY_BASIC_FILE_NAME => $"plotly-basic-{VERSION}.min.js";
@@ -81,8 +81,9 @@ namespace Plotly.Blazor.Generator
         {
             using var httpClient = new HttpClient();
 
+            // the schema of the bundle we ship, not of master
             var schemaJson = await httpClient.GetStringAsync(
-                "https://raw.githubusercontent.com/plotly/plotly.js/master/dist/plot-schema.json");
+                $"https://raw.githubusercontent.com/plotly/plotly.js/v{VERSION}/dist/plot-schema.json");
 
             // Write latest .js-File
             const string outputDir = @".\src\wwwroot";
@@ -493,7 +494,8 @@ namespace Plotly.Blazor.Generator
             };
             propertyList.Add(property);
 
-            if (!pair.Value.ArrayOk)
+            // a frame changes one trace (Data) or several (DataArray), as plotly.js takes a list of trace updates
+            if (!pair.Value.ArrayOk && pair.Key != "data")
             {
                 return propertyList;
             }

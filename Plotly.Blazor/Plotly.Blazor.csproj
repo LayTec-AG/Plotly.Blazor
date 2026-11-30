@@ -17,6 +17,46 @@
         <EnableNETAnalyzers>false</EnableNETAnalyzers>
         <TypeScriptCompileBlocked>true</TypeScriptCompileBlocked>
     </PropertyGroup>
+    <!--
+        Performance work is staged so that every step can be switched on and off on its own and the
+        benchmarks can attribute a gain to a single change. PlotlyOptLevel enables all steps up to N:
+
+          0  v7.2.0 behaviour, nothing enabled
+          1  per-type property metadata cache in PlotlyConverter        (wire format unchanged)
+          2  compiled property accessors in PlotlyConverter             (wire format unchanged)
+          3  JsonElement passthrough instead of the ExpandoObject tree  (wire format CHANGES)
+          4  pre-serialized payload handed to JS                        (wire format CHANGES)
+          5  binary encoding for homogeneous numeric data arrays        (wire format CHANGES)
+             needs normalizeForExtend in plotly-interop-*.js for ExtendTrace/PrependTrace
+
+        Default is 5 (which does not include step 2). Step 2 is measurable only on layout-heavy payloads
+        and worth 140 microseconds there, while it pays one Expression.Compile() per property per type on
+        first use - which in Blazor WebAssembly runs on the interpreter and lands on first-chart latency.
+        See BASELINE.md in Plotly.Blazor.Benchmarks for the numbers. Level 1 is the highest level whose wire
+        format is byte-identical to v7.2.0.
+
+        Build a different level with:  dotnet build -p:PlotlyOptLevel=0
+    -->
+    <PropertyGroup>
+        <PlotlyOptLevel Condition="'$(PlotlyOptLevel)' == ''">5</PlotlyOptLevel>
+        <!--
+            Step 2 is deliberately NOT a rung of the cumulative ladder. It is an optional branch: building
+            level 3 must not drag in the Expression.Compile() cost that level 2 was measured to not be worth.
+            Setting PlotlyOptLevel=2 enables it so the sweep can measure that step in isolation; any other
+            level leaves it off unless it is asked for by name.
+
+            Enable it explicitly with:  dotnet build -p:PlotlyCompiledAccessors=true
+        -->
+        <PlotlyCompiledAccessors Condition="'$(PlotlyCompiledAccessors)' == '' And '$(PlotlyOptLevel)' == '2'">true</PlotlyCompiledAccessors>
+        <PlotlyCompiledAccessors Condition="'$(PlotlyCompiledAccessors)' == ''">false</PlotlyCompiledAccessors>
+    </PropertyGroup>
+    <PropertyGroup>
+        <DefineConstants Condition="'$(PlotlyOptLevel)' &gt;= '1'">$(DefineConstants);PLOTLY_OPT1_PROPERTY_PLAN_CACHE</DefineConstants>
+        <DefineConstants Condition="'$(PlotlyCompiledAccessors)' == 'true'">$(DefineConstants);PLOTLY_OPT2_COMPILED_ACCESSORS</DefineConstants>
+        <DefineConstants Condition="'$(PlotlyOptLevel)' &gt;= '3'">$(DefineConstants);PLOTLY_OPT3_JSON_ELEMENT_PASSTHROUGH</DefineConstants>
+        <DefineConstants Condition="'$(PlotlyOptLevel)' &gt;= '4'">$(DefineConstants);PLOTLY_OPT4_PRESERIALIZED_TRANSPORT</DefineConstants>
+        <DefineConstants Condition="'$(PlotlyOptLevel)' &gt;= '5'">$(DefineConstants);PLOTLY_OPT5_BINARY_DATA</DefineConstants>
+    </PropertyGroup>
     <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
         <DocumentationFile>Plotly.Blazor.xml</DocumentationFile>
     </PropertyGroup>
@@ -24,12 +64,18 @@
         <DocumentationFile>Plotly.Blazor.xml</DocumentationFile>
     </PropertyGroup>
     <ItemGroup>
-        <PackageReference Condition="'$(TargetFramework)' == 'net8.0'" Include="Microsoft.AspNetCore.Components" VersionOverride="8.*" />
-        <PackageReference Condition="'$(TargetFramework)' == 'net8.0'" Include="Microsoft.AspNetCore.Components.Web" VersionOverride="8.*" />
-        <PackageReference Condition="'$(TargetFramework)' == 'net9.0'" Include="Microsoft.AspNetCore.Components" VersionOverride="9.*" />
-        <PackageReference Condition="'$(TargetFramework)' == 'net9.0'" Include="Microsoft.AspNetCore.Components.Web" VersionOverride="9.*" />
-        <PackageReference Condition="'$(TargetFramework)' == 'net10.0'" Include="Microsoft.AspNetCore.Components" VersionOverride="10.*" />
-        <PackageReference Condition="'$(TargetFramework)' == 'net10.0'" Include="Microsoft.AspNetCore.Components.Web" VersionOverride="10.*" />
+        <PackageReference Condition="'$(TargetFramework)' == 'net8.0'" Include="Microsoft.AspNetCore.Components" VersionOverride="8.0.0" />
+        <PackageReference Condition="'$(TargetFramework)' == 'net8.0'" Include="Microsoft.AspNetCore.Components.Web" VersionOverride="8.0.0" />
+        <PackageReference Condition="'$(TargetFramework)' == 'net9.0'" Include="Microsoft.AspNetCore.Components" VersionOverride="9.0.0" />
+        <PackageReference Condition="'$(TargetFramework)' == 'net9.0'" Include="Microsoft.AspNetCore.Components.Web" VersionOverride="9.0.0" />
+        <PackageReference Condition="'$(TargetFramework)' == 'net10.0'" Include="Microsoft.AspNetCore.Components" VersionOverride="10.0.0" />
+        <PackageReference Condition="'$(TargetFramework)' == 'net10.0'" Include="Microsoft.AspNetCore.Components.Web" VersionOverride="10.0.0" />
+    </ItemGroup>
+    <ItemGroup>
+        <!-- The golden serialization tests need the real SerializerOptions and PrepareJsInterop,
+             not a copy of them, otherwise they would not notice a change to the actual pipeline. -->
+        <InternalsVisibleTo Include="Plotly.Blazor.Tests" />
+        <InternalsVisibleTo Include="Plotly.Blazor.Benchmarks" />
     </ItemGroup>
     <ItemGroup>
         <Content Update="wwwroot\**\*.*">

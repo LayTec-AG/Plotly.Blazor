@@ -5,9 +5,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
-using System.IO;
 using System.Linq;
-using System.Runtime.Serialization.Formatters.Binary;
 using System.Text.Json.Serialization;
 
 namespace Plotly.Blazor.Traces.PieLib
@@ -25,12 +23,6 @@ namespace Plotly.Blazor.Traces.PieLib
         /// </summary>
         [JsonPropertyName(@"colors")]
         public IList<object> Colors { get; set;} 
-
-        /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>colors</c>.
-        /// </summary>
-        [JsonPropertyName(@"colorssrc")]
-        public string ColorsSrc { get; set;} 
 
         /// <summary>
         ///     Gets or sets the Line.
@@ -65,11 +57,6 @@ namespace Plotly.Blazor.Traces.PieLib
                     Colors.SequenceEqual(other.Colors)
                 ) &&
                 (
-                    ColorsSrc == other.ColorsSrc ||
-                    ColorsSrc != null &&
-                    ColorsSrc.Equals(other.ColorsSrc)
-                ) && 
-                (
                     Line == other.Line ||
                     Line != null &&
                     Line.Equals(other.Line)
@@ -87,8 +74,8 @@ namespace Plotly.Blazor.Traces.PieLib
             unchecked // Overflow is fine, just wrap
             {
                 var hashCode = 41;
-                if (Colors != null) hashCode = hashCode * 59 + Colors.GetHashCode();
-                if (ColorsSrc != null) hashCode = hashCode * 59 + ColorsSrc.GetHashCode();
+                // by the items, as Equals compares the items
+                if (Colors != null) foreach (var item in Colors) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (Line != null) hashCode = hashCode * 59 + Line.GetHashCode();
                 if (Pattern != null) hashCode = hashCode * 59 + Pattern.GetHashCode();
                 return hashCode;

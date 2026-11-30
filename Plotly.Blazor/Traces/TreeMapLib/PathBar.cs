@@ -4,8 +4,6 @@
 
 using System;
 using System.Diagnostics.CodeAnalysis;
-using System.IO;
-using System.Runtime.Serialization.Formatters.Binary;
 using System.Text.Json.Serialization;
 
 namespace Plotly.Blazor.Traces.TreeMapLib
@@ -24,8 +22,7 @@ namespace Plotly.Blazor.Traces.TreeMapLib
         public Plotly.Blazor.Traces.TreeMapLib.PathBarLib.EdgeShapeEnum? EdgeShape { get; set;} 
 
         /// <summary>
-        ///     Determines on which side of the the treemap the <c>pathbar</c> should be
-        ///     presented.
+        ///     Determines on which side of the treemap the <c>pathbar</c> should be presented.
         /// </summary>
         [JsonPropertyName(@"side")]
         public Plotly.Blazor.Traces.TreeMapLib.PathBarLib.SideEnum? Side { get; set;} 

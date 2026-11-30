@@ -5,9 +5,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
-using System.IO;
 using System.Linq;
-using System.Runtime.Serialization.Formatters.Binary;
 using System.Text.Json.Serialization;
 
 namespace Plotly.Blazor.LayoutLib
@@ -212,11 +210,14 @@ namespace Plotly.Blazor.LayoutLib
                 if (Pattern != null) hashCode = hashCode * 59 + Pattern.GetHashCode();
                 if (RowOrder != null) hashCode = hashCode * 59 + RowOrder.GetHashCode();
                 if (Rows != null) hashCode = hashCode * 59 + Rows.GetHashCode();
-                if (Subplots != null) hashCode = hashCode * 59 + Subplots.GetHashCode();
-                if (XAxes != null) hashCode = hashCode * 59 + XAxes.GetHashCode();
+                // by the items, as Equals compares the items
+                if (Subplots != null) foreach (var item in Subplots) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
+                // by the items, as Equals compares the items
+                if (XAxes != null) foreach (var item in XAxes) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (XGap != null) hashCode = hashCode * 59 + XGap.GetHashCode();
                 if (XSide != null) hashCode = hashCode * 59 + XSide.GetHashCode();
-                if (YAxes != null) hashCode = hashCode * 59 + YAxes.GetHashCode();
+                // by the items, as Equals compares the items
+                if (YAxes != null) foreach (var item in YAxes) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (YGap != null) hashCode = hashCode * 59 + YGap.GetHashCode();
                 if (YSide != null) hashCode = hashCode * 59 + YSide.GetHashCode();
                 return hashCode;

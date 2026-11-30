@@ -19,6 +19,8 @@ The advantage of this wrapper is that the plotly scheme itself is used to genera
 To create Blazor Server Apps, install the latest version of Visual Studio with the ASP.NET and web development workload.
 Another alternative would be to use Visual Studio code. Click [here](https://docs.microsoft.com/en-us/aspnet/core/blazor/get-started?view=aspnetcore-3.1&tabs=visual-studio-code) for more information.
 
+**Plotly.Blazor with version >= 8.0.0 uses plotly.js 4: the `*Src` attributes and the mapbox traces are gone, as in plotly.js (use the `*Map` traces).**
+
 **Plotly.Blazor with version >= 7.0.0 requires .NET 8 or higher.**
 **Plotly.Blazor with version >= 2.0.0 requires .NET 6 or higher.**
 

@@ -4,8 +4,6 @@
 
 using System;
 using System.Diagnostics.CodeAnalysis;
-using System.IO;
-using System.Runtime.Serialization.Formatters.Binary;
 using System.Text.Json.Serialization;
 
 namespace Plotly.Blazor.Traces.HistogramLib
@@ -36,7 +34,7 @@ namespace Plotly.Blazor.Traces.HistogramLib
         ///     in <c>axis.dtick</c>. For category data, the number of categories to bin
         ///     together (always defaults to 1). If multiple non-overlaying histograms share
         ///     a subplot, the first explicit <c>size</c> is used and all others discarded.
-        ///     If no <c>size</c> is provided,the sample data from all traces is combined
+        ///     If no <c>size</c> is provided, the sample data from all traces is combined
         ///     to determine <c>size</c> as described above.
         /// </summary>
         [JsonPropertyName(@"size")]

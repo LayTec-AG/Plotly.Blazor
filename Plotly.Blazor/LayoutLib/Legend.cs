@@ -4,8 +4,6 @@
 
 using System;
 using System.Diagnostics.CodeAnalysis;
-using System.IO;
-using System.Runtime.Serialization.Formatters.Binary;
 using System.Text.Json.Serialization;
 
 namespace Plotly.Blazor.LayoutLib
@@ -64,6 +62,15 @@ namespace Plotly.Blazor.LayoutLib
         public Plotly.Blazor.LayoutLib.LegendLib.GroupClickEnum? GroupClick { get; set;} 
 
         /// <summary>
+        ///     Determines the behavior on legend group item double-click. <c>toggleitem</c>
+        ///     toggles the visibility of the individual item clicked on the graph. <c>togglegroup</c>
+        ///     toggles the visibility of all items in the same legendgroup as the item
+        ///     clicked on the graph. Defaults to the value of <c>groupclick</c>.
+        /// </summary>
+        [JsonPropertyName(@"groupdoubleclick")]
+        public Plotly.Blazor.LayoutLib.LegendLib.GroupDoubleClickEnum? GroupDoubleClick { get; set;} 
+
+        /// <summary>
         ///     Sets the font for group titles in legend. Defaults to <c>legend.font</c>
         ///     with its size increased about 10%.
         /// </summary>
@@ -95,6 +102,15 @@ namespace Plotly.Blazor.LayoutLib
         public Plotly.Blazor.LayoutLib.LegendLib.ItemDoubleClickEnum? ItemDoubleClick { get; set;} 
 
         /// <summary>
+        ///     Sets the height (in px) of the legend item fill swatch. A taller swatch
+        ///     shows more of a trace <c>fill</c> or <c>fillpattern</c>. Only traces with
+        ///     a <c>fill</c> use this value. Every legend item grows to fit, so a larger
+        ///     value makes every row taller.
+        /// </summary>
+        [JsonPropertyName(@"itemheight")]
+        public decimal? ItemHeight { get; set;} 
+
+        /// <summary>
         ///     Determines if the legend items symbols scale with their corresponding <c>trace</c>
         ///     attributes or remain <c>constant</c> independent of the symbol size on the
         ///     graph.
@@ -111,13 +127,16 @@ namespace Plotly.Blazor.LayoutLib
 
         /// <summary>
         ///     Sets the max height (in px) of the legend, or max height ratio (reference
-        ///     height * ratio) if less than or equal to 1. Default value is: 0.5 for horizontal
-        ///     legends; 1 for vertical legends. The minimum allowed height is 30px. For
-        ///     a ratio of 0.5, the legend will take up to 50% of the reference height before
-        ///     displaying a scrollbar. The reference height is the full layout height with
-        ///     the following exception: vertically oriented legends with a <c>yref</c>
-        ///     of `<c>paper</c>, located to the side of the plot. In this case, the reference
-        ///     height is the plot height.
+        ///     height * ratio) if less than or equal to 1. Default value is: 1 for vertically
+        ///     oriented legends with a <c>yref</c> of <c><c>paper</c></c>, located to the
+        ///     side of the plot; 0.5 for all other legends. The minimum allowed height
+        ///     is 30px. For a ratio of 0.5, the legend will take up to 50% of the reference
+        ///     height before displaying a scrollbar. The reference height is the full layout
+        ///     height with the following exception: vertically oriented legends with a
+        ///     <c>yref</c> of <c><c>paper</c></c>, located to the side of the plot. In
+        ///     this case, the reference height is the plot height. For a legend with a
+        ///     <c>yref</c> of <c><c>container</c></c>, the max height is also limited to
+        ///     the space between the legend anchor and the container edge.
         /// </summary>
         [JsonPropertyName(@"maxheight")]
         public decimal? MaxHeight { get; set;} 
@@ -306,6 +325,11 @@ namespace Plotly.Blazor.LayoutLib
                     GroupClick.Equals(other.GroupClick)
                 ) && 
                 (
+                    GroupDoubleClick == other.GroupDoubleClick ||
+                    GroupDoubleClick != null &&
+                    GroupDoubleClick.Equals(other.GroupDoubleClick)
+                ) && 
+                (
                     GroupTitleFont == other.GroupTitleFont ||
                     GroupTitleFont != null &&
                     GroupTitleFont.Equals(other.GroupTitleFont)
@@ -324,6 +348,11 @@ namespace Plotly.Blazor.LayoutLib
                     ItemDoubleClick == other.ItemDoubleClick ||
                     ItemDoubleClick != null &&
                     ItemDoubleClick.Equals(other.ItemDoubleClick)
+                ) && 
+                (
+                    ItemHeight == other.ItemHeight ||
+                    ItemHeight != null &&
+                    ItemHeight.Equals(other.ItemHeight)
                 ) && 
                 (
                     ItemSizing == other.ItemSizing ||
@@ -430,10 +459,12 @@ namespace Plotly.Blazor.LayoutLib
                 if (EntryWidthMode != null) hashCode = hashCode * 59 + EntryWidthMode.GetHashCode();
                 if (Font != null) hashCode = hashCode * 59 + Font.GetHashCode();
                 if (GroupClick != null) hashCode = hashCode * 59 + GroupClick.GetHashCode();
+                if (GroupDoubleClick != null) hashCode = hashCode * 59 + GroupDoubleClick.GetHashCode();
                 if (GroupTitleFont != null) hashCode = hashCode * 59 + GroupTitleFont.GetHashCode();
                 if (Indentation != null) hashCode = hashCode * 59 + Indentation.GetHashCode();
                 if (ItemClick != null) hashCode = hashCode * 59 + ItemClick.GetHashCode();
                 if (ItemDoubleClick != null) hashCode = hashCode * 59 + ItemDoubleClick.GetHashCode();
+                if (ItemHeight != null) hashCode = hashCode * 59 + ItemHeight.GetHashCode();
                 if (ItemSizing != null) hashCode = hashCode * 59 + ItemSizing.GetHashCode();
                 if (ItemWidth != null) hashCode = hashCode * 59 + ItemWidth.GetHashCode();
                 if (MaxHeight != null) hashCode = hashCode * 59 + MaxHeight.GetHashCode();

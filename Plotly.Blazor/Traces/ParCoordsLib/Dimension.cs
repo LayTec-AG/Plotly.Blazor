@@ -5,9 +5,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
-using System.IO;
 using System.Linq;
-using System.Runtime.Serialization.Formatters.Binary;
 using System.Text.Json.Serialization;
 
 namespace Plotly.Blazor.Traces.ParCoordsLib
@@ -90,22 +88,10 @@ namespace Plotly.Blazor.Traces.ParCoordsLib
         public IList<object> TickText { get; set;} 
 
         /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>ticktext</c>.
-        /// </summary>
-        [JsonPropertyName(@"ticktextsrc")]
-        public string TickTextSrc { get; set;} 
-
-        /// <summary>
         ///     Sets the values at which ticks on this axis appear.
         /// </summary>
         [JsonPropertyName(@"tickvals")]
         public IList<object> TickVals { get; set;} 
-
-        /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>tickvals</c>.
-        /// </summary>
-        [JsonPropertyName(@"tickvalssrc")]
-        public string TickValsSrc { get; set;} 
 
         /// <summary>
         ///     Dimension values. <c>values[n]</c> represents the value of the <c>n</c>th
@@ -115,12 +101,6 @@ namespace Plotly.Blazor.Traces.ParCoordsLib
         /// </summary>
         [JsonPropertyName(@"values")]
         public IList<object> Values { get; set;} 
-
-        /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>values</c>.
-        /// </summary>
-        [JsonPropertyName(@"valuessrc")]
-        public string ValuesSrc { get; set;} 
 
         /// <summary>
         ///     Shows the dimension when set to <c>true</c> (the default). Hides the dimension
@@ -185,30 +165,15 @@ namespace Plotly.Blazor.Traces.ParCoordsLib
                     TickText.SequenceEqual(other.TickText)
                 ) &&
                 (
-                    TickTextSrc == other.TickTextSrc ||
-                    TickTextSrc != null &&
-                    TickTextSrc.Equals(other.TickTextSrc)
-                ) && 
-                (
                     Equals(TickVals, other.TickVals) ||
                     TickVals != null && other.TickVals != null &&
                     TickVals.SequenceEqual(other.TickVals)
                 ) &&
                 (
-                    TickValsSrc == other.TickValsSrc ||
-                    TickValsSrc != null &&
-                    TickValsSrc.Equals(other.TickValsSrc)
-                ) && 
-                (
                     Equals(Values, other.Values) ||
                     Values != null && other.Values != null &&
                     Values.SequenceEqual(other.Values)
                 ) &&
-                (
-                    ValuesSrc == other.ValuesSrc ||
-                    ValuesSrc != null &&
-                    ValuesSrc.Equals(other.ValuesSrc)
-                ) && 
                 (
                     Visible == other.Visible ||
                     Visible != null &&
@@ -222,19 +187,21 @@ namespace Plotly.Blazor.Traces.ParCoordsLib
             unchecked // Overflow is fine, just wrap
             {
                 var hashCode = 41;
-                if (ConstraintRange != null) hashCode = hashCode * 59 + ConstraintRange.GetHashCode();
+                // by the items, as Equals compares the items
+                if (ConstraintRange != null) foreach (var item in ConstraintRange) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (Label != null) hashCode = hashCode * 59 + Label.GetHashCode();
                 if (MultiSelect != null) hashCode = hashCode * 59 + MultiSelect.GetHashCode();
                 if (Name != null) hashCode = hashCode * 59 + Name.GetHashCode();
-                if (Range != null) hashCode = hashCode * 59 + Range.GetHashCode();
+                // by the items, as Equals compares the items
+                if (Range != null) foreach (var item in Range) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (TemplateItemName != null) hashCode = hashCode * 59 + TemplateItemName.GetHashCode();
                 if (TickFormat != null) hashCode = hashCode * 59 + TickFormat.GetHashCode();
-                if (TickText != null) hashCode = hashCode * 59 + TickText.GetHashCode();
-                if (TickTextSrc != null) hashCode = hashCode * 59 + TickTextSrc.GetHashCode();
-                if (TickVals != null) hashCode = hashCode * 59 + TickVals.GetHashCode();
-                if (TickValsSrc != null) hashCode = hashCode * 59 + TickValsSrc.GetHashCode();
-                if (Values != null) hashCode = hashCode * 59 + Values.GetHashCode();
-                if (ValuesSrc != null) hashCode = hashCode * 59 + ValuesSrc.GetHashCode();
+                // by the items, as Equals compares the items
+                if (TickText != null) foreach (var item in TickText) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
+                // by the items, as Equals compares the items
+                if (TickVals != null) foreach (var item in TickVals) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
+                // by the items, as Equals compares the items
+                if (Values != null) foreach (var item in Values) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (Visible != null) hashCode = hashCode * 59 + Visible.GetHashCode();
                 return hashCode;
             }

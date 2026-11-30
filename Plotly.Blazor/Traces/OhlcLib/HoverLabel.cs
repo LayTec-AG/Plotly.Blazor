@@ -5,9 +5,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
-using System.IO;
 using System.Linq;
-using System.Runtime.Serialization.Formatters.Binary;
 using System.Text.Json.Serialization;
 
 namespace Plotly.Blazor.Traces.OhlcLib
@@ -22,24 +20,18 @@ namespace Plotly.Blazor.Traces.OhlcLib
     {
         /// <summary>
         ///     Sets the horizontal alignment of the text content within hover label box.
-        ///     Has an effect only if the hover label text spans more two or more lines
+        ///     Has an effect only if the hover label text spans two or more lines
         /// </summary>
         [JsonPropertyName(@"align")]
         public Plotly.Blazor.Traces.OhlcLib.HoverLabelLib.AlignEnum? Align { get; set;} 
 
         /// <summary>
         ///     Sets the horizontal alignment of the text content within hover label box.
-        ///     Has an effect only if the hover label text spans more two or more lines
+        ///     Has an effect only if the hover label text spans two or more lines
         /// </summary>
         [JsonPropertyName(@"align")]
         [Array]
         public IList<Plotly.Blazor.Traces.OhlcLib.HoverLabelLib.AlignEnum?> AlignArray { get; set;} 
-
-        /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>align</c>.
-        /// </summary>
-        [JsonPropertyName(@"alignsrc")]
-        public string AlignSrc { get; set;} 
 
         /// <summary>
         ///     Sets the background color of the hover labels for this trace
@@ -55,12 +47,6 @@ namespace Plotly.Blazor.Traces.OhlcLib
         public IList<object> BgColorArray { get; set;} 
 
         /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>bgcolor</c>.
-        /// </summary>
-        [JsonPropertyName(@"bgcolorsrc")]
-        public string BgColorSrc { get; set;} 
-
-        /// <summary>
         ///     Sets the border color of the hover labels for this trace.
         /// </summary>
         [JsonPropertyName(@"bordercolor")]
@@ -72,12 +58,6 @@ namespace Plotly.Blazor.Traces.OhlcLib
         [JsonPropertyName(@"bordercolor")]
         [Array]
         public IList<object> BorderColorArray { get; set;} 
-
-        /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>bordercolor</c>.
-        /// </summary>
-        [JsonPropertyName(@"bordercolorsrc")]
-        public string BorderColorSrc { get; set;} 
 
         /// <summary>
         ///     Sets the font used in hover labels.
@@ -105,12 +85,6 @@ namespace Plotly.Blazor.Traces.OhlcLib
         [JsonPropertyName(@"namelength")]
         [Array]
         public IList<int?> NameLengthArray { get; set;} 
-
-        /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>namelength</c>.
-        /// </summary>
-        [JsonPropertyName(@"namelengthsrc")]
-        public string NameLengthSrc { get; set;} 
 
         /// <summary>
         ///     Sets whether or not to show the hover label arrow/triangle pointing to the
@@ -153,11 +127,6 @@ namespace Plotly.Blazor.Traces.OhlcLib
                     AlignArray.SequenceEqual(other.AlignArray)
                 ) &&
                 (
-                    AlignSrc == other.AlignSrc ||
-                    AlignSrc != null &&
-                    AlignSrc.Equals(other.AlignSrc)
-                ) && 
-                (
                     BgColor == other.BgColor ||
                     BgColor != null &&
                     BgColor.Equals(other.BgColor)
@@ -168,11 +137,6 @@ namespace Plotly.Blazor.Traces.OhlcLib
                     BgColorArray.SequenceEqual(other.BgColorArray)
                 ) &&
                 (
-                    BgColorSrc == other.BgColorSrc ||
-                    BgColorSrc != null &&
-                    BgColorSrc.Equals(other.BgColorSrc)
-                ) && 
-                (
                     BorderColor == other.BorderColor ||
                     BorderColor != null &&
                     BorderColor.Equals(other.BorderColor)
@@ -182,11 +146,6 @@ namespace Plotly.Blazor.Traces.OhlcLib
                     BorderColorArray != null && other.BorderColorArray != null &&
                     BorderColorArray.SequenceEqual(other.BorderColorArray)
                 ) &&
-                (
-                    BorderColorSrc == other.BorderColorSrc ||
-                    BorderColorSrc != null &&
-                    BorderColorSrc.Equals(other.BorderColorSrc)
-                ) && 
                 (
                     Font == other.Font ||
                     Font != null &&
@@ -202,11 +161,6 @@ namespace Plotly.Blazor.Traces.OhlcLib
                     NameLengthArray != null && other.NameLengthArray != null &&
                     NameLengthArray.SequenceEqual(other.NameLengthArray)
                 ) &&
-                (
-                    NameLengthSrc == other.NameLengthSrc ||
-                    NameLengthSrc != null &&
-                    NameLengthSrc.Equals(other.NameLengthSrc)
-                ) && 
                 (
                     ShowArrow == other.ShowArrow ||
                     ShowArrow != null &&
@@ -226,18 +180,18 @@ namespace Plotly.Blazor.Traces.OhlcLib
             {
                 var hashCode = 41;
                 if (Align != null) hashCode = hashCode * 59 + Align.GetHashCode();
-                if (AlignArray != null) hashCode = hashCode * 59 + AlignArray.GetHashCode();
-                if (AlignSrc != null) hashCode = hashCode * 59 + AlignSrc.GetHashCode();
+                // by the items, as Equals compares the items
+                if (AlignArray != null) foreach (var item in AlignArray) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (BgColor != null) hashCode = hashCode * 59 + BgColor.GetHashCode();
-                if (BgColorArray != null) hashCode = hashCode * 59 + BgColorArray.GetHashCode();
-                if (BgColorSrc != null) hashCode = hashCode * 59 + BgColorSrc.GetHashCode();
+                // by the items, as Equals compares the items
+                if (BgColorArray != null) foreach (var item in BgColorArray) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (BorderColor != null) hashCode = hashCode * 59 + BorderColor.GetHashCode();
-                if (BorderColorArray != null) hashCode = hashCode * 59 + BorderColorArray.GetHashCode();
-                if (BorderColorSrc != null) hashCode = hashCode * 59 + BorderColorSrc.GetHashCode();
+                // by the items, as Equals compares the items
+                if (BorderColorArray != null) foreach (var item in BorderColorArray) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (Font != null) hashCode = hashCode * 59 + Font.GetHashCode();
                 if (NameLength != null) hashCode = hashCode * 59 + NameLength.GetHashCode();
-                if (NameLengthArray != null) hashCode = hashCode * 59 + NameLengthArray.GetHashCode();
-                if (NameLengthSrc != null) hashCode = hashCode * 59 + NameLengthSrc.GetHashCode();
+                // by the items, as Equals compares the items
+                if (NameLengthArray != null) foreach (var item in NameLengthArray) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (ShowArrow != null) hashCode = hashCode * 59 + ShowArrow.GetHashCode();
                 if (Split != null) hashCode = hashCode * 59 + Split.GetHashCode();
                 return hashCode;

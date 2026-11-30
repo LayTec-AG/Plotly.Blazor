@@ -5,9 +5,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
-using System.IO;
 using System.Linq;
-using System.Runtime.Serialization.Formatters.Binary;
 using System.Text.Json.Serialization;
 
 namespace Plotly.Blazor.Traces.ScatterSmithLib.MarkerLib
@@ -36,12 +34,6 @@ namespace Plotly.Blazor.Traces.ScatterSmithLib.MarkerLib
         public IList<object> ColorArray { get; set;} 
 
         /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>color</c>.
-        /// </summary>
-        [JsonPropertyName(@"colorsrc")]
-        public string ColorSrc { get; set;} 
-
-        /// <summary>
         ///     Sets the type of gradient used to fill the markers
         /// </summary>
         [JsonPropertyName(@"type")]
@@ -53,12 +45,6 @@ namespace Plotly.Blazor.Traces.ScatterSmithLib.MarkerLib
         [JsonPropertyName(@"type")]
         [Array]
         public IList<Plotly.Blazor.Traces.ScatterSmithLib.MarkerLib.GradientLib.TypeEnum?> TypeArray { get; set;} 
-
-        /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>type</c>.
-        /// </summary>
-        [JsonPropertyName(@"typesrc")]
-        public string TypeSrc { get; set;} 
 
         /// <inheritdoc />
         public override bool Equals(object obj)
@@ -86,11 +72,6 @@ namespace Plotly.Blazor.Traces.ScatterSmithLib.MarkerLib
                     ColorArray.SequenceEqual(other.ColorArray)
                 ) &&
                 (
-                    ColorSrc == other.ColorSrc ||
-                    ColorSrc != null &&
-                    ColorSrc.Equals(other.ColorSrc)
-                ) && 
-                (
                     Type == other.Type ||
                     Type != null &&
                     Type.Equals(other.Type)
@@ -99,11 +80,6 @@ namespace Plotly.Blazor.Traces.ScatterSmithLib.MarkerLib
                     Equals(TypeArray, other.TypeArray) ||
                     TypeArray != null && other.TypeArray != null &&
                     TypeArray.SequenceEqual(other.TypeArray)
-                ) &&
-                (
-                    TypeSrc == other.TypeSrc ||
-                    TypeSrc != null &&
-                    TypeSrc.Equals(other.TypeSrc)
                 );
         }
 
@@ -114,11 +90,11 @@ namespace Plotly.Blazor.Traces.ScatterSmithLib.MarkerLib
             {
                 var hashCode = 41;
                 if (Color != null) hashCode = hashCode * 59 + Color.GetHashCode();
-                if (ColorArray != null) hashCode = hashCode * 59 + ColorArray.GetHashCode();
-                if (ColorSrc != null) hashCode = hashCode * 59 + ColorSrc.GetHashCode();
+                // by the items, as Equals compares the items
+                if (ColorArray != null) foreach (var item in ColorArray) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (Type != null) hashCode = hashCode * 59 + Type.GetHashCode();
-                if (TypeArray != null) hashCode = hashCode * 59 + TypeArray.GetHashCode();
-                if (TypeSrc != null) hashCode = hashCode * 59 + TypeSrc.GetHashCode();
+                // by the items, as Equals compares the items
+                if (TypeArray != null) foreach (var item in TypeArray) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 return hashCode;
             }
         }

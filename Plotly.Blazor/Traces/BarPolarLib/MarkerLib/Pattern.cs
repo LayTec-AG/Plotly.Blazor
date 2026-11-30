@@ -5,9 +5,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
-using System.IO;
 using System.Linq;
-using System.Runtime.Serialization.Formatters.Binary;
 using System.Text.Json.Serialization;
 
 namespace Plotly.Blazor.Traces.BarPolarLib.MarkerLib
@@ -38,12 +36,6 @@ namespace Plotly.Blazor.Traces.BarPolarLib.MarkerLib
         public IList<object> BgColorArray { get; set;} 
 
         /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>bgcolor</c>.
-        /// </summary>
-        [JsonPropertyName(@"bgcolorsrc")]
-        public string BgColorSrc { get; set;} 
-
-        /// <summary>
         ///     When there is no colorscale sets the color of foreground pattern fill. Defaults
         ///     to a <c>marker.color</c> background when <c>fillmode</c> is <c>replace</c>.
         ///     Otherwise, defaults to dark grey or white to increase contrast with the
@@ -61,12 +53,6 @@ namespace Plotly.Blazor.Traces.BarPolarLib.MarkerLib
         [JsonPropertyName(@"fgcolor")]
         [Array]
         public IList<object> FgColorArray { get; set;} 
-
-        /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>fgcolor</c>.
-        /// </summary>
-        [JsonPropertyName(@"fgcolorsrc")]
-        public string FgColorSrc { get; set;} 
 
         /// <summary>
         ///     Sets the opacity of the foreground pattern fill. Defaults to a 0.5 when
@@ -100,12 +86,6 @@ namespace Plotly.Blazor.Traces.BarPolarLib.MarkerLib
         public IList<string> PathArray { get; set;} 
 
         /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>path</c>.
-        /// </summary>
-        [JsonPropertyName(@"pathsrc")]
-        public string PathSrc { get; set;} 
-
-        /// <summary>
         ///     Sets the shape of the pattern fill. By default, no pattern is used for filling
         ///     the area.
         /// </summary>
@@ -121,12 +101,6 @@ namespace Plotly.Blazor.Traces.BarPolarLib.MarkerLib
         public IList<Plotly.Blazor.Traces.BarPolarLib.MarkerLib.PatternLib.ShapeEnum?> ShapeArray { get; set;} 
 
         /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>shape</c>.
-        /// </summary>
-        [JsonPropertyName(@"shapesrc")]
-        public string ShapeSrc { get; set;} 
-
-        /// <summary>
         ///     Sets the size of unit squares of the pattern fill in pixels, which corresponds
         ///     to the interval of repetition of the pattern.
         /// </summary>
@@ -140,12 +114,6 @@ namespace Plotly.Blazor.Traces.BarPolarLib.MarkerLib
         [JsonPropertyName(@"size")]
         [Array]
         public IList<decimal?> SizeArray { get; set;} 
-
-        /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>size</c>.
-        /// </summary>
-        [JsonPropertyName(@"sizesrc")]
-        public string SizeSrc { get; set;} 
 
         /// <summary>
         ///     Sets the solidity of the pattern fill. Solidity is roughly the fraction
@@ -165,12 +133,6 @@ namespace Plotly.Blazor.Traces.BarPolarLib.MarkerLib
         [JsonPropertyName(@"solidity")]
         [Array]
         public IList<decimal?> SolidityArray { get; set;} 
-
-        /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>solidity</c>.
-        /// </summary>
-        [JsonPropertyName(@"soliditysrc")]
-        public string SoliditySrc { get; set;} 
 
         /// <inheritdoc />
         public override bool Equals(object obj)
@@ -198,11 +160,6 @@ namespace Plotly.Blazor.Traces.BarPolarLib.MarkerLib
                     BgColorArray.SequenceEqual(other.BgColorArray)
                 ) &&
                 (
-                    BgColorSrc == other.BgColorSrc ||
-                    BgColorSrc != null &&
-                    BgColorSrc.Equals(other.BgColorSrc)
-                ) && 
-                (
                     FgColor == other.FgColor ||
                     FgColor != null &&
                     FgColor.Equals(other.FgColor)
@@ -212,11 +169,6 @@ namespace Plotly.Blazor.Traces.BarPolarLib.MarkerLib
                     FgColorArray != null && other.FgColorArray != null &&
                     FgColorArray.SequenceEqual(other.FgColorArray)
                 ) &&
-                (
-                    FgColorSrc == other.FgColorSrc ||
-                    FgColorSrc != null &&
-                    FgColorSrc.Equals(other.FgColorSrc)
-                ) && 
                 (
                     FgOpacity == other.FgOpacity ||
                     FgOpacity != null &&
@@ -238,11 +190,6 @@ namespace Plotly.Blazor.Traces.BarPolarLib.MarkerLib
                     PathArray.SequenceEqual(other.PathArray)
                 ) &&
                 (
-                    PathSrc == other.PathSrc ||
-                    PathSrc != null &&
-                    PathSrc.Equals(other.PathSrc)
-                ) && 
-                (
                     Shape == other.Shape ||
                     Shape != null &&
                     Shape.Equals(other.Shape)
@@ -252,11 +199,6 @@ namespace Plotly.Blazor.Traces.BarPolarLib.MarkerLib
                     ShapeArray != null && other.ShapeArray != null &&
                     ShapeArray.SequenceEqual(other.ShapeArray)
                 ) &&
-                (
-                    ShapeSrc == other.ShapeSrc ||
-                    ShapeSrc != null &&
-                    ShapeSrc.Equals(other.ShapeSrc)
-                ) && 
                 (
                     Size == other.Size ||
                     Size != null &&
@@ -268,11 +210,6 @@ namespace Plotly.Blazor.Traces.BarPolarLib.MarkerLib
                     SizeArray.SequenceEqual(other.SizeArray)
                 ) &&
                 (
-                    SizeSrc == other.SizeSrc ||
-                    SizeSrc != null &&
-                    SizeSrc.Equals(other.SizeSrc)
-                ) && 
-                (
                     Solidity == other.Solidity ||
                     Solidity != null &&
                     Solidity.Equals(other.Solidity)
@@ -281,11 +218,6 @@ namespace Plotly.Blazor.Traces.BarPolarLib.MarkerLib
                     Equals(SolidityArray, other.SolidityArray) ||
                     SolidityArray != null && other.SolidityArray != null &&
                     SolidityArray.SequenceEqual(other.SolidityArray)
-                ) &&
-                (
-                    SoliditySrc == other.SoliditySrc ||
-                    SoliditySrc != null &&
-                    SoliditySrc.Equals(other.SoliditySrc)
                 );
         }
 
@@ -296,25 +228,25 @@ namespace Plotly.Blazor.Traces.BarPolarLib.MarkerLib
             {
                 var hashCode = 41;
                 if (BgColor != null) hashCode = hashCode * 59 + BgColor.GetHashCode();
-                if (BgColorArray != null) hashCode = hashCode * 59 + BgColorArray.GetHashCode();
-                if (BgColorSrc != null) hashCode = hashCode * 59 + BgColorSrc.GetHashCode();
+                // by the items, as Equals compares the items
+                if (BgColorArray != null) foreach (var item in BgColorArray) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (FgColor != null) hashCode = hashCode * 59 + FgColor.GetHashCode();
-                if (FgColorArray != null) hashCode = hashCode * 59 + FgColorArray.GetHashCode();
-                if (FgColorSrc != null) hashCode = hashCode * 59 + FgColorSrc.GetHashCode();
+                // by the items, as Equals compares the items
+                if (FgColorArray != null) foreach (var item in FgColorArray) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (FgOpacity != null) hashCode = hashCode * 59 + FgOpacity.GetHashCode();
                 if (FillMode != null) hashCode = hashCode * 59 + FillMode.GetHashCode();
                 if (Path != null) hashCode = hashCode * 59 + Path.GetHashCode();
-                if (PathArray != null) hashCode = hashCode * 59 + PathArray.GetHashCode();
-                if (PathSrc != null) hashCode = hashCode * 59 + PathSrc.GetHashCode();
+                // by the items, as Equals compares the items
+                if (PathArray != null) foreach (var item in PathArray) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (Shape != null) hashCode = hashCode * 59 + Shape.GetHashCode();
-                if (ShapeArray != null) hashCode = hashCode * 59 + ShapeArray.GetHashCode();
-                if (ShapeSrc != null) hashCode = hashCode * 59 + ShapeSrc.GetHashCode();
+                // by the items, as Equals compares the items
+                if (ShapeArray != null) foreach (var item in ShapeArray) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (Size != null) hashCode = hashCode * 59 + Size.GetHashCode();
-                if (SizeArray != null) hashCode = hashCode * 59 + SizeArray.GetHashCode();
-                if (SizeSrc != null) hashCode = hashCode * 59 + SizeSrc.GetHashCode();
+                // by the items, as Equals compares the items
+                if (SizeArray != null) foreach (var item in SizeArray) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (Solidity != null) hashCode = hashCode * 59 + Solidity.GetHashCode();
-                if (SolidityArray != null) hashCode = hashCode * 59 + SolidityArray.GetHashCode();
-                if (SoliditySrc != null) hashCode = hashCode * 59 + SoliditySrc.GetHashCode();
+                // by the items, as Equals compares the items
+                if (SolidityArray != null) foreach (var item in SolidityArray) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 return hashCode;
             }
         }

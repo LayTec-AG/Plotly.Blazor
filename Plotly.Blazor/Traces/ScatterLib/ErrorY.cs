@@ -5,9 +5,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
-using System.IO;
 using System.Linq;
-using System.Runtime.Serialization.Formatters.Binary;
 using System.Text.Json.Serialization;
 
 namespace Plotly.Blazor.Traces.ScatterLib
@@ -33,18 +31,6 @@ namespace Plotly.Blazor.Traces.ScatterLib
         /// </summary>
         [JsonPropertyName(@"arrayminus")]
         public IList<object> ArrayMinus { get; set;} 
-
-        /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>arrayminus</c>.
-        /// </summary>
-        [JsonPropertyName(@"arrayminussrc")]
-        public string ArrayMinusSrc { get; set;} 
-
-        /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>array</c>.
-        /// </summary>
-        [JsonPropertyName(@"arraysrc")]
-        public string ArraySrc { get; set;} 
 
         /// <summary>
         ///     Sets the stroke color of the error bars.
@@ -143,16 +129,6 @@ namespace Plotly.Blazor.Traces.ScatterLib
                     ArrayMinus.SequenceEqual(other.ArrayMinus)
                 ) &&
                 (
-                    ArrayMinusSrc == other.ArrayMinusSrc ||
-                    ArrayMinusSrc != null &&
-                    ArrayMinusSrc.Equals(other.ArrayMinusSrc)
-                ) && 
-                (
-                    ArraySrc == other.ArraySrc ||
-                    ArraySrc != null &&
-                    ArraySrc.Equals(other.ArraySrc)
-                ) && 
-                (
                     Color == other.Color ||
                     Color != null &&
                     Color.Equals(other.Color)
@@ -210,10 +186,10 @@ namespace Plotly.Blazor.Traces.ScatterLib
             unchecked // Overflow is fine, just wrap
             {
                 var hashCode = 41;
-                if (Array != null) hashCode = hashCode * 59 + Array.GetHashCode();
-                if (ArrayMinus != null) hashCode = hashCode * 59 + ArrayMinus.GetHashCode();
-                if (ArrayMinusSrc != null) hashCode = hashCode * 59 + ArrayMinusSrc.GetHashCode();
-                if (ArraySrc != null) hashCode = hashCode * 59 + ArraySrc.GetHashCode();
+                // by the items, as Equals compares the items
+                if (Array != null) foreach (var item in Array) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
+                // by the items, as Equals compares the items
+                if (ArrayMinus != null) foreach (var item in ArrayMinus) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (Color != null) hashCode = hashCode * 59 + Color.GetHashCode();
                 if (Symmetric != null) hashCode = hashCode * 59 + Symmetric.GetHashCode();
                 if (Thickness != null) hashCode = hashCode * 59 + Thickness.GetHashCode();

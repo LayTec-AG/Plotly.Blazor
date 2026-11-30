@@ -16,20 +16,20 @@ namespace Plotly.Blazor.LayoutLib.GeoLib
     ///     and <c>projection.rotation.lon</c> getting auto-filled. On maps with a clipped
     ///     projection, setting <c>fitbounds</c> leads to <c>center.lon</c>, <c>center.lat</c>,
     ///     <c>projection.rotation.lon</c>, <c>projection.rotation.lat</c>, <c>lonaxis.range</c>
-    ///     and <c>lataxis.range</c> getting auto-filled. If <c>locations</c>, only
-    ///     the trace&#39;s visible locations are considered in the <c>fitbounds</c>
+    ///     and <c>lataxis.range</c> getting auto-filled. If <c>locations</c> (default),
+    ///     only the trace&#39;s visible locations are considered in the <c>fitbounds</c>
     ///     computations. If <c>geojson</c>, the entire trace input <c>geojson</c> (if
-    ///     provided) is considered in the <c>fitbounds</c> computations, Defaults to
-    ///     <c>false</c>.
+    ///     provided) is considered in the <c>fitbounds</c> computations. If <c>false</c>,
+    ///     the view settings are used as-is; set this to opt out of auto-fitting.
     /// </summary>
     [System.CodeDom.Compiler.GeneratedCode("Plotly.Blazor.Generator", null)]
     [JsonConverter(typeof(EnumConverter))]
     public enum FitBoundsEnum
     {
-        [EnumMember(Value=@"false")]
-        False = 0,
         [EnumMember(Value=@"locations")]
-        Locations,
+        Locations = 0,
+        [EnumMember(Value=@"False")]
+        False,
         [EnumMember(Value=@"geojson")]
         GeoJson
     }

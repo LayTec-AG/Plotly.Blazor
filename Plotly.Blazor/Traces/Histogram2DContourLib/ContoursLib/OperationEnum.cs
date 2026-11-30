@@ -14,8 +14,8 @@ namespace Plotly.Blazor.Traces.Histogram2DContourLib.ContoursLib
     ///     and <c>&gt;=</c> keep regions greater than <c>value</c> <c>[]</c>, <c>()</c>,
     ///     <c>[)</c>, and <c>(]</c> keep regions inside <c>value[0]</c> to <c>value[1]</c>
     ///     <c>][</c>, <c>)(</c>, <c>](</c>, <c>)[</c> keep regions outside <c>value[0]</c>
-    ///     to value[1]` Open vs. closed intervals make no difference to constraint
-    ///     display, but all versions are allowed for consistency with filter transforms.
+    ///     to <c>value[1]</c> Open vs. closed intervals make no difference to constraint
+    ///     display, but all versions are allowed.
     /// </summary>
     [System.CodeDom.Compiler.GeneratedCode("Plotly.Blazor.Generator", null)]
     [JsonConverter(typeof(EnumConverter))]

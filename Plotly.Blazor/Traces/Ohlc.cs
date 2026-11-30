@@ -5,9 +5,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
-using System.IO;
 using System.Linq;
-using System.Runtime.Serialization.Formatters.Binary;
 using System.Text.Json.Serialization;
 
 namespace Plotly.Blazor.Traces
@@ -32,24 +30,12 @@ namespace Plotly.Blazor.Traces
         public IList<object> Close { get; set;} 
 
         /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>close</c>.
-        /// </summary>
-        [JsonPropertyName(@"closesrc")]
-        public string CloseSrc { get; set;} 
-
-        /// <summary>
         ///     Assigns extra data each datum. This may be useful when listening to hover,
         ///     click and selection events. Note that, <c>scatter</c> traces also appends
         ///     customdata items in the markers DOM elements
         /// </summary>
         [JsonPropertyName(@"customdata")]
         public IList<object> CustomData { get; set;} 
-
-        /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>customdata</c>.
-        /// </summary>
-        [JsonPropertyName(@"customdatasrc")]
-        public string CustomDataSrc { get; set;} 
 
         /// <summary>
         ///     Gets or sets the Decreasing.
@@ -64,13 +50,7 @@ namespace Plotly.Blazor.Traces
         public IList<object> High { get; set;} 
 
         /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>high</c>.
-        /// </summary>
-        [JsonPropertyName(@"highsrc")]
-        public string HighSrc { get; set;} 
-
-        /// <summary>
-        ///     Determines which trace information appear on hover. If <c>none</c> or <c>skip</c>
+        ///     Determines what trace information appears on hover. If <c>none</c> or <c>skip</c>
         ///     are set, no information is displayed upon hovering. But, if <c>none</c>
         ///     is set, click and hover events are still fired.
         /// </summary>
@@ -78,19 +58,13 @@ namespace Plotly.Blazor.Traces
         public Plotly.Blazor.Traces.OhlcLib.HoverInfoFlag? HoverInfo { get; set;} 
 
         /// <summary>
-        ///     Determines which trace information appear on hover. If <c>none</c> or <c>skip</c>
+        ///     Determines what trace information appears on hover. If <c>none</c> or <c>skip</c>
         ///     are set, no information is displayed upon hovering. But, if <c>none</c>
         ///     is set, click and hover events are still fired.
         /// </summary>
         [JsonPropertyName(@"hoverinfo")]
         [Array]
         public IList<Plotly.Blazor.Traces.OhlcLib.HoverInfoFlag?> HoverInfoArray { get; set;} 
-
-        /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>hoverinfo</c>.
-        /// </summary>
-        [JsonPropertyName(@"hoverinfosrc")]
-        public string HoverInfoSrc { get; set;} 
 
         /// <summary>
         ///     Gets or sets the HoverLabel.
@@ -166,12 +140,6 @@ namespace Plotly.Blazor.Traces
         public object HoverTemplateFallback { get; set;} 
 
         /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>hovertemplate</c>.
-        /// </summary>
-        [JsonPropertyName(@"hovertemplatesrc")]
-        public string HoverTemplateSrc { get; set;} 
-
-        /// <summary>
         ///     Same as <c>text</c>.
         /// </summary>
         [JsonPropertyName(@"hovertext")]
@@ -185,24 +153,12 @@ namespace Plotly.Blazor.Traces
         public IList<string> HoverTextArray { get; set;} 
 
         /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>hovertext</c>.
-        /// </summary>
-        [JsonPropertyName(@"hovertextsrc")]
-        public string HoverTextSrc { get; set;} 
-
-        /// <summary>
         ///     Assigns id labels to each datum. These ids for object constancy of data
         ///     points during animation. Should be an array of strings, not numbers or any
         ///     other type.
         /// </summary>
         [JsonPropertyName(@"ids")]
         public IList<object> Ids { get; set;} 
-
-        /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>ids</c>.
-        /// </summary>
-        [JsonPropertyName(@"idssrc")]
-        public string IdsSrc { get; set;} 
 
         /// <summary>
         ///     Gets or sets the Increasing.
@@ -263,12 +219,6 @@ namespace Plotly.Blazor.Traces
         public IList<object> Low { get; set;} 
 
         /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>low</c>.
-        /// </summary>
-        [JsonPropertyName(@"lowsrc")]
-        public string LowSrc { get; set;} 
-
-        /// <summary>
         ///     Assigns extra meta information associated with this trace that can be used
         ///     in various text attributes. Attributes such as trace <c>name</c>, graph,
         ///     axis and colorbar <c>title.text</c>, annotation <c>text</c> <c>rangeselector</c>,
@@ -298,12 +248,6 @@ namespace Plotly.Blazor.Traces
         public IList<object> MetaArray { get; set;} 
 
         /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>meta</c>.
-        /// </summary>
-        [JsonPropertyName(@"metasrc")]
-        public string MetaSrc { get; set;} 
-
-        /// <summary>
         ///     Sets the trace name. The trace name appears as the legend item and on hover.
         /// </summary>
         [JsonPropertyName(@"name")]
@@ -320,12 +264,6 @@ namespace Plotly.Blazor.Traces
         /// </summary>
         [JsonPropertyName(@"open")]
         public IList<object> Open { get; set;} 
-
-        /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>open</c>.
-        /// </summary>
-        [JsonPropertyName(@"opensrc")]
-        public string OpenSrc { get; set;} 
 
         /// <summary>
         ///     Array containing integer indices of selected points. Has an effect only
@@ -345,12 +283,6 @@ namespace Plotly.Blazor.Traces
         public bool? ShowLegend { get; set;} 
 
         /// <summary>
-        ///     Gets or sets the Stream.
-        /// </summary>
-        [JsonPropertyName(@"stream")]
-        public Plotly.Blazor.Traces.OhlcLib.Stream Stream { get; set;} 
-
-        /// <summary>
         ///     Sets hover text elements associated with each sample point. If a single
         ///     string, the same string appears over all the data points. If an array of
         ///     string, the items are mapped in order to this trace&#39;s sample points.
@@ -366,12 +298,6 @@ namespace Plotly.Blazor.Traces
         [JsonPropertyName(@"text")]
         [Array]
         public IList<string> TextArray { get; set;} 
-
-        /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>text</c>.
-        /// </summary>
-        [JsonPropertyName(@"textsrc")]
-        public string TextSrc { get; set;} 
 
         /// <summary>
         ///     Sets the width of the open/close tick marks relative to the <c>x</c> minimal
@@ -433,7 +359,7 @@ namespace Plotly.Blazor.Traces
         public Plotly.Blazor.Traces.OhlcLib.XCalendarEnum? XCalendar { get; set;} 
 
         /// <summary>
-        ///     Sets the hover text formatting rulefor <c>x</c>  using d3 formatting mini-languages
+        ///     Sets the hover text formatting rule for <c>x</c> using d3 formatting mini-languages
         ///     which are very similar to those in Python. For numbers, see: https://github.com/d3/d3-format/tree/v1.4.5#d3-format.
         ///     And for dates see: https://github.com/d3/d3-time-format/tree/v2.2.3#locale_format.
         ///     We add two items to d3&#39;s date formatter: <c>%h</c> for half of the year
@@ -471,12 +397,6 @@ namespace Plotly.Blazor.Traces
         public Plotly.Blazor.Traces.OhlcLib.XPeriodAlignmentEnum? XPeriodAlignment { get; set;} 
 
         /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>x</c>.
-        /// </summary>
-        [JsonPropertyName(@"xsrc")]
-        public string XSrc { get; set;} 
-
-        /// <summary>
         ///     Sets a reference between this trace&#39;s y coordinates and a 2D cartesian
         ///     y axis. If <c>y</c> (the default value), the y coordinates refer to <c>layout.yaxis</c>.
         ///     If <c>y2</c>, the y coordinates refer to <c>layout.yaxis2</c>, and so on.
@@ -485,7 +405,7 @@ namespace Plotly.Blazor.Traces
         public string YAxis { get; set;} 
 
         /// <summary>
-        ///     Sets the hover text formatting rulefor <c>y</c>  using d3 formatting mini-languages
+        ///     Sets the hover text formatting rule for <c>y</c> using d3 formatting mini-languages
         ///     which are very similar to those in Python. For numbers, see: https://github.com/d3/d3-format/tree/v1.4.5#d3-format.
         ///     And for dates see: https://github.com/d3/d3-time-format/tree/v2.2.3#locale_format.
         ///     We add two items to d3&#39;s date formatter: <c>%h</c> for half of the year
@@ -531,20 +451,10 @@ namespace Plotly.Blazor.Traces
                     Close.SequenceEqual(other.Close)
                 ) &&
                 (
-                    CloseSrc == other.CloseSrc ||
-                    CloseSrc != null &&
-                    CloseSrc.Equals(other.CloseSrc)
-                ) && 
-                (
                     Equals(CustomData, other.CustomData) ||
                     CustomData != null && other.CustomData != null &&
                     CustomData.SequenceEqual(other.CustomData)
                 ) &&
-                (
-                    CustomDataSrc == other.CustomDataSrc ||
-                    CustomDataSrc != null &&
-                    CustomDataSrc.Equals(other.CustomDataSrc)
-                ) && 
                 (
                     Decreasing == other.Decreasing ||
                     Decreasing != null &&
@@ -556,11 +466,6 @@ namespace Plotly.Blazor.Traces
                     High.SequenceEqual(other.High)
                 ) &&
                 (
-                    HighSrc == other.HighSrc ||
-                    HighSrc != null &&
-                    HighSrc.Equals(other.HighSrc)
-                ) && 
-                (
                     HoverInfo == other.HoverInfo ||
                     HoverInfo != null &&
                     HoverInfo.Equals(other.HoverInfo)
@@ -570,11 +475,6 @@ namespace Plotly.Blazor.Traces
                     HoverInfoArray != null && other.HoverInfoArray != null &&
                     HoverInfoArray.SequenceEqual(other.HoverInfoArray)
                 ) &&
-                (
-                    HoverInfoSrc == other.HoverInfoSrc ||
-                    HoverInfoSrc != null &&
-                    HoverInfoSrc.Equals(other.HoverInfoSrc)
-                ) && 
                 (
                     HoverLabel == other.HoverLabel ||
                     HoverLabel != null &&
@@ -596,11 +496,6 @@ namespace Plotly.Blazor.Traces
                     HoverTemplateFallback.Equals(other.HoverTemplateFallback)
                 ) && 
                 (
-                    HoverTemplateSrc == other.HoverTemplateSrc ||
-                    HoverTemplateSrc != null &&
-                    HoverTemplateSrc.Equals(other.HoverTemplateSrc)
-                ) && 
-                (
                     HoverText == other.HoverText ||
                     HoverText != null &&
                     HoverText.Equals(other.HoverText)
@@ -611,20 +506,10 @@ namespace Plotly.Blazor.Traces
                     HoverTextArray.SequenceEqual(other.HoverTextArray)
                 ) &&
                 (
-                    HoverTextSrc == other.HoverTextSrc ||
-                    HoverTextSrc != null &&
-                    HoverTextSrc.Equals(other.HoverTextSrc)
-                ) && 
-                (
                     Equals(Ids, other.Ids) ||
                     Ids != null && other.Ids != null &&
                     Ids.SequenceEqual(other.Ids)
                 ) &&
-                (
-                    IdsSrc == other.IdsSrc ||
-                    IdsSrc != null &&
-                    IdsSrc.Equals(other.IdsSrc)
-                ) && 
                 (
                     Increasing == other.Increasing ||
                     Increasing != null &&
@@ -666,11 +551,6 @@ namespace Plotly.Blazor.Traces
                     Low.SequenceEqual(other.Low)
                 ) &&
                 (
-                    LowSrc == other.LowSrc ||
-                    LowSrc != null &&
-                    LowSrc.Equals(other.LowSrc)
-                ) && 
-                (
                     Meta == other.Meta ||
                     Meta != null &&
                     Meta.Equals(other.Meta)
@@ -680,11 +560,6 @@ namespace Plotly.Blazor.Traces
                     MetaArray != null && other.MetaArray != null &&
                     MetaArray.SequenceEqual(other.MetaArray)
                 ) &&
-                (
-                    MetaSrc == other.MetaSrc ||
-                    MetaSrc != null &&
-                    MetaSrc.Equals(other.MetaSrc)
-                ) && 
                 (
                     Name == other.Name ||
                     Name != null &&
@@ -701,11 +576,6 @@ namespace Plotly.Blazor.Traces
                     Open.SequenceEqual(other.Open)
                 ) &&
                 (
-                    OpenSrc == other.OpenSrc ||
-                    OpenSrc != null &&
-                    OpenSrc.Equals(other.OpenSrc)
-                ) && 
-                (
                     SelectedPoints == other.SelectedPoints ||
                     SelectedPoints != null &&
                     SelectedPoints.Equals(other.SelectedPoints)
@@ -714,11 +584,6 @@ namespace Plotly.Blazor.Traces
                     ShowLegend == other.ShowLegend ||
                     ShowLegend != null &&
                     ShowLegend.Equals(other.ShowLegend)
-                ) && 
-                (
-                    Stream == other.Stream ||
-                    Stream != null &&
-                    Stream.Equals(other.Stream)
                 ) && 
                 (
                     Text == other.Text ||
@@ -730,11 +595,6 @@ namespace Plotly.Blazor.Traces
                     TextArray != null && other.TextArray != null &&
                     TextArray.SequenceEqual(other.TextArray)
                 ) &&
-                (
-                    TextSrc == other.TextSrc ||
-                    TextSrc != null &&
-                    TextSrc.Equals(other.TextSrc)
-                ) && 
                 (
                     TickWidth == other.TickWidth ||
                     TickWidth != null &&
@@ -791,11 +651,6 @@ namespace Plotly.Blazor.Traces
                     XPeriodAlignment.Equals(other.XPeriodAlignment)
                 ) && 
                 (
-                    XSrc == other.XSrc ||
-                    XSrc != null &&
-                    XSrc.Equals(other.XSrc)
-                ) && 
-                (
                     YAxis == other.YAxis ||
                     YAxis != null &&
                     YAxis.Equals(other.YAxis)
@@ -819,26 +674,26 @@ namespace Plotly.Blazor.Traces
             {
                 var hashCode = 41;
                 if (Type != null) hashCode = hashCode * 59 + Type.GetHashCode();
-                if (Close != null) hashCode = hashCode * 59 + Close.GetHashCode();
-                if (CloseSrc != null) hashCode = hashCode * 59 + CloseSrc.GetHashCode();
-                if (CustomData != null) hashCode = hashCode * 59 + CustomData.GetHashCode();
-                if (CustomDataSrc != null) hashCode = hashCode * 59 + CustomDataSrc.GetHashCode();
+                // by the items, as Equals compares the items
+                if (Close != null) foreach (var item in Close) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
+                // by the items, as Equals compares the items
+                if (CustomData != null) foreach (var item in CustomData) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (Decreasing != null) hashCode = hashCode * 59 + Decreasing.GetHashCode();
-                if (High != null) hashCode = hashCode * 59 + High.GetHashCode();
-                if (HighSrc != null) hashCode = hashCode * 59 + HighSrc.GetHashCode();
+                // by the items, as Equals compares the items
+                if (High != null) foreach (var item in High) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (HoverInfo != null) hashCode = hashCode * 59 + HoverInfo.GetHashCode();
-                if (HoverInfoArray != null) hashCode = hashCode * 59 + HoverInfoArray.GetHashCode();
-                if (HoverInfoSrc != null) hashCode = hashCode * 59 + HoverInfoSrc.GetHashCode();
+                // by the items, as Equals compares the items
+                if (HoverInfoArray != null) foreach (var item in HoverInfoArray) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (HoverLabel != null) hashCode = hashCode * 59 + HoverLabel.GetHashCode();
                 if (HoverTemplate != null) hashCode = hashCode * 59 + HoverTemplate.GetHashCode();
-                if (HoverTemplateArray != null) hashCode = hashCode * 59 + HoverTemplateArray.GetHashCode();
+                // by the items, as Equals compares the items
+                if (HoverTemplateArray != null) foreach (var item in HoverTemplateArray) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (HoverTemplateFallback != null) hashCode = hashCode * 59 + HoverTemplateFallback.GetHashCode();
-                if (HoverTemplateSrc != null) hashCode = hashCode * 59 + HoverTemplateSrc.GetHashCode();
                 if (HoverText != null) hashCode = hashCode * 59 + HoverText.GetHashCode();
-                if (HoverTextArray != null) hashCode = hashCode * 59 + HoverTextArray.GetHashCode();
-                if (HoverTextSrc != null) hashCode = hashCode * 59 + HoverTextSrc.GetHashCode();
-                if (Ids != null) hashCode = hashCode * 59 + Ids.GetHashCode();
-                if (IdsSrc != null) hashCode = hashCode * 59 + IdsSrc.GetHashCode();
+                // by the items, as Equals compares the items
+                if (HoverTextArray != null) foreach (var item in HoverTextArray) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
+                // by the items, as Equals compares the items
+                if (Ids != null) foreach (var item in Ids) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (Increasing != null) hashCode = hashCode * 59 + Increasing.GetHashCode();
                 if (Legend != null) hashCode = hashCode * 59 + Legend.GetHashCode();
                 if (LegendGroup != null) hashCode = hashCode * 59 + LegendGroup.GetHashCode();
@@ -846,33 +701,32 @@ namespace Plotly.Blazor.Traces
                 if (LegendRank != null) hashCode = hashCode * 59 + LegendRank.GetHashCode();
                 if (LegendWidth != null) hashCode = hashCode * 59 + LegendWidth.GetHashCode();
                 if (Line != null) hashCode = hashCode * 59 + Line.GetHashCode();
-                if (Low != null) hashCode = hashCode * 59 + Low.GetHashCode();
-                if (LowSrc != null) hashCode = hashCode * 59 + LowSrc.GetHashCode();
+                // by the items, as Equals compares the items
+                if (Low != null) foreach (var item in Low) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (Meta != null) hashCode = hashCode * 59 + Meta.GetHashCode();
-                if (MetaArray != null) hashCode = hashCode * 59 + MetaArray.GetHashCode();
-                if (MetaSrc != null) hashCode = hashCode * 59 + MetaSrc.GetHashCode();
+                // by the items, as Equals compares the items
+                if (MetaArray != null) foreach (var item in MetaArray) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (Name != null) hashCode = hashCode * 59 + Name.GetHashCode();
                 if (Opacity != null) hashCode = hashCode * 59 + Opacity.GetHashCode();
-                if (Open != null) hashCode = hashCode * 59 + Open.GetHashCode();
-                if (OpenSrc != null) hashCode = hashCode * 59 + OpenSrc.GetHashCode();
+                // by the items, as Equals compares the items
+                if (Open != null) foreach (var item in Open) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (SelectedPoints != null) hashCode = hashCode * 59 + SelectedPoints.GetHashCode();
                 if (ShowLegend != null) hashCode = hashCode * 59 + ShowLegend.GetHashCode();
-                if (Stream != null) hashCode = hashCode * 59 + Stream.GetHashCode();
                 if (Text != null) hashCode = hashCode * 59 + Text.GetHashCode();
-                if (TextArray != null) hashCode = hashCode * 59 + TextArray.GetHashCode();
-                if (TextSrc != null) hashCode = hashCode * 59 + TextSrc.GetHashCode();
+                // by the items, as Equals compares the items
+                if (TextArray != null) foreach (var item in TextArray) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (TickWidth != null) hashCode = hashCode * 59 + TickWidth.GetHashCode();
                 if (UId != null) hashCode = hashCode * 59 + UId.GetHashCode();
                 if (UiRevision != null) hashCode = hashCode * 59 + UiRevision.GetHashCode();
                 if (Visible != null) hashCode = hashCode * 59 + Visible.GetHashCode();
-                if (X != null) hashCode = hashCode * 59 + X.GetHashCode();
+                // by the items, as Equals compares the items
+                if (X != null) foreach (var item in X) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (XAxis != null) hashCode = hashCode * 59 + XAxis.GetHashCode();
                 if (XCalendar != null) hashCode = hashCode * 59 + XCalendar.GetHashCode();
                 if (XHoverFormat != null) hashCode = hashCode * 59 + XHoverFormat.GetHashCode();
                 if (XPeriod != null) hashCode = hashCode * 59 + XPeriod.GetHashCode();
                 if (XPeriod0 != null) hashCode = hashCode * 59 + XPeriod0.GetHashCode();
                 if (XPeriodAlignment != null) hashCode = hashCode * 59 + XPeriodAlignment.GetHashCode();
-                if (XSrc != null) hashCode = hashCode * 59 + XSrc.GetHashCode();
                 if (YAxis != null) hashCode = hashCode * 59 + YAxis.GetHashCode();
                 if (YHoverFormat != null) hashCode = hashCode * 59 + YHoverFormat.GetHashCode();
                 if (ZOrder != null) hashCode = hashCode * 59 + ZOrder.GetHashCode();

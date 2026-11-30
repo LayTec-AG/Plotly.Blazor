@@ -5,9 +5,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
-using System.IO;
 using System.Linq;
-using System.Runtime.Serialization.Formatters.Binary;
 using System.Text.Json.Serialization;
 
 namespace Plotly.Blazor.Traces.CarpetLib
@@ -54,12 +52,6 @@ namespace Plotly.Blazor.Traces.CarpetLib
         /// </summary>
         [JsonPropertyName(@"categoryarray")]
         public IList<object> CategoryArray { get; set;} 
-
-        /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>categoryarray</c>.
-        /// </summary>
-        [JsonPropertyName(@"categoryarraysrc")]
-        public string CategoryArraySrc { get; set;} 
 
         /// <summary>
         ///     Specifies the ordering logic for the case of categorical variables. By default,
@@ -390,23 +382,11 @@ namespace Plotly.Blazor.Traces.CarpetLib
         public IList<object> TickText { get; set;} 
 
         /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>ticktext</c>.
-        /// </summary>
-        [JsonPropertyName(@"ticktextsrc")]
-        public string TickTextSrc { get; set;} 
-
-        /// <summary>
         ///     Sets the values at which ticks on this axis appear. Only has an effect if
         ///     <c>tickmode</c> is set to <c>array</c>. Used with <c>ticktext</c>.
         /// </summary>
         [JsonPropertyName(@"tickvals")]
         public IList<object> TickVals { get; set;} 
-
-        /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>tickvals</c>.
-        /// </summary>
-        [JsonPropertyName(@"tickvalssrc")]
-        public string TickValsSrc { get; set;} 
 
         /// <summary>
         ///     Gets or sets the Title.
@@ -461,11 +441,6 @@ namespace Plotly.Blazor.Traces.CarpetLib
                     CategoryArray != null && other.CategoryArray != null &&
                     CategoryArray.SequenceEqual(other.CategoryArray)
                 ) &&
-                (
-                    CategoryArraySrc == other.CategoryArraySrc ||
-                    CategoryArraySrc != null &&
-                    CategoryArraySrc.Equals(other.CategoryArraySrc)
-                ) && 
                 (
                     CategoryOrder == other.CategoryOrder ||
                     CategoryOrder != null &&
@@ -697,20 +672,10 @@ namespace Plotly.Blazor.Traces.CarpetLib
                     TickText.SequenceEqual(other.TickText)
                 ) &&
                 (
-                    TickTextSrc == other.TickTextSrc ||
-                    TickTextSrc != null &&
-                    TickTextSrc.Equals(other.TickTextSrc)
-                ) && 
-                (
                     Equals(TickVals, other.TickVals) ||
                     TickVals != null && other.TickVals != null &&
                     TickVals.SequenceEqual(other.TickVals)
                 ) &&
-                (
-                    TickValsSrc == other.TickValsSrc ||
-                    TickValsSrc != null &&
-                    TickValsSrc.Equals(other.TickValsSrc)
-                ) && 
                 (
                     Title == other.Title ||
                     Title != null &&
@@ -733,8 +698,8 @@ namespace Plotly.Blazor.Traces.CarpetLib
                 if (ArrayTick0 != null) hashCode = hashCode * 59 + ArrayTick0.GetHashCode();
                 if (AutoRange != null) hashCode = hashCode * 59 + AutoRange.GetHashCode();
                 if (AutoTypeNumbers != null) hashCode = hashCode * 59 + AutoTypeNumbers.GetHashCode();
-                if (CategoryArray != null) hashCode = hashCode * 59 + CategoryArray.GetHashCode();
-                if (CategoryArraySrc != null) hashCode = hashCode * 59 + CategoryArraySrc.GetHashCode();
+                // by the items, as Equals compares the items
+                if (CategoryArray != null) foreach (var item in CategoryArray) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (CategoryOrder != null) hashCode = hashCode * 59 + CategoryOrder.GetHashCode();
                 if (CheaterType != null) hashCode = hashCode * 59 + CheaterType.GetHashCode();
                 if (Color != null) hashCode = hashCode * 59 + Color.GetHashCode();
@@ -759,7 +724,8 @@ namespace Plotly.Blazor.Traces.CarpetLib
                 if (MinorGridDash != null) hashCode = hashCode * 59 + MinorGridDash.GetHashCode();
                 if (MinorGridWidth != null) hashCode = hashCode * 59 + MinorGridWidth.GetHashCode();
                 if (NTicks != null) hashCode = hashCode * 59 + NTicks.GetHashCode();
-                if (Range != null) hashCode = hashCode * 59 + Range.GetHashCode();
+                // by the items, as Equals compares the items
+                if (Range != null) foreach (var item in Range) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (RangeMode != null) hashCode = hashCode * 59 + RangeMode.GetHashCode();
                 if (SeparateThousands != null) hashCode = hashCode * 59 + SeparateThousands.GetHashCode();
                 if (ShowExponent != null) hashCode = hashCode * 59 + ShowExponent.GetHashCode();
@@ -776,14 +742,15 @@ namespace Plotly.Blazor.Traces.CarpetLib
                 if (TickAngle != null) hashCode = hashCode * 59 + TickAngle.GetHashCode();
                 if (TickFont != null) hashCode = hashCode * 59 + TickFont.GetHashCode();
                 if (TickFormat != null) hashCode = hashCode * 59 + TickFormat.GetHashCode();
-                if (TickFormatStops != null) hashCode = hashCode * 59 + TickFormatStops.GetHashCode();
+                // by the items, as Equals compares the items
+                if (TickFormatStops != null) foreach (var item in TickFormatStops) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (TickMode != null) hashCode = hashCode * 59 + TickMode.GetHashCode();
                 if (TickPrefix != null) hashCode = hashCode * 59 + TickPrefix.GetHashCode();
                 if (TickSuffix != null) hashCode = hashCode * 59 + TickSuffix.GetHashCode();
-                if (TickText != null) hashCode = hashCode * 59 + TickText.GetHashCode();
-                if (TickTextSrc != null) hashCode = hashCode * 59 + TickTextSrc.GetHashCode();
-                if (TickVals != null) hashCode = hashCode * 59 + TickVals.GetHashCode();
-                if (TickValsSrc != null) hashCode = hashCode * 59 + TickValsSrc.GetHashCode();
+                // by the items, as Equals compares the items
+                if (TickText != null) foreach (var item in TickText) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
+                // by the items, as Equals compares the items
+                if (TickVals != null) foreach (var item in TickVals) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (Title != null) hashCode = hashCode * 59 + Title.GetHashCode();
                 if (Type != null) hashCode = hashCode * 59 + Type.GetHashCode();
                 return hashCode;

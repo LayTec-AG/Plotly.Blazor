@@ -5,9 +5,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
-using System.IO;
 using System.Linq;
-using System.Runtime.Serialization.Formatters.Binary;
 using System.Text.Json.Serialization;
 
 namespace Plotly.Blazor.LayoutLib
@@ -86,12 +84,6 @@ namespace Plotly.Blazor.LayoutLib
         public IList<object> CategoryArray { get; set;} 
 
         /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>categoryarray</c>.
-        /// </summary>
-        [JsonPropertyName(@"categoryarraysrc")]
-        public string CategoryArraySrc { get; set;} 
-
-        /// <summary>
         ///     Specifies the ordering logic for the case of categorical variables. By default,
         ///     plotly uses <c>trace</c>, which specifies the order that is present in the
         ///     data supplied. Set <c>categoryorder</c> to &#39;category ascending&#39;
@@ -155,6 +147,21 @@ namespace Plotly.Blazor.LayoutLib
         /// </summary>
         [JsonPropertyName(@"domain")]
         public IList<object> Domain { get; set;} 
+
+        /// <summary>
+        ///     Sets the space in pixels to reserve inside the edges of <c>domain</c>. Because
+        ///     <c>domain</c> is a fraction of the plot area, the gap between subplots changes
+        ///     with the figure size. <c>domainpad</c> keeps the same size in pixels at
+        ///     all figure sizes, so it can hold content with a fixed size, such as a subplot
+        ///     title. x axes use <c>left</c> and <c>right</c>. y axes use <c>top</c> and
+        ///     <c>bottom</c>. If the padding needs more room than the domain has, the two
+        ///     pads shrink by the same factor, and the plot area keeps a length of at least
+        ///     2 pixels. An axis that sets <c>overlaying</c> ignores its own <c>domainpad</c>
+        ///     and uses the <c>domainpad</c> of the axis it overlays, so that both axes
+        ///     share the same plot area.
+        /// </summary>
+        [JsonPropertyName(@"domainpad")]
+        public Plotly.Blazor.LayoutLib.XAxisLib.DomainPad DomainPad { get; set;} 
 
         /// <summary>
         ///     Sets the step in-between ticks on this axis. Use with <c>tick0</c>. Must
@@ -473,7 +480,7 @@ namespace Plotly.Blazor.LayoutLib
 
         /// <summary>
         ///     Determines whether or not spikes (aka droplines) are drawn for this axis.
-        ///     Note: This only takes affect when hovermode = closest
+        ///     Note that spikes will never be drawn when <c>hovermode</c> is <c>false</c>.
         /// </summary>
         [JsonPropertyName(@"showspikes")]
         public bool? ShowSpikes { get; set;} 
@@ -522,7 +529,7 @@ namespace Plotly.Blazor.LayoutLib
 
         /// <summary>
         ///     Determines the drawing mode for the spike line If <c>toaxis</c>, the line
-        ///     is drawn from the data point to the axis the  series is plotted on. If <c>across</c>,
+        ///     is drawn from the data point to the axis the series is plotted on. If <c>across</c>,
         ///     the line is drawn across the entire plot area, and supercedes <c>toaxis</c>.
         ///     If <c>marker</c>, then a marker dot is drawn on the axis the series is plotted
         ///     on
@@ -538,7 +545,7 @@ namespace Plotly.Blazor.LayoutLib
         public Plotly.Blazor.LayoutLib.XAxisLib.SpikeSnapEnum? SpikeSnap { get; set;} 
 
         /// <summary>
-        ///     Sets the width (in px) of the zero line.
+        ///     Sets the spike line width in pixels.
         /// </summary>
         [JsonPropertyName(@"spikethickness")]
         public decimal? SpikeThickness { get; set;} 
@@ -619,12 +626,6 @@ namespace Plotly.Blazor.LayoutLib
         public IList<int?> TickLabelIndexArray { get; set;} 
 
         /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>ticklabelindex</c>.
-        /// </summary>
-        [JsonPropertyName(@"ticklabelindexsrc")]
-        public string TickLabelIndexSrc { get; set;} 
-
-        /// <summary>
         ///     Determines where tick labels are drawn with respect to their corresponding
         ///     ticks and grid lines. Only has an effect for axes of <c>type</c> <c>date</c>
         ///     When set to <c>period</c>, tick labels are drawn in the middle of the period
@@ -702,7 +703,9 @@ namespace Plotly.Blazor.LayoutLib
         ///     <c>array</c>, the placement of the ticks is set via <c>tickvals</c> and
         ///     the tick text is <c>ticktext</c>. (<c>array</c> is the default value if
         ///     <c>tickvals</c> is provided). If <c>sync</c>, the number of ticks will sync
-        ///     with the overlayed axis set by <c>overlaying</c> property.
+        ///     with the overlayed axis set by <c>overlaying</c> property. When no other
+        ///     tick info is provided, overlaying (non-categorical) axes default to <c>sync</c>,
+        ///     while other axes default to <c>auto</c>.
         /// </summary>
         [JsonPropertyName(@"tickmode")]
         public Plotly.Blazor.LayoutLib.XAxisLib.TickModeEnum? TickMode { get; set;} 
@@ -744,23 +747,11 @@ namespace Plotly.Blazor.LayoutLib
         public IList<object> TickText { get; set;} 
 
         /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>ticktext</c>.
-        /// </summary>
-        [JsonPropertyName(@"ticktextsrc")]
-        public string TickTextSrc { get; set;} 
-
-        /// <summary>
         ///     Sets the values at which ticks on this axis appear. Only has an effect if
         ///     <c>tickmode</c> is set to <c>array</c>. Used with <c>ticktext</c>.
         /// </summary>
         [JsonPropertyName(@"tickvals")]
         public IList<object> TickVals { get; set;} 
-
-        /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>tickvals</c>.
-        /// </summary>
-        [JsonPropertyName(@"tickvalssrc")]
-        public string TickValsSrc { get; set;} 
 
         /// <summary>
         ///     Sets the tick width (in px).
@@ -887,11 +878,6 @@ namespace Plotly.Blazor.LayoutLib
                     CategoryArray.SequenceEqual(other.CategoryArray)
                 ) &&
                 (
-                    CategoryArraySrc == other.CategoryArraySrc ||
-                    CategoryArraySrc != null &&
-                    CategoryArraySrc.Equals(other.CategoryArraySrc)
-                ) && 
-                (
                     CategoryOrder == other.CategoryOrder ||
                     CategoryOrder != null &&
                     CategoryOrder.Equals(other.CategoryOrder)
@@ -926,6 +912,11 @@ namespace Plotly.Blazor.LayoutLib
                     Domain != null && other.Domain != null &&
                     Domain.SequenceEqual(other.Domain)
                 ) &&
+                (
+                    DomainPad == other.DomainPad ||
+                    DomainPad != null &&
+                    DomainPad.Equals(other.DomainPad)
+                ) && 
                 (
                     DTick == other.DTick ||
                     DTick != null &&
@@ -1192,11 +1183,6 @@ namespace Plotly.Blazor.LayoutLib
                     TickLabelIndexArray.SequenceEqual(other.TickLabelIndexArray)
                 ) &&
                 (
-                    TickLabelIndexSrc == other.TickLabelIndexSrc ||
-                    TickLabelIndexSrc != null &&
-                    TickLabelIndexSrc.Equals(other.TickLabelIndexSrc)
-                ) && 
-                (
                     TickLabelMode == other.TickLabelMode ||
                     TickLabelMode != null &&
                     TickLabelMode.Equals(other.TickLabelMode)
@@ -1262,20 +1248,10 @@ namespace Plotly.Blazor.LayoutLib
                     TickText.SequenceEqual(other.TickText)
                 ) &&
                 (
-                    TickTextSrc == other.TickTextSrc ||
-                    TickTextSrc != null &&
-                    TickTextSrc.Equals(other.TickTextSrc)
-                ) && 
-                (
                     Equals(TickVals, other.TickVals) ||
                     TickVals != null && other.TickVals != null &&
                     TickVals.SequenceEqual(other.TickVals)
                 ) &&
-                (
-                    TickValsSrc == other.TickValsSrc ||
-                    TickValsSrc != null &&
-                    TickValsSrc.Equals(other.TickValsSrc)
-                ) && 
                 (
                     TickWidth == other.TickWidth ||
                     TickWidth != null &&
@@ -1338,18 +1314,21 @@ namespace Plotly.Blazor.LayoutLib
                 if (AutoMargin != null) hashCode = hashCode * 59 + AutoMargin.GetHashCode();
                 if (AutoRange != null) hashCode = hashCode * 59 + AutoRange.GetHashCode();
                 if (AutoRangeOptions != null) hashCode = hashCode * 59 + AutoRangeOptions.GetHashCode();
-                if (AutoTickAngles != null) hashCode = hashCode * 59 + AutoTickAngles.GetHashCode();
+                // by the items, as Equals compares the items
+                if (AutoTickAngles != null) foreach (var item in AutoTickAngles) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (AutoTypeNumbers != null) hashCode = hashCode * 59 + AutoTypeNumbers.GetHashCode();
                 if (Calendar != null) hashCode = hashCode * 59 + Calendar.GetHashCode();
-                if (CategoryArray != null) hashCode = hashCode * 59 + CategoryArray.GetHashCode();
-                if (CategoryArraySrc != null) hashCode = hashCode * 59 + CategoryArraySrc.GetHashCode();
+                // by the items, as Equals compares the items
+                if (CategoryArray != null) foreach (var item in CategoryArray) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (CategoryOrder != null) hashCode = hashCode * 59 + CategoryOrder.GetHashCode();
                 if (Color != null) hashCode = hashCode * 59 + Color.GetHashCode();
                 if (Constrain != null) hashCode = hashCode * 59 + Constrain.GetHashCode();
                 if (ConstrainToward != null) hashCode = hashCode * 59 + ConstrainToward.GetHashCode();
                 if (DividerColor != null) hashCode = hashCode * 59 + DividerColor.GetHashCode();
                 if (DividerWidth != null) hashCode = hashCode * 59 + DividerWidth.GetHashCode();
-                if (Domain != null) hashCode = hashCode * 59 + Domain.GetHashCode();
+                // by the items, as Equals compares the items
+                if (Domain != null) foreach (var item in Domain) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
+                if (DomainPad != null) hashCode = hashCode * 59 + DomainPad.GetHashCode();
                 if (DTick != null) hashCode = hashCode * 59 + DTick.GetHashCode();
                 if (ExponentFormat != null) hashCode = hashCode * 59 + ExponentFormat.GetHashCode();
                 if (FixedRange != null) hashCode = hashCode * 59 + FixedRange.GetHashCode();
@@ -1357,7 +1336,8 @@ namespace Plotly.Blazor.LayoutLib
                 if (GridDash != null) hashCode = hashCode * 59 + GridDash.GetHashCode();
                 if (GridWidth != null) hashCode = hashCode * 59 + GridWidth.GetHashCode();
                 if (HoverFormat != null) hashCode = hashCode * 59 + HoverFormat.GetHashCode();
-                if (InsideRange != null) hashCode = hashCode * 59 + InsideRange.GetHashCode();
+                // by the items, as Equals compares the items
+                if (InsideRange != null) foreach (var item in InsideRange) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (LabelAlias != null) hashCode = hashCode * 59 + LabelAlias.GetHashCode();
                 if (Layer != null) hashCode = hashCode * 59 + Layer.GetHashCode();
                 if (LineColor != null) hashCode = hashCode * 59 + LineColor.GetHashCode();
@@ -1373,8 +1353,10 @@ namespace Plotly.Blazor.LayoutLib
                 if (NTicks != null) hashCode = hashCode * 59 + NTicks.GetHashCode();
                 if (Overlaying != null) hashCode = hashCode * 59 + Overlaying.GetHashCode();
                 if (Position != null) hashCode = hashCode * 59 + Position.GetHashCode();
-                if (Range != null) hashCode = hashCode * 59 + Range.GetHashCode();
-                if (RangeBreaks != null) hashCode = hashCode * 59 + RangeBreaks.GetHashCode();
+                // by the items, as Equals compares the items
+                if (Range != null) foreach (var item in Range) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
+                // by the items, as Equals compares the items
+                if (RangeBreaks != null) foreach (var item in RangeBreaks) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (RangeMode != null) hashCode = hashCode * 59 + RangeMode.GetHashCode();
                 if (RangeSelector != null) hashCode = hashCode * 59 + RangeSelector.GetHashCode();
                 if (RangeSlider != null) hashCode = hashCode * 59 + RangeSlider.GetHashCode();
@@ -1400,10 +1382,11 @@ namespace Plotly.Blazor.LayoutLib
                 if (TickColor != null) hashCode = hashCode * 59 + TickColor.GetHashCode();
                 if (TickFont != null) hashCode = hashCode * 59 + TickFont.GetHashCode();
                 if (TickFormat != null) hashCode = hashCode * 59 + TickFormat.GetHashCode();
-                if (TickFormatStops != null) hashCode = hashCode * 59 + TickFormatStops.GetHashCode();
+                // by the items, as Equals compares the items
+                if (TickFormatStops != null) foreach (var item in TickFormatStops) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (TickLabelIndex != null) hashCode = hashCode * 59 + TickLabelIndex.GetHashCode();
-                if (TickLabelIndexArray != null) hashCode = hashCode * 59 + TickLabelIndexArray.GetHashCode();
-                if (TickLabelIndexSrc != null) hashCode = hashCode * 59 + TickLabelIndexSrc.GetHashCode();
+                // by the items, as Equals compares the items
+                if (TickLabelIndexArray != null) foreach (var item in TickLabelIndexArray) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (TickLabelMode != null) hashCode = hashCode * 59 + TickLabelMode.GetHashCode();
                 if (TickLabelOverflow != null) hashCode = hashCode * 59 + TickLabelOverflow.GetHashCode();
                 if (TickLabelPosition != null) hashCode = hashCode * 59 + TickLabelPosition.GetHashCode();
@@ -1416,10 +1399,10 @@ namespace Plotly.Blazor.LayoutLib
                 if (Ticks != null) hashCode = hashCode * 59 + Ticks.GetHashCode();
                 if (TickSon != null) hashCode = hashCode * 59 + TickSon.GetHashCode();
                 if (TickSuffix != null) hashCode = hashCode * 59 + TickSuffix.GetHashCode();
-                if (TickText != null) hashCode = hashCode * 59 + TickText.GetHashCode();
-                if (TickTextSrc != null) hashCode = hashCode * 59 + TickTextSrc.GetHashCode();
-                if (TickVals != null) hashCode = hashCode * 59 + TickVals.GetHashCode();
-                if (TickValsSrc != null) hashCode = hashCode * 59 + TickValsSrc.GetHashCode();
+                // by the items, as Equals compares the items
+                if (TickText != null) foreach (var item in TickText) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
+                // by the items, as Equals compares the items
+                if (TickVals != null) foreach (var item in TickVals) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (TickWidth != null) hashCode = hashCode * 59 + TickWidth.GetHashCode();
                 if (Title != null) hashCode = hashCode * 59 + Title.GetHashCode();
                 if (Type != null) hashCode = hashCode * 59 + Type.GetHashCode();

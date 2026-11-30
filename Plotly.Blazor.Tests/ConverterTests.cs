@@ -244,6 +244,18 @@ public class ConverterTests
             JsonSerializer.Serialize(new DateTimeOffset(new(2020, 5, 31, 12, 0, 0)), serializerOptions));
     }
 
+    [Test]
+    public void DateTimeConverter_KeepsSubSecondParts_AndReadsThemBack()
+    {
+        var value = new DateTime(2020, 5, 31, 0, 0, 0, 250).AddTicks(1234);
+        var json = JsonSerializer.Serialize(value, serializerOptions);
+        ClassicAssert.AreEqual("\"2020-05-31 00:00:00.2501234\"", json);
+        ClassicAssert.AreEqual(value, JsonSerializer.Deserialize<DateTime>(json, serializerOptions));
+        ClassicAssert.AreEqual("\"2020-05-31 12:00:00.5\"",
+            JsonSerializer.Serialize(new DateTimeOffset(new(2020, 5, 31, 12, 0, 0, 500)), serializerOptions));
+        ClassicAssert.AreEqual(new DateTime(2020, 5, 31), JsonSerializer.Deserialize<DateTime>("\"2020-05-31\"", serializerOptions));
+    }
+
     /*
      * ObjectTypeResolverConverter
      */

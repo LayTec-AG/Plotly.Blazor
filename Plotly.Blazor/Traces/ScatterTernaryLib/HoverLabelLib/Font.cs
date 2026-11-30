@@ -5,9 +5,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
-using System.IO;
 using System.Linq;
-using System.Runtime.Serialization.Formatters.Binary;
 using System.Text.Json.Serialization;
 
 namespace Plotly.Blazor.Traces.ScatterTernaryLib.HoverLabelLib
@@ -34,12 +32,6 @@ namespace Plotly.Blazor.Traces.ScatterTernaryLib.HoverLabelLib
         public IList<object> ColorArray { get; set;} 
 
         /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>color</c>.
-        /// </summary>
-        [JsonPropertyName(@"colorsrc")]
-        public string ColorSrc { get; set;} 
-
-        /// <summary>
         ///     HTML font family - the typeface that will be applied by the web browser.
         ///     The web browser can only apply a font if it is available on the system where
         ///     it runs. Provide multiple font families, separated by commas, to indicate
@@ -59,12 +51,6 @@ namespace Plotly.Blazor.Traces.ScatterTernaryLib.HoverLabelLib
         public IList<string> FamilyArray { get; set;} 
 
         /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>family</c>.
-        /// </summary>
-        [JsonPropertyName(@"familysrc")]
-        public string FamilySrc { get; set;} 
-
-        /// <summary>
         ///     Sets the kind of decoration line(s) with text, such as an <c>under</c>,
         ///     <c>over</c> or <c>through</c> as well as combinations e.g. <c>under+over</c>,
         ///     etc.
@@ -80,12 +66,6 @@ namespace Plotly.Blazor.Traces.ScatterTernaryLib.HoverLabelLib
         [JsonPropertyName(@"lineposition")]
         [Array]
         public IList<Plotly.Blazor.Traces.ScatterTernaryLib.HoverLabelLib.FontLib.LinePositionFlag?> LinePositionArray { get; set;} 
-
-        /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>lineposition</c>.
-        /// </summary>
-        [JsonPropertyName(@"linepositionsrc")]
-        public string LinePositionSrc { get; set;} 
 
         /// <summary>
         ///     Sets the shape and color of the shadow behind text. <c>auto</c> places minimal
@@ -105,12 +85,6 @@ namespace Plotly.Blazor.Traces.ScatterTernaryLib.HoverLabelLib
         public IList<string> ShadowArray { get; set;} 
 
         /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>shadow</c>.
-        /// </summary>
-        [JsonPropertyName(@"shadowsrc")]
-        public string ShadowSrc { get; set;} 
-
-        /// <summary>
         ///     Gets or sets the Size.
         /// </summary>
         [JsonPropertyName(@"size")]
@@ -122,12 +96,6 @@ namespace Plotly.Blazor.Traces.ScatterTernaryLib.HoverLabelLib
         [JsonPropertyName(@"size")]
         [Array]
         public IList<decimal?> SizeArray { get; set;} 
-
-        /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>size</c>.
-        /// </summary>
-        [JsonPropertyName(@"sizesrc")]
-        public string SizeSrc { get; set;} 
 
         /// <summary>
         ///     Sets whether a font should be styled with a normal or italic face from its
@@ -145,12 +113,6 @@ namespace Plotly.Blazor.Traces.ScatterTernaryLib.HoverLabelLib
         public IList<Plotly.Blazor.Traces.ScatterTernaryLib.HoverLabelLib.FontLib.StyleEnum?> StyleArray { get; set;} 
 
         /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>style</c>.
-        /// </summary>
-        [JsonPropertyName(@"stylesrc")]
-        public string StyleSrc { get; set;} 
-
-        /// <summary>
         ///     Sets capitalization of text. It can be used to make text appear in all-uppercase
         ///     or all-lowercase, or with each word capitalized.
         /// </summary>
@@ -166,12 +128,6 @@ namespace Plotly.Blazor.Traces.ScatterTernaryLib.HoverLabelLib
         public IList<Plotly.Blazor.Traces.ScatterTernaryLib.HoverLabelLib.FontLib.TextCaseEnum?> TextCaseArray { get; set;} 
 
         /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>textcase</c>.
-        /// </summary>
-        [JsonPropertyName(@"textcasesrc")]
-        public string TextCaseSrc { get; set;} 
-
-        /// <summary>
         ///     Sets the variant of the font.
         /// </summary>
         [JsonPropertyName(@"variant")]
@@ -185,12 +141,6 @@ namespace Plotly.Blazor.Traces.ScatterTernaryLib.HoverLabelLib
         public IList<Plotly.Blazor.Traces.ScatterTernaryLib.HoverLabelLib.FontLib.VariantEnum?> VariantArray { get; set;} 
 
         /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>variant</c>.
-        /// </summary>
-        [JsonPropertyName(@"variantsrc")]
-        public string VariantSrc { get; set;} 
-
-        /// <summary>
         ///     Sets the weight (or boldness) of the font.
         /// </summary>
         [JsonPropertyName(@"weight")]
@@ -202,12 +152,6 @@ namespace Plotly.Blazor.Traces.ScatterTernaryLib.HoverLabelLib
         [JsonPropertyName(@"weight")]
         [Array]
         public IList<int?> WeightArray { get; set;} 
-
-        /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>weight</c>.
-        /// </summary>
-        [JsonPropertyName(@"weightsrc")]
-        public string WeightSrc { get; set;} 
 
         /// <inheritdoc />
         public override bool Equals(object obj)
@@ -235,11 +179,6 @@ namespace Plotly.Blazor.Traces.ScatterTernaryLib.HoverLabelLib
                     ColorArray.SequenceEqual(other.ColorArray)
                 ) &&
                 (
-                    ColorSrc == other.ColorSrc ||
-                    ColorSrc != null &&
-                    ColorSrc.Equals(other.ColorSrc)
-                ) && 
-                (
                     Family == other.Family ||
                     Family != null &&
                     Family.Equals(other.Family)
@@ -249,11 +188,6 @@ namespace Plotly.Blazor.Traces.ScatterTernaryLib.HoverLabelLib
                     FamilyArray != null && other.FamilyArray != null &&
                     FamilyArray.SequenceEqual(other.FamilyArray)
                 ) &&
-                (
-                    FamilySrc == other.FamilySrc ||
-                    FamilySrc != null &&
-                    FamilySrc.Equals(other.FamilySrc)
-                ) && 
                 (
                     LinePosition == other.LinePosition ||
                     LinePosition != null &&
@@ -265,11 +199,6 @@ namespace Plotly.Blazor.Traces.ScatterTernaryLib.HoverLabelLib
                     LinePositionArray.SequenceEqual(other.LinePositionArray)
                 ) &&
                 (
-                    LinePositionSrc == other.LinePositionSrc ||
-                    LinePositionSrc != null &&
-                    LinePositionSrc.Equals(other.LinePositionSrc)
-                ) && 
-                (
                     Shadow == other.Shadow ||
                     Shadow != null &&
                     Shadow.Equals(other.Shadow)
@@ -279,11 +208,6 @@ namespace Plotly.Blazor.Traces.ScatterTernaryLib.HoverLabelLib
                     ShadowArray != null && other.ShadowArray != null &&
                     ShadowArray.SequenceEqual(other.ShadowArray)
                 ) &&
-                (
-                    ShadowSrc == other.ShadowSrc ||
-                    ShadowSrc != null &&
-                    ShadowSrc.Equals(other.ShadowSrc)
-                ) && 
                 (
                     Size == other.Size ||
                     Size != null &&
@@ -295,11 +219,6 @@ namespace Plotly.Blazor.Traces.ScatterTernaryLib.HoverLabelLib
                     SizeArray.SequenceEqual(other.SizeArray)
                 ) &&
                 (
-                    SizeSrc == other.SizeSrc ||
-                    SizeSrc != null &&
-                    SizeSrc.Equals(other.SizeSrc)
-                ) && 
-                (
                     Style == other.Style ||
                     Style != null &&
                     Style.Equals(other.Style)
@@ -309,11 +228,6 @@ namespace Plotly.Blazor.Traces.ScatterTernaryLib.HoverLabelLib
                     StyleArray != null && other.StyleArray != null &&
                     StyleArray.SequenceEqual(other.StyleArray)
                 ) &&
-                (
-                    StyleSrc == other.StyleSrc ||
-                    StyleSrc != null &&
-                    StyleSrc.Equals(other.StyleSrc)
-                ) && 
                 (
                     TextCase == other.TextCase ||
                     TextCase != null &&
@@ -325,11 +239,6 @@ namespace Plotly.Blazor.Traces.ScatterTernaryLib.HoverLabelLib
                     TextCaseArray.SequenceEqual(other.TextCaseArray)
                 ) &&
                 (
-                    TextCaseSrc == other.TextCaseSrc ||
-                    TextCaseSrc != null &&
-                    TextCaseSrc.Equals(other.TextCaseSrc)
-                ) && 
-                (
                     Variant == other.Variant ||
                     Variant != null &&
                     Variant.Equals(other.Variant)
@@ -340,11 +249,6 @@ namespace Plotly.Blazor.Traces.ScatterTernaryLib.HoverLabelLib
                     VariantArray.SequenceEqual(other.VariantArray)
                 ) &&
                 (
-                    VariantSrc == other.VariantSrc ||
-                    VariantSrc != null &&
-                    VariantSrc.Equals(other.VariantSrc)
-                ) && 
-                (
                     Weight == other.Weight ||
                     Weight != null &&
                     Weight.Equals(other.Weight)
@@ -353,11 +257,6 @@ namespace Plotly.Blazor.Traces.ScatterTernaryLib.HoverLabelLib
                     Equals(WeightArray, other.WeightArray) ||
                     WeightArray != null && other.WeightArray != null &&
                     WeightArray.SequenceEqual(other.WeightArray)
-                ) &&
-                (
-                    WeightSrc == other.WeightSrc ||
-                    WeightSrc != null &&
-                    WeightSrc.Equals(other.WeightSrc)
                 );
         }
 
@@ -368,32 +267,32 @@ namespace Plotly.Blazor.Traces.ScatterTernaryLib.HoverLabelLib
             {
                 var hashCode = 41;
                 if (Color != null) hashCode = hashCode * 59 + Color.GetHashCode();
-                if (ColorArray != null) hashCode = hashCode * 59 + ColorArray.GetHashCode();
-                if (ColorSrc != null) hashCode = hashCode * 59 + ColorSrc.GetHashCode();
+                // by the items, as Equals compares the items
+                if (ColorArray != null) foreach (var item in ColorArray) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (Family != null) hashCode = hashCode * 59 + Family.GetHashCode();
-                if (FamilyArray != null) hashCode = hashCode * 59 + FamilyArray.GetHashCode();
-                if (FamilySrc != null) hashCode = hashCode * 59 + FamilySrc.GetHashCode();
+                // by the items, as Equals compares the items
+                if (FamilyArray != null) foreach (var item in FamilyArray) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (LinePosition != null) hashCode = hashCode * 59 + LinePosition.GetHashCode();
-                if (LinePositionArray != null) hashCode = hashCode * 59 + LinePositionArray.GetHashCode();
-                if (LinePositionSrc != null) hashCode = hashCode * 59 + LinePositionSrc.GetHashCode();
+                // by the items, as Equals compares the items
+                if (LinePositionArray != null) foreach (var item in LinePositionArray) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (Shadow != null) hashCode = hashCode * 59 + Shadow.GetHashCode();
-                if (ShadowArray != null) hashCode = hashCode * 59 + ShadowArray.GetHashCode();
-                if (ShadowSrc != null) hashCode = hashCode * 59 + ShadowSrc.GetHashCode();
+                // by the items, as Equals compares the items
+                if (ShadowArray != null) foreach (var item in ShadowArray) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (Size != null) hashCode = hashCode * 59 + Size.GetHashCode();
-                if (SizeArray != null) hashCode = hashCode * 59 + SizeArray.GetHashCode();
-                if (SizeSrc != null) hashCode = hashCode * 59 + SizeSrc.GetHashCode();
+                // by the items, as Equals compares the items
+                if (SizeArray != null) foreach (var item in SizeArray) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (Style != null) hashCode = hashCode * 59 + Style.GetHashCode();
-                if (StyleArray != null) hashCode = hashCode * 59 + StyleArray.GetHashCode();
-                if (StyleSrc != null) hashCode = hashCode * 59 + StyleSrc.GetHashCode();
+                // by the items, as Equals compares the items
+                if (StyleArray != null) foreach (var item in StyleArray) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (TextCase != null) hashCode = hashCode * 59 + TextCase.GetHashCode();
-                if (TextCaseArray != null) hashCode = hashCode * 59 + TextCaseArray.GetHashCode();
-                if (TextCaseSrc != null) hashCode = hashCode * 59 + TextCaseSrc.GetHashCode();
+                // by the items, as Equals compares the items
+                if (TextCaseArray != null) foreach (var item in TextCaseArray) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (Variant != null) hashCode = hashCode * 59 + Variant.GetHashCode();
-                if (VariantArray != null) hashCode = hashCode * 59 + VariantArray.GetHashCode();
-                if (VariantSrc != null) hashCode = hashCode * 59 + VariantSrc.GetHashCode();
+                // by the items, as Equals compares the items
+                if (VariantArray != null) foreach (var item in VariantArray) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (Weight != null) hashCode = hashCode * 59 + Weight.GetHashCode();
-                if (WeightArray != null) hashCode = hashCode * 59 + WeightArray.GetHashCode();
-                if (WeightSrc != null) hashCode = hashCode * 59 + WeightSrc.GetHashCode();
+                // by the items, as Equals compares the items
+                if (WeightArray != null) foreach (var item in WeightArray) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 return hashCode;
             }
         }

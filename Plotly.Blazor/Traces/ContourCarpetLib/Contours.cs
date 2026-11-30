@@ -4,8 +4,6 @@
 
 using System;
 using System.Diagnostics.CodeAnalysis;
-using System.IO;
-using System.Runtime.Serialization.Formatters.Binary;
 using System.Text.Json.Serialization;
 
 namespace Plotly.Blazor.Traces.ContourCarpetLib
@@ -52,8 +50,8 @@ namespace Plotly.Blazor.Traces.ContourCarpetLib
         ///     and <c>&gt;=</c> keep regions greater than <c>value</c> <c>[]</c>, <c>()</c>,
         ///     <c>[)</c>, and <c>(]</c> keep regions inside <c>value[0]</c> to <c>value[1]</c>
         ///     <c>][</c>, <c>)(</c>, <c>](</c>, <c>)[</c> keep regions outside <c>value[0]</c>
-        ///     to value[1]` Open vs. closed intervals make no difference to constraint
-        ///     display, but all versions are allowed for consistency with filter transforms.
+        ///     to <c>value[1]</c> Open vs. closed intervals make no difference to constraint
+        ///     display, but all versions are allowed.
         /// </summary>
         [JsonPropertyName(@"operation")]
         public Plotly.Blazor.Traces.ContourCarpetLib.ContoursLib.OperationEnum? Operation { get; set;} 

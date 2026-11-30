@@ -4,8 +4,6 @@
 
 using System;
 using System.Diagnostics.CodeAnalysis;
-using System.IO;
-using System.Runtime.Serialization.Formatters.Binary;
 using System.Text.Json.Serialization;
 
 namespace Plotly.Blazor
@@ -59,8 +57,8 @@ namespace Plotly.Blazor
         /// <summary>
         ///     Sets the delay for registering a double-click in ms. This is the time interval
         ///     (in ms) between first mousedown and 2nd mouseup to constitute a double-click.
-        ///     This setting propagates to all on-subplot double clicks (except for geo,
-        ///     mapbox and map) and on-legend double clicks.
+        ///     This setting propagates to all on-subplot double clicks (except for geo
+        ///     and map) and on-legend double clicks.
         /// </summary>
         [JsonPropertyName(@"doubleClickDelay")]
         public decimal? DoubleClickDelay { get; set;} 
@@ -73,7 +71,9 @@ namespace Plotly.Blazor
         public bool? Editable { get; set;} 
 
         /// <summary>
-        ///     Gets or sets the Edits.
+        ///     Determines which parts of the graph a user can edit directly. <c>editable</c>
+        ///     sets every key here at once, and a key set here overrides it. <c>staticPlot</c>
+        ///     disables all of them.
         /// </summary>
         [JsonPropertyName(@"edits")]
         public Plotly.Blazor.ConfigLib.Edits Edits { get; set;} 
@@ -97,12 +97,6 @@ namespace Plotly.Blazor
         /// </summary>
         [JsonPropertyName(@"frameMargins")]
         public decimal? FrameMargins { get; set;} 
-
-        /// <summary>
-        ///     Sets the text appearing in the <c>showLink</c> link.
-        /// </summary>
-        [JsonPropertyName(@"linkText")]
-        public string LinkText { get; set;} 
 
         /// <summary>
         ///     Which localization should we use? Should be a string like <c>en</c> or <c>en-US</c>.
@@ -137,14 +131,6 @@ namespace Plotly.Blazor
         public int? Logging { get; set;} 
 
         /// <summary>
-        ///     Mapbox access token (required to plot mapbox trace types) If using an Mapbox
-        ///     Atlas server, set this option to &#39;&#39; so that plotly.js won&#39;t
-        ///     attempt to authenticate to the public Mapbox server.
-        /// </summary>
-        [JsonPropertyName(@"mapboxAccessToken")]
-        public string MapboxAccessToken { get; set;} 
-
-        /// <summary>
         ///     Define fully custom mode bar buttons as nested array, where the outer arrays
         ///     represents button groups, and the inner arrays have buttons config objects
         ///     or names of default buttons See ./components/modebar/buttons.js for more
@@ -159,9 +145,9 @@ namespace Plotly.Blazor
         ///     hover and spikelines, simply provide their string name(s). This could include:
         ///     <c>v1hovermode</c>, <c>hoverclosest</c>, <c>hovercompare</c>, <c>togglehover</c>,
         ///     <c>togglespikelines</c>, <c>drawline</c>, <c>drawopenpath</c>, <c>drawclosedpath</c>,
-        ///     <c>drawcircle</c>, <c>drawrect</c> and <c>eraseshape</c>. Please note that
-        ///     these predefined buttons will only be shown if they are compatible with
-        ///     all trace types used in a graph.
+        ///     <c>drawcircle</c>, <c>drawrect</c>, <c>eraseshape</c> and <c>downloadJson</c>.
+        ///     Please note that these predefined buttons will only be shown if they are
+        ///     compatible with all trace types used in a graph.
         /// </summary>
         [JsonPropertyName(@"modeBarButtonsToAdd")]
         public object ModeBarButtonsToAdd { get; set;} 
@@ -201,27 +187,20 @@ namespace Plotly.Blazor
         public int? QueueLength { get; set;} 
 
         /// <summary>
-        ///     Determines whether to change the layout size when window is resized. In
-        ///     v3, this option will be removed and will always be true.
+        ///     Determines whether to change the layout size when the graph container is
+        ///     resized. In v5, this option will be removed and will always be true.
         /// </summary>
         [JsonPropertyName(@"responsive")]
         public bool? Responsive { get; set;} 
 
         /// <summary>
         ///     Determines whether mouse wheel or two-finger scroll zooms is enable. Turned
-        ///     on by default for gl3d, geo, mapbox and map subplots (as these subplot types
-        ///     do not have zoombox via pan), but turned off by default for cartesian subplots.
+        ///     on by default for gl3d, geo and map subplots (as these subplot types do
+        ///     not have zoombox via pan), but turned off by default for cartesian subplots.
         ///     Set <c>scrollZoom</c> to <c>false</c> to disable scrolling for all subplots.
         /// </summary>
         [JsonPropertyName(@"scrollZoom")]
         public Plotly.Blazor.ConfigLib.ScrollZoomFlag? ScrollZoom { get; set;} 
-
-        /// <summary>
-        ///     If <c>showLink</c> is true, does it contain data just link to a Chart Studio
-        ///     Cloud file?
-        /// </summary>
-        [JsonPropertyName(@"sendData")]
-        public bool? SendData { get; set;} 
 
         /// <summary>
         ///     Set function to add the background color (i.e. <c>layout.paper_color</c>)
@@ -246,19 +225,6 @@ namespace Plotly.Blazor
         public bool? ShowAxisRangeEntryBoxes { get; set;} 
 
         /// <summary>
-        ///     Deprecated. Use <c>showSendToCloud</c> instead.
-        /// </summary>
-        [JsonPropertyName(@"showEditInChartStudio")]
-        public bool? ShowEditInChartStudio { get; set;} 
-
-        /// <summary>
-        ///     Determines whether a link to Chart Studio Cloud is displayed at the bottom
-        ///     right corner of resulting graphs. Use with <c>sendData</c> and <c>linkText</c>.
-        /// </summary>
-        [JsonPropertyName(@"showLink")]
-        public bool? ShowLink { get; set;} 
-
-        /// <summary>
         ///     Should we include a modebar button that sends this chart to a URL specified
         ///     by <c>plotlyServerURL</c>, for sharing the chart with others? Note that
         ///     this button will (after a confirmation step) send chart data to an external
@@ -266,12 +232,6 @@ namespace Plotly.Blazor
         /// </summary>
         [JsonPropertyName(@"showSendToCloud")]
         public bool? ShowSendToCloud { get; set;} 
-
-        /// <summary>
-        ///     Adds a source-displaying function to show sources on the resulting graphs.
-        /// </summary>
-        [JsonPropertyName(@"showSources")]
-        public object ShowSources { get; set;} 
 
         /// <summary>
         ///     Determines whether or not tips are shown while interacting with the resulting
@@ -288,11 +248,12 @@ namespace Plotly.Blazor
         public bool? StaticPlot { get; set;} 
 
         /// <summary>
-        ///     Statically override options for toImage modebar button allowed keys are
-        ///     format, filename, width, height, scale see ../components/modebar/buttons.js
+        ///     Statically overrides options for the toImage modebar button. The button
+        ///     reads only <c>format</c>, <c>filename</c>, <c>width</c>, <c>height</c> and
+        ///     <c>scale</c>, and drops every other key.
         /// </summary>
         [JsonPropertyName(@"toImageButtonOptions")]
-        public object ToImageButtonOptions { get; set;} 
+        public Plotly.Blazor.ConfigLib.ToImageButtonOptions ToImageButtonOptions { get; set;} 
 
         /// <summary>
         ///     Set the URL to topojson used in geo charts. By default, the topojson files
@@ -304,8 +265,8 @@ namespace Plotly.Blazor
         public string TopoJsonUrl { get; set;} 
 
         /// <summary>
-        ///     Determines whether math should be typeset or not, when MathJax (either v2
-        ///     or v3) is present on the page.
+        ///     Determines whether math should be typeset or not, when MathJax (either v3
+        ///     or v4) is present on the page.
         /// </summary>
         [JsonPropertyName(@"typesetMath")]
         public bool? TypesetMath { get; set;} 
@@ -387,11 +348,6 @@ namespace Plotly.Blazor
                     FrameMargins.Equals(other.FrameMargins)
                 ) && 
                 (
-                    LinkText == other.LinkText ||
-                    LinkText != null &&
-                    LinkText.Equals(other.LinkText)
-                ) && 
-                (
                     Locale == other.Locale ||
                     Locale != null &&
                     Locale.Equals(other.Locale)
@@ -405,11 +361,6 @@ namespace Plotly.Blazor
                     Logging == other.Logging ||
                     Logging != null &&
                     Logging.Equals(other.Logging)
-                ) && 
-                (
-                    MapboxAccessToken == other.MapboxAccessToken ||
-                    MapboxAccessToken != null &&
-                    MapboxAccessToken.Equals(other.MapboxAccessToken)
                 ) && 
                 (
                     ModeBarButtons == other.ModeBarButtons ||
@@ -457,11 +408,6 @@ namespace Plotly.Blazor
                     ScrollZoom.Equals(other.ScrollZoom)
                 ) && 
                 (
-                    SendData == other.SendData ||
-                    SendData != null &&
-                    SendData.Equals(other.SendData)
-                ) && 
-                (
                     SetBackground == other.SetBackground ||
                     SetBackground != null &&
                     SetBackground.Equals(other.SetBackground)
@@ -477,24 +423,9 @@ namespace Plotly.Blazor
                     ShowAxisRangeEntryBoxes.Equals(other.ShowAxisRangeEntryBoxes)
                 ) && 
                 (
-                    ShowEditInChartStudio == other.ShowEditInChartStudio ||
-                    ShowEditInChartStudio != null &&
-                    ShowEditInChartStudio.Equals(other.ShowEditInChartStudio)
-                ) && 
-                (
-                    ShowLink == other.ShowLink ||
-                    ShowLink != null &&
-                    ShowLink.Equals(other.ShowLink)
-                ) && 
-                (
                     ShowSendToCloud == other.ShowSendToCloud ||
                     ShowSendToCloud != null &&
                     ShowSendToCloud.Equals(other.ShowSendToCloud)
-                ) && 
-                (
-                    ShowSources == other.ShowSources ||
-                    ShowSources != null &&
-                    ShowSources.Equals(other.ShowSources)
                 ) && 
                 (
                     ShowTips == other.ShowTips ||
@@ -545,11 +476,9 @@ namespace Plotly.Blazor
                 if (EditSelection != null) hashCode = hashCode * 59 + EditSelection.GetHashCode();
                 if (FillFrame != null) hashCode = hashCode * 59 + FillFrame.GetHashCode();
                 if (FrameMargins != null) hashCode = hashCode * 59 + FrameMargins.GetHashCode();
-                if (LinkText != null) hashCode = hashCode * 59 + LinkText.GetHashCode();
                 if (Locale != null) hashCode = hashCode * 59 + Locale.GetHashCode();
                 if (Locales != null) hashCode = hashCode * 59 + Locales.GetHashCode();
                 if (Logging != null) hashCode = hashCode * 59 + Logging.GetHashCode();
-                if (MapboxAccessToken != null) hashCode = hashCode * 59 + MapboxAccessToken.GetHashCode();
                 if (ModeBarButtons != null) hashCode = hashCode * 59 + ModeBarButtons.GetHashCode();
                 if (ModeBarButtonsToAdd != null) hashCode = hashCode * 59 + ModeBarButtonsToAdd.GetHashCode();
                 if (ModeBarButtonsToRemove != null) hashCode = hashCode * 59 + ModeBarButtonsToRemove.GetHashCode();
@@ -559,14 +488,10 @@ namespace Plotly.Blazor
                 if (QueueLength != null) hashCode = hashCode * 59 + QueueLength.GetHashCode();
                 if (Responsive != null) hashCode = hashCode * 59 + Responsive.GetHashCode();
                 if (ScrollZoom != null) hashCode = hashCode * 59 + ScrollZoom.GetHashCode();
-                if (SendData != null) hashCode = hashCode * 59 + SendData.GetHashCode();
                 if (SetBackground != null) hashCode = hashCode * 59 + SetBackground.GetHashCode();
                 if (ShowAxisDragHandles != null) hashCode = hashCode * 59 + ShowAxisDragHandles.GetHashCode();
                 if (ShowAxisRangeEntryBoxes != null) hashCode = hashCode * 59 + ShowAxisRangeEntryBoxes.GetHashCode();
-                if (ShowEditInChartStudio != null) hashCode = hashCode * 59 + ShowEditInChartStudio.GetHashCode();
-                if (ShowLink != null) hashCode = hashCode * 59 + ShowLink.GetHashCode();
                 if (ShowSendToCloud != null) hashCode = hashCode * 59 + ShowSendToCloud.GetHashCode();
-                if (ShowSources != null) hashCode = hashCode * 59 + ShowSources.GetHashCode();
                 if (ShowTips != null) hashCode = hashCode * 59 + ShowTips.GetHashCode();
                 if (StaticPlot != null) hashCode = hashCode * 59 + StaticPlot.GetHashCode();
                 if (ToImageButtonOptions != null) hashCode = hashCode * 59 + ToImageButtonOptions.GetHashCode();

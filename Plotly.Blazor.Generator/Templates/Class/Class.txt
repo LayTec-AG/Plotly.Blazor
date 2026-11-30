@@ -7,11 +7,9 @@ using System;
 using System.Collections.Generic;
 {{/HasList}}
 using System.Diagnostics.CodeAnalysis;
-using System.IO;
 {{#HasList}}
 using System.Linq;
 {{/HasList}}
-using System.Runtime.Serialization.Formatters.Binary;
 using System.Text.Json.Serialization;
 
 namespace {{Namespace}}
@@ -89,7 +87,13 @@ namespace {{Namespace}}
             {
                 var hashCode = 41;
 {{#Properties}}
+{{^IsList}}
                 if ({{PropertyName}} != null) hashCode = hashCode * 59 + {{PropertyName}}.GetHashCode();
+{{/IsList}}
+{{#IsList}}
+                // by the items, as Equals compares the items
+                if ({{PropertyName}} != null) foreach (var item in {{PropertyName}}) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
+{{/IsList}}
 {{/Properties}}
                 return hashCode;
             }

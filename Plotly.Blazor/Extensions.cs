@@ -68,7 +68,7 @@ namespace Plotly.Blazor
             {
                 foreach (var item in items)
                 {
-                    list.Insert(0, item);
+                    list.Insert(index++, item);
                 }
             }
         }
@@ -92,12 +92,6 @@ namespace Plotly.Blazor
                 return obj;
             }
 
-            // Handle jsonElements
-            if (obj is JsonElement jsonElement)
-            {
-                return jsonElement.PrepareJsonElement();
-            }
-
             // Set default serializer options if necessary
             serializerOptions ??= new JsonSerializerOptions
             {
@@ -105,9 +99,36 @@ namespace Plotly.Blazor
                 PropertyNamingPolicy = null
             };
 
+#if PLOTLY_OPT3_JSON_ELEMENT_PASSTHROUGH
+            // OPT3: hand the JSRuntime a JsonElement and let it write the raw json it already contains.
+            // System.Text.Json has a built-in converter for JsonElement, so this is the one way to get our
+            // own serializer options into an interop argument without touching the transport.
+            //
+            // What this removes compared to the tree below: the intermediate UTF-16 string, the recursive
+            // ExpandoObject rebuild, and the boxing of every value as a decimal. Numbers now reach the
+            // browser as the tokens our own serializer produced, which also ends two defects of the decimal
+            // conversion - values below ~1e-28 silently becoming zero, and values above ~7.9e28 throwing.
+            //
+            // The backing JsonDocument of SerializeToElement is intentionally not disposable: the element
+            // has to stay readable until the JSRuntime has serialized it, which happens after this method
+            // returns. That is why this uses SerializeToElement rather than JsonDocument.Parse.
+            if (obj is JsonElement alreadyElement)
+            {
+                return alreadyElement;
+            }
+
+            return JsonSerializer.SerializeToElement<object>(obj, serializerOptions);
+#else
+            // Handle jsonElements
+            if (obj is JsonElement jsonElement)
+            {
+                return jsonElement.PrepareJsonElement();
+            }
+
             // Handle all kind of complex objects
             return JsonSerializer.Deserialize<JsonElement>(JsonSerializer.Serialize<object>(obj, serializerOptions))
                 .PrepareJsonElement();
+#endif
         }
 
         /// <summary>
@@ -123,51 +144,38 @@ namespace Plotly.Blazor
             options ??= new JsonSerializerOptions();
 
             var newObj = JsonSerializer.Deserialize(jsonString, obj.GetType(), options);
+            MergeInto(obj, newObj);
+            return obj;
+        }
 
-            foreach (var property in newObj.GetType()
-                .GetProperties(BindingFlags.Instance | BindingFlags.Public | BindingFlags.FlattenHierarchy)
-                .Where(p => p.CanWrite))
+        // Copies every value set in source onto target; a nested plotly object (Title, Marker, ...) that target already has is
+        // merged the same way, so a partial update keeps the target's other nested values.
+        private static void MergeInto(object target, object source)
+        {
+            foreach (var property in source.GetType()
+                         .GetProperties(BindingFlags.Instance | BindingFlags.Public | BindingFlags.FlattenHierarchy)
+                         .Where(p => p.CanWrite && p.CanRead && p.GetIndexParameters().Length == 0))
             {
-                if (!obj.GetType()
-                    .GetProperties(BindingFlags.Instance | BindingFlags.Public | BindingFlags.FlattenHierarchy)
-                    .Where(p => p.CanWrite).Any(x => x.Name == property.Name && property.GetValue(newObj) != default))
+                var value = property.GetValue(source);
+                if (value == null)
                 {
                     continue;
                 }
 
-                if (property.GetType().IsClass &&
-                    property.PropertyType.Assembly.FullName == typeof(T).Assembly.FullName)
+                var current = property.GetValue(target);
+                if (current != null && IsPlotlyObject(property.PropertyType))
                 {
-                    var mapMethod = typeof(Extensions).GetMethod("Populate");
-                    if (mapMethod == null)
-                    {
-                        throw new NullReferenceException(nameof(mapMethod));
-                    }
-
-                    var genericMethod = mapMethod.MakeGenericMethod(property.GetValue(newObj).GetType());
-                    var obj2 = genericMethod.Invoke(null,
-                        new[]
-                        {
-                            property.GetValue(newObj), JsonSerializer.Serialize(property.GetValue(newObj).ToString())
-                        });
-
-                    foreach (var property2 in obj2.GetType().GetProperties())
-                    {
-                        if (property2.GetValue(obj2) != null)
-                        {
-                            property?.GetValue(obj)?.GetType()?.GetProperty(property2.Name)
-                                ?.SetValue(property.GetValue(obj), property2.GetValue(obj2));
-                        }
-                    }
+                    MergeInto(current, value);
                 }
                 else
                 {
-                    property.SetValue(obj, property.GetValue(newObj));
+                    property.SetValue(target, value);
                 }
             }
-
-            return obj;
         }
+
+        private static bool IsPlotlyObject(Type type) =>
+            type.IsClass && type != typeof(string) && type.Assembly == typeof(Extensions).Assembly && !typeof(System.Collections.IEnumerable).IsAssignableFrom(type);
 
         /// <summary>
         ///     Updates the properties of a given object, using a json string.

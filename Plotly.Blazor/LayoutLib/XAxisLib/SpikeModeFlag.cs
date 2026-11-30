@@ -11,7 +11,7 @@ namespace Plotly.Blazor.LayoutLib.XAxisLib
 {
     /// <summary>
     ///     Determines the drawing mode for the spike line If <c>toaxis</c>, the line
-    ///     is drawn from the data point to the axis the  series is plotted on. If <c>across</c>,
+    ///     is drawn from the data point to the axis the series is plotted on. If <c>across</c>,
     ///     the line is drawn across the entire plot area, and supercedes <c>toaxis</c>.
     ///     If <c>marker</c>, then a marker dot is drawn on the axis the series is plotted
     ///     on

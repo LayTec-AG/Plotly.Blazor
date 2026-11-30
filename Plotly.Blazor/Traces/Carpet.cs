@@ -5,9 +5,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
-using System.IO;
 using System.Linq;
-using System.Runtime.Serialization.Formatters.Binary;
 using System.Text.Json.Serialization;
 
 namespace Plotly.Blazor.Traces
@@ -45,12 +43,6 @@ namespace Plotly.Blazor.Traces
         public Plotly.Blazor.Traces.CarpetLib.AAxis AAxis { get; set;} 
 
         /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>a</c>.
-        /// </summary>
-        [JsonPropertyName(@"asrc")]
-        public string ASrc { get; set;} 
-
-        /// <summary>
         ///     A two dimensional array of y coordinates at each carpet point.
         /// </summary>
         [JsonPropertyName(@"b")]
@@ -68,12 +60,6 @@ namespace Plotly.Blazor.Traces
         /// </summary>
         [JsonPropertyName(@"baxis")]
         public Plotly.Blazor.Traces.CarpetLib.BAxis BAxis { get; set;} 
-
-        /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>b</c>.
-        /// </summary>
-        [JsonPropertyName(@"bsrc")]
-        public string BSrc { get; set;} 
 
         /// <summary>
         ///     An identifier for this carpet, so that <c>scattercarpet</c> and <c>contourcarpet</c>
@@ -106,12 +92,6 @@ namespace Plotly.Blazor.Traces
         public IList<object> CustomData { get; set;} 
 
         /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>customdata</c>.
-        /// </summary>
-        [JsonPropertyName(@"customdatasrc")]
-        public string CustomDataSrc { get; set;} 
-
-        /// <summary>
         ///     Sets the a coordinate step. See <c>a0</c> for more info.
         /// </summary>
         [JsonPropertyName(@"da")]
@@ -136,12 +116,6 @@ namespace Plotly.Blazor.Traces
         /// </summary>
         [JsonPropertyName(@"ids")]
         public IList<object> Ids { get; set;} 
-
-        /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>ids</c>.
-        /// </summary>
-        [JsonPropertyName(@"idssrc")]
-        public string IdsSrc { get; set;} 
 
         /// <summary>
         ///     Sets the reference to a legend to show this trace in. References to these
@@ -206,12 +180,6 @@ namespace Plotly.Blazor.Traces
         public IList<object> MetaArray { get; set;} 
 
         /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>meta</c>.
-        /// </summary>
-        [JsonPropertyName(@"metasrc")]
-        public string MetaSrc { get; set;} 
-
-        /// <summary>
         ///     Sets the trace name. The trace name appears as the legend item and on hover.
         /// </summary>
         [JsonPropertyName(@"name")]
@@ -222,12 +190,6 @@ namespace Plotly.Blazor.Traces
         /// </summary>
         [JsonPropertyName(@"opacity")]
         public decimal? Opacity { get; set;} 
-
-        /// <summary>
-        ///     Gets or sets the Stream.
-        /// </summary>
-        [JsonPropertyName(@"stream")]
-        public Plotly.Blazor.Traces.CarpetLib.Stream Stream { get; set;} 
 
         /// <summary>
         ///     Assign an id to this trace, Use this to provide object constancy between
@@ -277,12 +239,6 @@ namespace Plotly.Blazor.Traces
         public string XAxis { get; set;} 
 
         /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>x</c>.
-        /// </summary>
-        [JsonPropertyName(@"xsrc")]
-        public string XSrc { get; set;} 
-
-        /// <summary>
         ///     A two dimensional array of y coordinates at each carpet point.
         /// </summary>
         [JsonPropertyName(@"y")]
@@ -295,12 +251,6 @@ namespace Plotly.Blazor.Traces
         /// </summary>
         [JsonPropertyName(@"yaxis")]
         public string YAxis { get; set;} 
-
-        /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>y</c>.
-        /// </summary>
-        [JsonPropertyName(@"ysrc")]
-        public string YSrc { get; set;} 
 
         /// <summary>
         ///     Sets the layer on which this trace is displayed, relative to other SVG traces
@@ -346,11 +296,6 @@ namespace Plotly.Blazor.Traces
                     AAxis.Equals(other.AAxis)
                 ) && 
                 (
-                    ASrc == other.ASrc ||
-                    ASrc != null &&
-                    ASrc.Equals(other.ASrc)
-                ) && 
-                (
                     Equals(B, other.B) ||
                     B != null && other.B != null &&
                     B.SequenceEqual(other.B)
@@ -364,11 +309,6 @@ namespace Plotly.Blazor.Traces
                     BAxis == other.BAxis ||
                     BAxis != null &&
                     BAxis.Equals(other.BAxis)
-                ) && 
-                (
-                    BSrc == other.BSrc ||
-                    BSrc != null &&
-                    BSrc.Equals(other.BSrc)
                 ) && 
                 (
                     _Carpet == other._Carpet ||
@@ -391,11 +331,6 @@ namespace Plotly.Blazor.Traces
                     CustomData.SequenceEqual(other.CustomData)
                 ) &&
                 (
-                    CustomDataSrc == other.CustomDataSrc ||
-                    CustomDataSrc != null &&
-                    CustomDataSrc.Equals(other.CustomDataSrc)
-                ) && 
-                (
                     DA == other.DA ||
                     DA != null &&
                     DA.Equals(other.DA)
@@ -415,11 +350,6 @@ namespace Plotly.Blazor.Traces
                     Ids != null && other.Ids != null &&
                     Ids.SequenceEqual(other.Ids)
                 ) &&
-                (
-                    IdsSrc == other.IdsSrc ||
-                    IdsSrc != null &&
-                    IdsSrc.Equals(other.IdsSrc)
-                ) && 
                 (
                     Legend == other.Legend ||
                     Legend != null &&
@@ -451,11 +381,6 @@ namespace Plotly.Blazor.Traces
                     MetaArray.SequenceEqual(other.MetaArray)
                 ) &&
                 (
-                    MetaSrc == other.MetaSrc ||
-                    MetaSrc != null &&
-                    MetaSrc.Equals(other.MetaSrc)
-                ) && 
-                (
                     Name == other.Name ||
                     Name != null &&
                     Name.Equals(other.Name)
@@ -464,11 +389,6 @@ namespace Plotly.Blazor.Traces
                     Opacity == other.Opacity ||
                     Opacity != null &&
                     Opacity.Equals(other.Opacity)
-                ) && 
-                (
-                    Stream == other.Stream ||
-                    Stream != null &&
-                    Stream.Equals(other.Stream)
                 ) && 
                 (
                     UId == other.UId ||
@@ -496,11 +416,6 @@ namespace Plotly.Blazor.Traces
                     XAxis.Equals(other.XAxis)
                 ) && 
                 (
-                    XSrc == other.XSrc ||
-                    XSrc != null &&
-                    XSrc.Equals(other.XSrc)
-                ) && 
-                (
                     Equals(Y, other.Y) ||
                     Y != null && other.Y != null &&
                     Y.SequenceEqual(other.Y)
@@ -509,11 +424,6 @@ namespace Plotly.Blazor.Traces
                     YAxis == other.YAxis ||
                     YAxis != null &&
                     YAxis.Equals(other.YAxis)
-                ) && 
-                (
-                    YSrc == other.YSrc ||
-                    YSrc != null &&
-                    YSrc.Equals(other.YSrc)
                 ) && 
                 (
                     ZOrder == other.ZOrder ||
@@ -529,43 +439,42 @@ namespace Plotly.Blazor.Traces
             {
                 var hashCode = 41;
                 if (Type != null) hashCode = hashCode * 59 + Type.GetHashCode();
-                if (A != null) hashCode = hashCode * 59 + A.GetHashCode();
+                // by the items, as Equals compares the items
+                if (A != null) foreach (var item in A) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (A0 != null) hashCode = hashCode * 59 + A0.GetHashCode();
                 if (AAxis != null) hashCode = hashCode * 59 + AAxis.GetHashCode();
-                if (ASrc != null) hashCode = hashCode * 59 + ASrc.GetHashCode();
-                if (B != null) hashCode = hashCode * 59 + B.GetHashCode();
+                // by the items, as Equals compares the items
+                if (B != null) foreach (var item in B) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (B0 != null) hashCode = hashCode * 59 + B0.GetHashCode();
                 if (BAxis != null) hashCode = hashCode * 59 + BAxis.GetHashCode();
-                if (BSrc != null) hashCode = hashCode * 59 + BSrc.GetHashCode();
                 if (_Carpet != null) hashCode = hashCode * 59 + _Carpet.GetHashCode();
                 if (CheaterSlope != null) hashCode = hashCode * 59 + CheaterSlope.GetHashCode();
                 if (Color != null) hashCode = hashCode * 59 + Color.GetHashCode();
-                if (CustomData != null) hashCode = hashCode * 59 + CustomData.GetHashCode();
-                if (CustomDataSrc != null) hashCode = hashCode * 59 + CustomDataSrc.GetHashCode();
+                // by the items, as Equals compares the items
+                if (CustomData != null) foreach (var item in CustomData) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (DA != null) hashCode = hashCode * 59 + DA.GetHashCode();
                 if (Db != null) hashCode = hashCode * 59 + Db.GetHashCode();
                 if (Font != null) hashCode = hashCode * 59 + Font.GetHashCode();
-                if (Ids != null) hashCode = hashCode * 59 + Ids.GetHashCode();
-                if (IdsSrc != null) hashCode = hashCode * 59 + IdsSrc.GetHashCode();
+                // by the items, as Equals compares the items
+                if (Ids != null) foreach (var item in Ids) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (Legend != null) hashCode = hashCode * 59 + Legend.GetHashCode();
                 if (LegendGroupTitle != null) hashCode = hashCode * 59 + LegendGroupTitle.GetHashCode();
                 if (LegendRank != null) hashCode = hashCode * 59 + LegendRank.GetHashCode();
                 if (LegendWidth != null) hashCode = hashCode * 59 + LegendWidth.GetHashCode();
                 if (Meta != null) hashCode = hashCode * 59 + Meta.GetHashCode();
-                if (MetaArray != null) hashCode = hashCode * 59 + MetaArray.GetHashCode();
-                if (MetaSrc != null) hashCode = hashCode * 59 + MetaSrc.GetHashCode();
+                // by the items, as Equals compares the items
+                if (MetaArray != null) foreach (var item in MetaArray) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (Name != null) hashCode = hashCode * 59 + Name.GetHashCode();
                 if (Opacity != null) hashCode = hashCode * 59 + Opacity.GetHashCode();
-                if (Stream != null) hashCode = hashCode * 59 + Stream.GetHashCode();
                 if (UId != null) hashCode = hashCode * 59 + UId.GetHashCode();
                 if (UiRevision != null) hashCode = hashCode * 59 + UiRevision.GetHashCode();
                 if (Visible != null) hashCode = hashCode * 59 + Visible.GetHashCode();
-                if (X != null) hashCode = hashCode * 59 + X.GetHashCode();
+                // by the items, as Equals compares the items
+                if (X != null) foreach (var item in X) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (XAxis != null) hashCode = hashCode * 59 + XAxis.GetHashCode();
-                if (XSrc != null) hashCode = hashCode * 59 + XSrc.GetHashCode();
-                if (Y != null) hashCode = hashCode * 59 + Y.GetHashCode();
+                // by the items, as Equals compares the items
+                if (Y != null) foreach (var item in Y) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (YAxis != null) hashCode = hashCode * 59 + YAxis.GetHashCode();
-                if (YSrc != null) hashCode = hashCode * 59 + YSrc.GetHashCode();
                 if (ZOrder != null) hashCode = hashCode * 59 + ZOrder.GetHashCode();
                 return hashCode;
             }

@@ -5,9 +5,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
-using System.IO;
 using System.Linq;
-using System.Runtime.Serialization.Formatters.Binary;
 using System.Text.Json.Serialization;
 
 namespace Plotly.Blazor.Traces.SankeyLib.LinkLib
@@ -34,12 +32,6 @@ namespace Plotly.Blazor.Traces.SankeyLib.LinkLib
         public IList<object> ColorArray { get; set;} 
 
         /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>color</c>.
-        /// </summary>
-        [JsonPropertyName(@"colorsrc")]
-        public string ColorSrc { get; set;} 
-
-        /// <summary>
         ///     Sets the width (in px) of the <c>line</c> around each <c>link</c>.
         /// </summary>
         [JsonPropertyName(@"width")]
@@ -51,12 +43,6 @@ namespace Plotly.Blazor.Traces.SankeyLib.LinkLib
         [JsonPropertyName(@"width")]
         [Array]
         public IList<decimal?> WidthArray { get; set;} 
-
-        /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>width</c>.
-        /// </summary>
-        [JsonPropertyName(@"widthsrc")]
-        public string WidthSrc { get; set;} 
 
         /// <inheritdoc />
         public override bool Equals(object obj)
@@ -84,11 +70,6 @@ namespace Plotly.Blazor.Traces.SankeyLib.LinkLib
                     ColorArray.SequenceEqual(other.ColorArray)
                 ) &&
                 (
-                    ColorSrc == other.ColorSrc ||
-                    ColorSrc != null &&
-                    ColorSrc.Equals(other.ColorSrc)
-                ) && 
-                (
                     Width == other.Width ||
                     Width != null &&
                     Width.Equals(other.Width)
@@ -97,11 +78,6 @@ namespace Plotly.Blazor.Traces.SankeyLib.LinkLib
                     Equals(WidthArray, other.WidthArray) ||
                     WidthArray != null && other.WidthArray != null &&
                     WidthArray.SequenceEqual(other.WidthArray)
-                ) &&
-                (
-                    WidthSrc == other.WidthSrc ||
-                    WidthSrc != null &&
-                    WidthSrc.Equals(other.WidthSrc)
                 );
         }
 
@@ -112,11 +88,11 @@ namespace Plotly.Blazor.Traces.SankeyLib.LinkLib
             {
                 var hashCode = 41;
                 if (Color != null) hashCode = hashCode * 59 + Color.GetHashCode();
-                if (ColorArray != null) hashCode = hashCode * 59 + ColorArray.GetHashCode();
-                if (ColorSrc != null) hashCode = hashCode * 59 + ColorSrc.GetHashCode();
+                // by the items, as Equals compares the items
+                if (ColorArray != null) foreach (var item in ColorArray) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (Width != null) hashCode = hashCode * 59 + Width.GetHashCode();
-                if (WidthArray != null) hashCode = hashCode * 59 + WidthArray.GetHashCode();
-                if (WidthSrc != null) hashCode = hashCode * 59 + WidthSrc.GetHashCode();
+                // by the items, as Equals compares the items
+                if (WidthArray != null) foreach (var item in WidthArray) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 return hashCode;
             }
         }

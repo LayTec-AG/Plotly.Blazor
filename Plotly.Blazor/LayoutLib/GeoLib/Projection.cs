@@ -5,9 +5,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
-using System.IO;
 using System.Linq;
-using System.Runtime.Serialization.Formatters.Binary;
 using System.Text.Json.Serialization;
 
 namespace Plotly.Blazor.LayoutLib.GeoLib
@@ -25,6 +23,24 @@ namespace Plotly.Blazor.LayoutLib.GeoLib
         /// </summary>
         [JsonPropertyName(@"distance")]
         public decimal? Distance { get; set;} 
+
+        /// <summary>
+        ///     Sets the maximum zoom level of the map view, relative to <c>projection.scale</c>.
+        ///     A <c>maxscale</c> of <c>2</c> (200%) prevents the user from zooming in beyond
+        ///     twice the base zoom level. Must be greater than or equal to <c>0</c>; has
+        ///     no upper bound. Defaults to <c>null</c> for no upper bound on zoom.
+        /// </summary>
+        [JsonPropertyName(@"maxscale")]
+        public decimal? MaxScale { get; set;} 
+
+        /// <summary>
+        ///     Sets the minimum zoom level of the map view, relative to <c>projection.scale</c>.
+        ///     A <c>minscale</c> of <c>0.5</c> (50%) prevents the user from zooming out
+        ///     beyond half the base zoom level. Must be greater than or equal to <c>0</c>;
+        ///     has no upper bound. The default of <c>0</c> imposes no lower bound on zoom.
+        /// </summary>
+        [JsonPropertyName(@"minscale")]
+        public decimal? MinScale { get; set;} 
 
         /// <summary>
         ///     For conic projection types only. Sets the parallels (tangent, secant) where
@@ -79,6 +95,16 @@ namespace Plotly.Blazor.LayoutLib.GeoLib
                     Distance.Equals(other.Distance)
                 ) && 
                 (
+                    MaxScale == other.MaxScale ||
+                    MaxScale != null &&
+                    MaxScale.Equals(other.MaxScale)
+                ) && 
+                (
+                    MinScale == other.MinScale ||
+                    MinScale != null &&
+                    MinScale.Equals(other.MinScale)
+                ) && 
+                (
                     Equals(Parallels, other.Parallels) ||
                     Parallels != null && other.Parallels != null &&
                     Parallels.SequenceEqual(other.Parallels)
@@ -112,7 +138,10 @@ namespace Plotly.Blazor.LayoutLib.GeoLib
             {
                 var hashCode = 41;
                 if (Distance != null) hashCode = hashCode * 59 + Distance.GetHashCode();
-                if (Parallels != null) hashCode = hashCode * 59 + Parallels.GetHashCode();
+                if (MaxScale != null) hashCode = hashCode * 59 + MaxScale.GetHashCode();
+                if (MinScale != null) hashCode = hashCode * 59 + MinScale.GetHashCode();
+                // by the items, as Equals compares the items
+                if (Parallels != null) foreach (var item in Parallels) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (Rotation != null) hashCode = hashCode * 59 + Rotation.GetHashCode();
                 if (Scale != null) hashCode = hashCode * 59 + Scale.GetHashCode();
                 if (Tilt != null) hashCode = hashCode * 59 + Tilt.GetHashCode();

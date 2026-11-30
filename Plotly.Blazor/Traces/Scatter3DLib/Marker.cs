@@ -5,9 +5,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
-using System.IO;
 using System.Linq;
-using System.Runtime.Serialization.Formatters.Binary;
 using System.Text.Json.Serialization;
 
 namespace Plotly.Blazor.Traces.Scatter3DLib
@@ -105,8 +103,8 @@ namespace Plotly.Blazor.Traces.Scatter3DLib
         /// <summary>
         ///     Sets the colorscale. Has an effect only if in <c>marker.color</c> is set
         ///     to a numerical array. The colorscale must be an array containing arrays
-        ///     mapping a normalized value to an rgb, rgba, hex, hsl, hsv, or named color
-        ///     string. At minimum, a mapping for the lowest (0) and highest (1) values
+        ///     mapping a normalized value to an rgb, rgba, hex, hsl, hsla, hwb, or named
+        ///     color string. At minimum, a mapping for the lowest (0) and highest (1) values
         ///     are required. For example, &#39;[[0, <c>rgb(0,0,255)</c>], [1, <c>rgb(255,0,0)</c>]]&#39;.
         ///     To control the bounds of the colorscale in color space, use <c>marker.cmin</c>
         ///     and <c>marker.cmax</c>. Alternatively, <c>colorscale</c> may be a palette
@@ -114,12 +112,6 @@ namespace Plotly.Blazor.Traces.Scatter3DLib
         /// </summary>
         [JsonPropertyName(@"colorscale")]
         public object ColorScale { get; set;} 
-
-        /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>color</c>.
-        /// </summary>
-        [JsonPropertyName(@"colorsrc")]
-        public string ColorSrc { get; set;} 
 
         /// <summary>
         ///     Gets or sets the Line.
@@ -188,12 +180,6 @@ namespace Plotly.Blazor.Traces.Scatter3DLib
         public decimal? SizeRef { get; set;} 
 
         /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>size</c>.
-        /// </summary>
-        [JsonPropertyName(@"sizesrc")]
-        public string SizeSrc { get; set;} 
-
-        /// <summary>
         ///     Sets the marker symbol type.
         /// </summary>
         [JsonPropertyName(@"symbol")]
@@ -205,12 +191,6 @@ namespace Plotly.Blazor.Traces.Scatter3DLib
         [JsonPropertyName(@"symbol")]
         [Array]
         public IList<Plotly.Blazor.Traces.Scatter3DLib.MarkerLib.SymbolEnum?> SymbolArray { get; set;} 
-
-        /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>symbol</c>.
-        /// </summary>
-        [JsonPropertyName(@"symbolsrc")]
-        public string SymbolSrc { get; set;} 
 
         /// <inheritdoc />
         public override bool Equals(object obj)
@@ -278,11 +258,6 @@ namespace Plotly.Blazor.Traces.Scatter3DLib
                     ColorScale.Equals(other.ColorScale)
                 ) && 
                 (
-                    ColorSrc == other.ColorSrc ||
-                    ColorSrc != null &&
-                    ColorSrc.Equals(other.ColorSrc)
-                ) && 
-                (
                     Line == other.Line ||
                     Line != null &&
                     Line.Equals(other.Line)
@@ -328,11 +303,6 @@ namespace Plotly.Blazor.Traces.Scatter3DLib
                     SizeRef.Equals(other.SizeRef)
                 ) && 
                 (
-                    SizeSrc == other.SizeSrc ||
-                    SizeSrc != null &&
-                    SizeSrc.Equals(other.SizeSrc)
-                ) && 
-                (
                     Symbol == other.Symbol ||
                     Symbol != null &&
                     Symbol.Equals(other.Symbol)
@@ -341,11 +311,6 @@ namespace Plotly.Blazor.Traces.Scatter3DLib
                     Equals(SymbolArray, other.SymbolArray) ||
                     SymbolArray != null && other.SymbolArray != null &&
                     SymbolArray.SequenceEqual(other.SymbolArray)
-                ) &&
-                (
-                    SymbolSrc == other.SymbolSrc ||
-                    SymbolSrc != null &&
-                    SymbolSrc.Equals(other.SymbolSrc)
                 );
         }
 
@@ -361,24 +326,24 @@ namespace Plotly.Blazor.Traces.Scatter3DLib
                 if (CMid != null) hashCode = hashCode * 59 + CMid.GetHashCode();
                 if (CMin != null) hashCode = hashCode * 59 + CMin.GetHashCode();
                 if (Color != null) hashCode = hashCode * 59 + Color.GetHashCode();
-                if (ColorArray != null) hashCode = hashCode * 59 + ColorArray.GetHashCode();
+                // by the items, as Equals compares the items
+                if (ColorArray != null) foreach (var item in ColorArray) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (ColorAxis != null) hashCode = hashCode * 59 + ColorAxis.GetHashCode();
                 if (ColorBar != null) hashCode = hashCode * 59 + ColorBar.GetHashCode();
                 if (ColorScale != null) hashCode = hashCode * 59 + ColorScale.GetHashCode();
-                if (ColorSrc != null) hashCode = hashCode * 59 + ColorSrc.GetHashCode();
                 if (Line != null) hashCode = hashCode * 59 + Line.GetHashCode();
                 if (Opacity != null) hashCode = hashCode * 59 + Opacity.GetHashCode();
                 if (ReverseScale != null) hashCode = hashCode * 59 + ReverseScale.GetHashCode();
                 if (ShowScale != null) hashCode = hashCode * 59 + ShowScale.GetHashCode();
                 if (Size != null) hashCode = hashCode * 59 + Size.GetHashCode();
-                if (SizeArray != null) hashCode = hashCode * 59 + SizeArray.GetHashCode();
+                // by the items, as Equals compares the items
+                if (SizeArray != null) foreach (var item in SizeArray) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (SizeMin != null) hashCode = hashCode * 59 + SizeMin.GetHashCode();
                 if (SizeMode != null) hashCode = hashCode * 59 + SizeMode.GetHashCode();
                 if (SizeRef != null) hashCode = hashCode * 59 + SizeRef.GetHashCode();
-                if (SizeSrc != null) hashCode = hashCode * 59 + SizeSrc.GetHashCode();
                 if (Symbol != null) hashCode = hashCode * 59 + Symbol.GetHashCode();
-                if (SymbolArray != null) hashCode = hashCode * 59 + SymbolArray.GetHashCode();
-                if (SymbolSrc != null) hashCode = hashCode * 59 + SymbolSrc.GetHashCode();
+                // by the items, as Equals compares the items
+                if (SymbolArray != null) foreach (var item in SymbolArray) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 return hashCode;
             }
         }

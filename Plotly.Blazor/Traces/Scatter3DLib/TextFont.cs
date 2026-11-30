@@ -5,9 +5,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
-using System.IO;
 using System.Linq;
-using System.Runtime.Serialization.Formatters.Binary;
 using System.Text.Json.Serialization;
 
 namespace Plotly.Blazor.Traces.Scatter3DLib
@@ -34,12 +32,6 @@ namespace Plotly.Blazor.Traces.Scatter3DLib
         public IList<object> ColorArray { get; set;} 
 
         /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>color</c>.
-        /// </summary>
-        [JsonPropertyName(@"colorsrc")]
-        public string ColorSrc { get; set;} 
-
-        /// <summary>
         ///     HTML font family - the typeface that will be applied by the web browser.
         ///     The web browser can only apply a font if it is available on the system where
         ///     it runs. Provide multiple font families, separated by commas, to indicate
@@ -59,12 +51,6 @@ namespace Plotly.Blazor.Traces.Scatter3DLib
         public IList<string> FamilyArray { get; set;} 
 
         /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>family</c>.
-        /// </summary>
-        [JsonPropertyName(@"familysrc")]
-        public string FamilySrc { get; set;} 
-
-        /// <summary>
         ///     Gets or sets the Size.
         /// </summary>
         [JsonPropertyName(@"size")]
@@ -76,12 +62,6 @@ namespace Plotly.Blazor.Traces.Scatter3DLib
         [JsonPropertyName(@"size")]
         [Array]
         public IList<decimal?> SizeArray { get; set;} 
-
-        /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>size</c>.
-        /// </summary>
-        [JsonPropertyName(@"sizesrc")]
-        public string SizeSrc { get; set;} 
 
         /// <summary>
         ///     Sets whether a font should be styled with a normal or italic face from its
@@ -99,12 +79,6 @@ namespace Plotly.Blazor.Traces.Scatter3DLib
         public IList<Plotly.Blazor.Traces.Scatter3DLib.TextFontLib.StyleEnum?> StyleArray { get; set;} 
 
         /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>style</c>.
-        /// </summary>
-        [JsonPropertyName(@"stylesrc")]
-        public string StyleSrc { get; set;} 
-
-        /// <summary>
         ///     Sets the variant of the font.
         /// </summary>
         [JsonPropertyName(@"variant")]
@@ -118,12 +92,6 @@ namespace Plotly.Blazor.Traces.Scatter3DLib
         public IList<Plotly.Blazor.Traces.Scatter3DLib.TextFontLib.VariantEnum?> VariantArray { get; set;} 
 
         /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>variant</c>.
-        /// </summary>
-        [JsonPropertyName(@"variantsrc")]
-        public string VariantSrc { get; set;} 
-
-        /// <summary>
         ///     Sets the weight (or boldness) of the font.
         /// </summary>
         [JsonPropertyName(@"weight")]
@@ -135,12 +103,6 @@ namespace Plotly.Blazor.Traces.Scatter3DLib
         [JsonPropertyName(@"weight")]
         [Array]
         public IList<int?> WeightArray { get; set;} 
-
-        /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>weight</c>.
-        /// </summary>
-        [JsonPropertyName(@"weightsrc")]
-        public string WeightSrc { get; set;} 
 
         /// <inheritdoc />
         public override bool Equals(object obj)
@@ -168,11 +130,6 @@ namespace Plotly.Blazor.Traces.Scatter3DLib
                     ColorArray.SequenceEqual(other.ColorArray)
                 ) &&
                 (
-                    ColorSrc == other.ColorSrc ||
-                    ColorSrc != null &&
-                    ColorSrc.Equals(other.ColorSrc)
-                ) && 
-                (
                     Family == other.Family ||
                     Family != null &&
                     Family.Equals(other.Family)
@@ -182,11 +139,6 @@ namespace Plotly.Blazor.Traces.Scatter3DLib
                     FamilyArray != null && other.FamilyArray != null &&
                     FamilyArray.SequenceEqual(other.FamilyArray)
                 ) &&
-                (
-                    FamilySrc == other.FamilySrc ||
-                    FamilySrc != null &&
-                    FamilySrc.Equals(other.FamilySrc)
-                ) && 
                 (
                     Size == other.Size ||
                     Size != null &&
@@ -198,11 +150,6 @@ namespace Plotly.Blazor.Traces.Scatter3DLib
                     SizeArray.SequenceEqual(other.SizeArray)
                 ) &&
                 (
-                    SizeSrc == other.SizeSrc ||
-                    SizeSrc != null &&
-                    SizeSrc.Equals(other.SizeSrc)
-                ) && 
-                (
                     Style == other.Style ||
                     Style != null &&
                     Style.Equals(other.Style)
@@ -212,11 +159,6 @@ namespace Plotly.Blazor.Traces.Scatter3DLib
                     StyleArray != null && other.StyleArray != null &&
                     StyleArray.SequenceEqual(other.StyleArray)
                 ) &&
-                (
-                    StyleSrc == other.StyleSrc ||
-                    StyleSrc != null &&
-                    StyleSrc.Equals(other.StyleSrc)
-                ) && 
                 (
                     Variant == other.Variant ||
                     Variant != null &&
@@ -228,11 +170,6 @@ namespace Plotly.Blazor.Traces.Scatter3DLib
                     VariantArray.SequenceEqual(other.VariantArray)
                 ) &&
                 (
-                    VariantSrc == other.VariantSrc ||
-                    VariantSrc != null &&
-                    VariantSrc.Equals(other.VariantSrc)
-                ) && 
-                (
                     Weight == other.Weight ||
                     Weight != null &&
                     Weight.Equals(other.Weight)
@@ -241,11 +178,6 @@ namespace Plotly.Blazor.Traces.Scatter3DLib
                     Equals(WeightArray, other.WeightArray) ||
                     WeightArray != null && other.WeightArray != null &&
                     WeightArray.SequenceEqual(other.WeightArray)
-                ) &&
-                (
-                    WeightSrc == other.WeightSrc ||
-                    WeightSrc != null &&
-                    WeightSrc.Equals(other.WeightSrc)
                 );
         }
 
@@ -256,23 +188,23 @@ namespace Plotly.Blazor.Traces.Scatter3DLib
             {
                 var hashCode = 41;
                 if (Color != null) hashCode = hashCode * 59 + Color.GetHashCode();
-                if (ColorArray != null) hashCode = hashCode * 59 + ColorArray.GetHashCode();
-                if (ColorSrc != null) hashCode = hashCode * 59 + ColorSrc.GetHashCode();
+                // by the items, as Equals compares the items
+                if (ColorArray != null) foreach (var item in ColorArray) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (Family != null) hashCode = hashCode * 59 + Family.GetHashCode();
-                if (FamilyArray != null) hashCode = hashCode * 59 + FamilyArray.GetHashCode();
-                if (FamilySrc != null) hashCode = hashCode * 59 + FamilySrc.GetHashCode();
+                // by the items, as Equals compares the items
+                if (FamilyArray != null) foreach (var item in FamilyArray) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (Size != null) hashCode = hashCode * 59 + Size.GetHashCode();
-                if (SizeArray != null) hashCode = hashCode * 59 + SizeArray.GetHashCode();
-                if (SizeSrc != null) hashCode = hashCode * 59 + SizeSrc.GetHashCode();
+                // by the items, as Equals compares the items
+                if (SizeArray != null) foreach (var item in SizeArray) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (Style != null) hashCode = hashCode * 59 + Style.GetHashCode();
-                if (StyleArray != null) hashCode = hashCode * 59 + StyleArray.GetHashCode();
-                if (StyleSrc != null) hashCode = hashCode * 59 + StyleSrc.GetHashCode();
+                // by the items, as Equals compares the items
+                if (StyleArray != null) foreach (var item in StyleArray) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (Variant != null) hashCode = hashCode * 59 + Variant.GetHashCode();
-                if (VariantArray != null) hashCode = hashCode * 59 + VariantArray.GetHashCode();
-                if (VariantSrc != null) hashCode = hashCode * 59 + VariantSrc.GetHashCode();
+                // by the items, as Equals compares the items
+                if (VariantArray != null) foreach (var item in VariantArray) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (Weight != null) hashCode = hashCode * 59 + Weight.GetHashCode();
-                if (WeightArray != null) hashCode = hashCode * 59 + WeightArray.GetHashCode();
-                if (WeightSrc != null) hashCode = hashCode * 59 + WeightSrc.GetHashCode();
+                // by the items, as Equals compares the items
+                if (WeightArray != null) foreach (var item in WeightArray) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 return hashCode;
             }
         }

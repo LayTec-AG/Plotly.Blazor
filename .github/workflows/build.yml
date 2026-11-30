@@ -23,3 +23,9 @@ jobs:
       run: dotnet build --configuration Release
     - name: Test with .NET
       run: dotnet test
+    - name: Setup Node
+      uses: actions/setup-node@v4
+      with:
+        node-version: '22'
+    - name: Test the JS interop
+      run: node --test Plotly.Blazor.Tests/js/*.test.mjs

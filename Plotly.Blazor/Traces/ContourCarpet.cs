@@ -5,9 +5,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
-using System.IO;
 using System.Linq;
-using System.Runtime.Serialization.Formatters.Binary;
 using System.Text.Json.Serialization;
 
 namespace Plotly.Blazor.Traces
@@ -37,12 +35,6 @@ namespace Plotly.Blazor.Traces
         /// </summary>
         [JsonPropertyName(@"a0")]
         public object A0 { get; set;} 
-
-        /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>a</c>.
-        /// </summary>
-        [JsonPropertyName(@"asrc")]
-        public string ASrc { get; set;} 
 
         /// <summary>
         ///     If <c>array</c>, the heatmap&#39;s x coordinates are given by <c>x</c> (the
@@ -85,12 +77,6 @@ namespace Plotly.Blazor.Traces
         public object B0 { get; set;} 
 
         /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>b</c>.
-        /// </summary>
-        [JsonPropertyName(@"bsrc")]
-        public string BSrc { get; set;} 
-
-        /// <summary>
         ///     If <c>array</c>, the heatmap&#39;s y coordinates are given by <c>y</c> (the
         ///     default behavior when <c>y</c> is provided) If <c>scaled</c>, the heatmap&#39;s
         ///     y coordinates are given by <c>y0</c> and <c>dy</c> (the default behavior
@@ -123,9 +109,9 @@ namespace Plotly.Blazor.Traces
 
         /// <summary>
         ///     Sets the colorscale. The colorscale must be an array containing arrays mapping
-        ///     a normalized value to an rgb, rgba, hex, hsl, hsv, or named color string.
-        ///     At minimum, a mapping for the lowest (0) and highest (1) values are required.
-        ///     For example, &#39;[[0, <c>rgb(0,0,255)</c>], [1, <c>rgb(255,0,0)</c>]]&#39;.
+        ///     a normalized value to an rgb, rgba, hex, hsl, hsla, hwb, or named color
+        ///     string. At minimum, a mapping for the lowest (0) and highest (1) values
+        ///     are required. For example, &#39;[[0, <c>rgb(0,0,255)</c>], [1, <c>rgb(255,0,0)</c>]]&#39;.
         ///     To control the bounds of the colorscale in color space, use <c>zmin</c>
         ///     and <c>zmax</c>. Alternatively, <c>colorscale</c> may be a palette name
         ///     string of the following list: Blackbody,Bluered,Blues,Cividis,Earth,Electric,Greens,Greys,Hot,Jet,Picnic,Portland,Rainbow,RdBu,Reds,Viridis,YlGnBu,YlOrRd.
@@ -146,12 +132,6 @@ namespace Plotly.Blazor.Traces
         /// </summary>
         [JsonPropertyName(@"customdata")]
         public IList<object> CustomData { get; set;} 
-
-        /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>customdata</c>.
-        /// </summary>
-        [JsonPropertyName(@"customdatasrc")]
-        public string CustomDataSrc { get; set;} 
 
         /// <summary>
         ///     Sets the x coordinate step. See <c>x0</c> for more info.
@@ -180,24 +160,12 @@ namespace Plotly.Blazor.Traces
         public IList<object> HoverText { get; set;} 
 
         /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>hovertext</c>.
-        /// </summary>
-        [JsonPropertyName(@"hovertextsrc")]
-        public string HoverTextSrc { get; set;} 
-
-        /// <summary>
         ///     Assigns id labels to each datum. These ids for object constancy of data
         ///     points during animation. Should be an array of strings, not numbers or any
         ///     other type.
         /// </summary>
         [JsonPropertyName(@"ids")]
         public IList<object> Ids { get; set;} 
-
-        /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>ids</c>.
-        /// </summary>
-        [JsonPropertyName(@"idssrc")]
-        public string IdsSrc { get; set;} 
 
         /// <summary>
         ///     Sets the reference to a legend to show this trace in. References to these
@@ -275,12 +243,6 @@ namespace Plotly.Blazor.Traces
         public IList<object> MetaArray { get; set;} 
 
         /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>meta</c>.
-        /// </summary>
-        [JsonPropertyName(@"metasrc")]
-        public string MetaSrc { get; set;} 
-
-        /// <summary>
         ///     Sets the trace name. The trace name appears as the legend item and on hover.
         /// </summary>
         [JsonPropertyName(@"name")]
@@ -323,22 +285,10 @@ namespace Plotly.Blazor.Traces
         public bool? ShowScale { get; set;} 
 
         /// <summary>
-        ///     Gets or sets the Stream.
-        /// </summary>
-        [JsonPropertyName(@"stream")]
-        public Plotly.Blazor.Traces.ContourCarpetLib.Stream Stream { get; set;} 
-
-        /// <summary>
         ///     Sets the text elements associated with each z value.
         /// </summary>
         [JsonPropertyName(@"text")]
         public IList<object> Text { get; set;} 
-
-        /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>text</c>.
-        /// </summary>
-        [JsonPropertyName(@"textsrc")]
-        public string TextSrc { get; set;} 
 
         /// <summary>
         ///     Transposes the z data.
@@ -439,12 +389,6 @@ namespace Plotly.Blazor.Traces
         [JsonPropertyName(@"zorder")]
         public int? ZOrder { get; set;} 
 
-        /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>z</c>.
-        /// </summary>
-        [JsonPropertyName(@"zsrc")]
-        public string ZSrc { get; set;} 
-
         /// <inheritdoc />
         public override bool Equals(object obj)
         {
@@ -476,11 +420,6 @@ namespace Plotly.Blazor.Traces
                     A0.Equals(other.A0)
                 ) && 
                 (
-                    ASrc == other.ASrc ||
-                    ASrc != null &&
-                    ASrc.Equals(other.ASrc)
-                ) && 
-                (
                     AType == other.AType ||
                     AType != null &&
                     AType.Equals(other.AType)
@@ -504,11 +443,6 @@ namespace Plotly.Blazor.Traces
                     B0 == other.B0 ||
                     B0 != null &&
                     B0.Equals(other.B0)
-                ) && 
-                (
-                    BSrc == other.BSrc ||
-                    BSrc != null &&
-                    BSrc.Equals(other.BSrc)
                 ) && 
                 (
                     BType == other.BType ||
@@ -546,11 +480,6 @@ namespace Plotly.Blazor.Traces
                     CustomData.SequenceEqual(other.CustomData)
                 ) &&
                 (
-                    CustomDataSrc == other.CustomDataSrc ||
-                    CustomDataSrc != null &&
-                    CustomDataSrc.Equals(other.CustomDataSrc)
-                ) && 
-                (
                     DA == other.DA ||
                     DA != null &&
                     DA.Equals(other.DA)
@@ -571,20 +500,10 @@ namespace Plotly.Blazor.Traces
                     HoverText.SequenceEqual(other.HoverText)
                 ) &&
                 (
-                    HoverTextSrc == other.HoverTextSrc ||
-                    HoverTextSrc != null &&
-                    HoverTextSrc.Equals(other.HoverTextSrc)
-                ) && 
-                (
                     Equals(Ids, other.Ids) ||
                     Ids != null && other.Ids != null &&
                     Ids.SequenceEqual(other.Ids)
                 ) &&
-                (
-                    IdsSrc == other.IdsSrc ||
-                    IdsSrc != null &&
-                    IdsSrc.Equals(other.IdsSrc)
-                ) && 
                 (
                     Legend == other.Legend ||
                     Legend != null &&
@@ -626,11 +545,6 @@ namespace Plotly.Blazor.Traces
                     MetaArray.SequenceEqual(other.MetaArray)
                 ) &&
                 (
-                    MetaSrc == other.MetaSrc ||
-                    MetaSrc != null &&
-                    MetaSrc.Equals(other.MetaSrc)
-                ) && 
-                (
                     Name == other.Name ||
                     Name != null &&
                     Name.Equals(other.Name)
@@ -661,20 +575,10 @@ namespace Plotly.Blazor.Traces
                     ShowScale.Equals(other.ShowScale)
                 ) && 
                 (
-                    Stream == other.Stream ||
-                    Stream != null &&
-                    Stream.Equals(other.Stream)
-                ) && 
-                (
                     Equals(Text, other.Text) ||
                     Text != null && other.Text != null &&
                     Text.SequenceEqual(other.Text)
                 ) &&
-                (
-                    TextSrc == other.TextSrc ||
-                    TextSrc != null &&
-                    TextSrc.Equals(other.TextSrc)
-                ) && 
                 (
                     Transpose == other.Transpose ||
                     Transpose != null &&
@@ -734,11 +638,6 @@ namespace Plotly.Blazor.Traces
                     ZOrder == other.ZOrder ||
                     ZOrder != null &&
                     ZOrder.Equals(other.ZOrder)
-                ) && 
-                (
-                    ZSrc == other.ZSrc ||
-                    ZSrc != null &&
-                    ZSrc.Equals(other.ZSrc)
                 );
         }
 
@@ -749,30 +648,30 @@ namespace Plotly.Blazor.Traces
             {
                 var hashCode = 41;
                 if (Type != null) hashCode = hashCode * 59 + Type.GetHashCode();
-                if (A != null) hashCode = hashCode * 59 + A.GetHashCode();
+                // by the items, as Equals compares the items
+                if (A != null) foreach (var item in A) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (A0 != null) hashCode = hashCode * 59 + A0.GetHashCode();
-                if (ASrc != null) hashCode = hashCode * 59 + ASrc.GetHashCode();
                 if (AType != null) hashCode = hashCode * 59 + AType.GetHashCode();
                 if (AutoColorScale != null) hashCode = hashCode * 59 + AutoColorScale.GetHashCode();
                 if (AutoContour != null) hashCode = hashCode * 59 + AutoContour.GetHashCode();
-                if (B != null) hashCode = hashCode * 59 + B.GetHashCode();
+                // by the items, as Equals compares the items
+                if (B != null) foreach (var item in B) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (B0 != null) hashCode = hashCode * 59 + B0.GetHashCode();
-                if (BSrc != null) hashCode = hashCode * 59 + BSrc.GetHashCode();
                 if (BType != null) hashCode = hashCode * 59 + BType.GetHashCode();
                 if (Carpet != null) hashCode = hashCode * 59 + Carpet.GetHashCode();
                 if (ColorAxis != null) hashCode = hashCode * 59 + ColorAxis.GetHashCode();
                 if (ColorBar != null) hashCode = hashCode * 59 + ColorBar.GetHashCode();
                 if (ColorScale != null) hashCode = hashCode * 59 + ColorScale.GetHashCode();
                 if (Contours != null) hashCode = hashCode * 59 + Contours.GetHashCode();
-                if (CustomData != null) hashCode = hashCode * 59 + CustomData.GetHashCode();
-                if (CustomDataSrc != null) hashCode = hashCode * 59 + CustomDataSrc.GetHashCode();
+                // by the items, as Equals compares the items
+                if (CustomData != null) foreach (var item in CustomData) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (DA != null) hashCode = hashCode * 59 + DA.GetHashCode();
                 if (Db != null) hashCode = hashCode * 59 + Db.GetHashCode();
                 if (FillColor != null) hashCode = hashCode * 59 + FillColor.GetHashCode();
-                if (HoverText != null) hashCode = hashCode * 59 + HoverText.GetHashCode();
-                if (HoverTextSrc != null) hashCode = hashCode * 59 + HoverTextSrc.GetHashCode();
-                if (Ids != null) hashCode = hashCode * 59 + Ids.GetHashCode();
-                if (IdsSrc != null) hashCode = hashCode * 59 + IdsSrc.GetHashCode();
+                // by the items, as Equals compares the items
+                if (HoverText != null) foreach (var item in HoverText) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
+                // by the items, as Equals compares the items
+                if (Ids != null) foreach (var item in Ids) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (Legend != null) hashCode = hashCode * 59 + Legend.GetHashCode();
                 if (LegendGroup != null) hashCode = hashCode * 59 + LegendGroup.GetHashCode();
                 if (LegendGroupTitle != null) hashCode = hashCode * 59 + LegendGroupTitle.GetHashCode();
@@ -780,30 +679,29 @@ namespace Plotly.Blazor.Traces
                 if (LegendWidth != null) hashCode = hashCode * 59 + LegendWidth.GetHashCode();
                 if (Line != null) hashCode = hashCode * 59 + Line.GetHashCode();
                 if (Meta != null) hashCode = hashCode * 59 + Meta.GetHashCode();
-                if (MetaArray != null) hashCode = hashCode * 59 + MetaArray.GetHashCode();
-                if (MetaSrc != null) hashCode = hashCode * 59 + MetaSrc.GetHashCode();
+                // by the items, as Equals compares the items
+                if (MetaArray != null) foreach (var item in MetaArray) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (Name != null) hashCode = hashCode * 59 + Name.GetHashCode();
                 if (NContours != null) hashCode = hashCode * 59 + NContours.GetHashCode();
                 if (Opacity != null) hashCode = hashCode * 59 + Opacity.GetHashCode();
                 if (ReverseScale != null) hashCode = hashCode * 59 + ReverseScale.GetHashCode();
                 if (ShowLegend != null) hashCode = hashCode * 59 + ShowLegend.GetHashCode();
                 if (ShowScale != null) hashCode = hashCode * 59 + ShowScale.GetHashCode();
-                if (Stream != null) hashCode = hashCode * 59 + Stream.GetHashCode();
-                if (Text != null) hashCode = hashCode * 59 + Text.GetHashCode();
-                if (TextSrc != null) hashCode = hashCode * 59 + TextSrc.GetHashCode();
+                // by the items, as Equals compares the items
+                if (Text != null) foreach (var item in Text) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (Transpose != null) hashCode = hashCode * 59 + Transpose.GetHashCode();
                 if (UId != null) hashCode = hashCode * 59 + UId.GetHashCode();
                 if (UiRevision != null) hashCode = hashCode * 59 + UiRevision.GetHashCode();
                 if (Visible != null) hashCode = hashCode * 59 + Visible.GetHashCode();
                 if (XAxis != null) hashCode = hashCode * 59 + XAxis.GetHashCode();
                 if (YAxis != null) hashCode = hashCode * 59 + YAxis.GetHashCode();
-                if (Z != null) hashCode = hashCode * 59 + Z.GetHashCode();
+                // by the items, as Equals compares the items
+                if (Z != null) foreach (var item in Z) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (ZAuto != null) hashCode = hashCode * 59 + ZAuto.GetHashCode();
                 if (ZMax != null) hashCode = hashCode * 59 + ZMax.GetHashCode();
                 if (ZMid != null) hashCode = hashCode * 59 + ZMid.GetHashCode();
                 if (ZMin != null) hashCode = hashCode * 59 + ZMin.GetHashCode();
                 if (ZOrder != null) hashCode = hashCode * 59 + ZOrder.GetHashCode();
-                if (ZSrc != null) hashCode = hashCode * 59 + ZSrc.GetHashCode();
                 return hashCode;
             }
         }

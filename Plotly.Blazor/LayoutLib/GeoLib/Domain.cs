@@ -5,9 +5,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
-using System.IO;
 using System.Linq;
-using System.Runtime.Serialization.Formatters.Binary;
 using System.Text.Json.Serialization;
 
 namespace Plotly.Blazor.LayoutLib.GeoLib
@@ -21,16 +19,16 @@ namespace Plotly.Blazor.LayoutLib.GeoLib
     {
         /// <summary>
         ///     If there is a layout grid, use the domain for this column in the grid for
-        ///     this geo subplot . Note that geo subplots are constrained by domain. In
-        ///     general, when <c>projection.scale</c> is set to 1. a map will fit either
-        ///     its x or y domain, but not both.
+        ///     this geo subplot. Note that geo subplots are constrained by domain. In general,
+        ///     when <c>projection.scale</c> is set to 1. a map will fit either its x or
+        ///     y domain, but not both.
         /// </summary>
         [JsonPropertyName(@"column")]
         public int? Column { get; set;} 
 
         /// <summary>
         ///     If there is a layout grid, use the domain for this row in the grid for this
-        ///     geo subplot . Note that geo subplots are constrained by domain. In general,
+        ///     geo subplot. Note that geo subplots are constrained by domain. In general,
         ///     when <c>projection.scale</c> is set to 1. a map will fit either its x or
         ///     y domain, but not both.
         /// </summary>
@@ -98,8 +96,10 @@ namespace Plotly.Blazor.LayoutLib.GeoLib
                 var hashCode = 41;
                 if (Column != null) hashCode = hashCode * 59 + Column.GetHashCode();
                 if (Row != null) hashCode = hashCode * 59 + Row.GetHashCode();
-                if (X != null) hashCode = hashCode * 59 + X.GetHashCode();
-                if (Y != null) hashCode = hashCode * 59 + Y.GetHashCode();
+                // by the items, as Equals compares the items
+                if (X != null) foreach (var item in X) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
+                // by the items, as Equals compares the items
+                if (Y != null) foreach (var item in Y) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 return hashCode;
             }
         }

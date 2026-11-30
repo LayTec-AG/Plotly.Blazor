@@ -1,0 +1,247 @@
+@using System.Diagnostics
+@using Plotly.Blazor.LayoutLib
+@using Plotly.Blazor.Traces.ScatterLib
+@implements IDisposable
+
+@*
+    Live streaming driven by React() alone, with no ExtendTrace anywhere.
+
+    The point of this example is to answer a question the ExtendTrace-based LiveDataChart cannot: what does
+    it cost to redraw the whole dataset on every frame? React serializes every trace in full each time,
+    so this is the worst case of the serialization path and the case the performance work targets.
+
+    The default shape is deliberately realistic rather than small - 5 traces holding a rolling window of
+    10,000 points each, which is 100,000 numbers per frame once x and y are counted.
+
+    Two things worth knowing before reading the numbers:
+
+    - This is Blazor WebAssembly, so the serialization runs in the browser on the WASM runtime. On Blazor
+      Server the same work happens on the server and is considerably faster, but the payload then has to
+      cross a SignalR connection, which this example does not measure.
+    - ExtendTraces is not the faster path in plotly.js. Measured against plotly.js 3.7.0 directly, it is
+      0.85x to 0.99x the speed of react, because it concatenates the arrays and then calls a full redraw -
+      the cost follows the total point count, not the number of appended points. Its real advantage is
+      payload size, which matters for the transport, not for the drawing.
+*@
+
+<MudStack>
+    <MudPaper Class="pa-3" Outlined="true">
+        <MudStack Row="true" Spacing="4" AlignItems="AlignItems.Center" Wrap="Wrap.Wrap">
+            <MudButton Size="Size.Medium" Variant="Variant.Filled" Color="@(running ? Color.Secondary : Color.Primary)" OnClick="Toggle">
+                @(running ? "Stop" : "Start")
+            </MudButton>
+            <MudButton Size="Size.Medium" Variant="Variant.Filled" Color="Color.Primary" OnClick="Reset">Reset stats</MudButton>
+            <MudText Typo="Typo.body2">
+                Which optimization level this was built with is not shown here on purpose - read it off the
+                payload instead: <code>document.querySelector('.js-plotly-plot').data[0].x.bdata</code> is
+                set only when the binary encoding is compiled in.
+            </MudText>
+        </MudStack>
+        <MudDivider Class="my-2"/>
+        <MudStack Row="true" Spacing="6" Wrap="Wrap.Wrap">
+            <MudText Typo="Typo.body2">traces: <b>@TraceCount</b></MudText>
+            <MudText Typo="Typo.body2">points/trace: <b>@PointsPerTrace.ToString("N0")</b></MudText>
+            <MudText Typo="Typo.body2">numbers/frame: <b>@((TraceCount * PointsPerTrace * 2).ToString("N0"))</b></MudText>
+            <MudText Typo="Typo.body2">frames: <b>@frames</b></MudText>
+        </MudStack>
+        <MudStack Row="true" Spacing="6" Wrap="Wrap.Wrap">
+            <MudText Typo="Typo.body2">React last: <b>@lastMs ms</b></MudText>
+            <MudText Typo="Typo.body2">median: <b>@MedianMs ms</b></MudText>
+            <MudText Typo="Typo.body2">min: <b>@(frames > 0 ? minMs : 0) ms</b></MudText>
+            <MudText Typo="Typo.body2">max: <b>@maxMs ms</b></MudText>
+            <MudText Typo="Typo.body2">achieved: <b>@AchievedHz Hz</b></MudText>
+        </MudStack>
+    </MudPaper>
+    <div style="height: 55vh; min-height: 320px">
+        <PlotlyChart @bind-Config="config" @bind-Layout="layout" @bind-Data="data" @ref="chart"/>
+    </div>
+</MudStack>
+
+@code
+{
+    /// <summary>Number of traces, matching a typical multi-channel measurement chart.</summary>
+    private const int TraceCount = 5;
+
+    /// <summary>Rolling window per trace. Older points are dropped, so the payload size stays constant.</summary>
+    private const int PointsPerTrace = 10_000;
+
+    /// <summary>New points appended per trace per frame.</summary>
+    private const int PointsPerFrame = 10;
+
+    [CascadingParameter]
+    private MudTheme Theme { get; set; }
+
+    private PlotlyChart chart;
+    private Config config;
+    private Layout layout;
+    private IList<ITrace> data;
+
+    private CancellationTokenSource cancellation;
+    private bool running;
+
+    private readonly List<long> durations = [];
+    private long lastMs;
+    private long minMs = long.MaxValue;
+    private long maxMs;
+    private int frames;
+    private long streamingStartedAt;
+
+    private long MedianMs
+    {
+        get
+        {
+            if (durations.Count == 0)
+            {
+                return 0;
+            }
+
+            var sorted = durations.Order().ToList();
+            return sorted[sorted.Count / 2];
+        }
+    }
+
+    private string AchievedHz
+    {
+        get
+        {
+            var elapsed = Stopwatch.GetTimestamp() - streamingStartedAt;
+            if (frames == 0 || elapsed <= 0)
+            {
+                return "0";
+            }
+
+            var seconds = (double)elapsed / Stopwatch.Frequency;
+            return (frames / seconds).ToString("N1");
+        }
+    }
+
+    /// <inheritdoc />
+    protected override void OnInitialized()
+    {
+        config = new Config { Responsive = true };
+
+        layout = new Layout
+        {
+            Title = new Title { Text = $"React-only streaming, {TraceCount} traces x {PointsPerTrace:N0} points" },
+            PaperBgColor = Theme.PaletteDark.Surface.ToString(),
+            PlotBgColor = Theme.PaletteDark.Surface.ToString(),
+            Font = new Font { Color = Theme.PaletteDark.TextPrimary.ToString() },
+            ShowLegend = true,
+            XAxis = new[] { new XAxis { Title = new LayoutLib.XAxisLib.Title { Text = "Index" } } },
+            YAxis = new[] { new YAxis { Title = new LayoutLib.YAxisLib.Title { Text = "Value" } } }
+        };
+
+        // Prefilled to the full window size, so the very first frame already carries the real payload
+        // rather than growing into it.
+        data = Enumerable.Range(0, TraceCount).Select(traceIndex => (ITrace)new Scatter
+        {
+            Name = $"Channel {traceIndex + 1}",
+            Mode = ModeFlag.Lines,
+            X = new List<object>(Enumerable.Range(0, PointsPerTrace).Select(i => (object)(double)i)),
+            Y = new List<object>(Enumerable.Range(0, PointsPerTrace)
+                .Select(i => (object)(Math.Sin(i * 0.01 + traceIndex) + traceIndex * 2.5))),
+            XAxis = "x",
+            YAxis = "y"
+        }).ToList();
+
+        base.OnInitialized();
+    }
+
+    private void Toggle()
+    {
+        if (running)
+        {
+            cancellation?.Cancel();
+            running = false;
+            return;
+        }
+
+        Reset();
+        running = true;
+        cancellation = new CancellationTokenSource();
+        _ = Stream(cancellation.Token);
+    }
+
+    private void Reset()
+    {
+        durations.Clear();
+        lastMs = 0;
+        minMs = long.MaxValue;
+        maxMs = 0;
+        frames = 0;
+        streamingStartedAt = Stopwatch.GetTimestamp();
+    }
+
+    /// <summary>
+    ///     Appends a frame of points to every trace, drops what falls out of the window, and redraws by
+    ///     calling React.
+    /// </summary>
+    /// <remarks>
+    ///     Frames are produced back to back rather than on a timer. A timer would measure the timer, not the
+    ///     pipeline: what is interesting here is the highest rate the whole path sustains.
+    /// </remarks>
+    private async Task Stream(CancellationToken token)
+    {
+        var nextIndex = (double)PointsPerTrace;
+        var stopwatch = new Stopwatch();
+
+        while (!token.IsCancellationRequested)
+        {
+            for (var traceIndex = 0; traceIndex < data.Count; traceIndex++)
+            {
+                var trace = (Scatter)data[traceIndex];
+
+                for (var i = 0; i < PointsPerFrame; i++)
+                {
+                    trace.X.Add(nextIndex + i);
+                    trace.Y.Add(Math.Sin((nextIndex + i) * 0.01 + traceIndex) + traceIndex * 2.5);
+                }
+
+                // Keep the window, and with it the payload size, constant.
+                while (trace.X.Count > PointsPerTrace)
+                {
+                    trace.X.RemoveAt(0);
+                    trace.Y.RemoveAt(0);
+                }
+            }
+
+            nextIndex += PointsPerFrame;
+
+            stopwatch.Restart();
+            try
+            {
+                await chart.React(token);
+            }
+            catch (OperationCanceledException)
+            {
+                return;
+            }
+            catch (Exception exception)
+            {
+                Console.WriteLine($"React failed after {stopwatch.ElapsedMilliseconds}ms: {exception.Message}");
+                running = false;
+                return;
+            }
+
+            stopwatch.Stop();
+
+            lastMs = stopwatch.ElapsedMilliseconds;
+            durations.Add(lastMs);
+            minMs = Math.Min(minMs, lastMs);
+            maxMs = Math.Max(maxMs, lastMs);
+            frames++;
+
+            StateHasChanged();
+
+            // Yields to the browser so it can actually paint and stay responsive.
+            await Task.Delay(1, token).ContinueWith(_ => { }, TaskScheduler.Current);
+        }
+    }
+
+    /// <inheritdoc />
+    public void Dispose()
+    {
+        cancellation?.Cancel();
+        cancellation?.Dispose();
+    }
+}

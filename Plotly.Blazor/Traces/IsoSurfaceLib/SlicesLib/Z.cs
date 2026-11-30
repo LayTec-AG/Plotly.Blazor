@@ -5,9 +5,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
-using System.IO;
 using System.Linq;
-using System.Runtime.Serialization.Formatters.Binary;
 using System.Text.Json.Serialization;
 
 namespace Plotly.Blazor.Traces.IsoSurfaceLib.SlicesLib
@@ -34,12 +32,6 @@ namespace Plotly.Blazor.Traces.IsoSurfaceLib.SlicesLib
         /// </summary>
         [JsonPropertyName(@"locations")]
         public IList<object> Locations { get; set;} 
-
-        /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>locations</c>.
-        /// </summary>
-        [JsonPropertyName(@"locationssrc")]
-        public string LocationsSrc { get; set;} 
 
         /// <summary>
         ///     Determines whether or not slice planes about the z dimension are drawn.
@@ -73,11 +65,6 @@ namespace Plotly.Blazor.Traces.IsoSurfaceLib.SlicesLib
                     Locations.SequenceEqual(other.Locations)
                 ) &&
                 (
-                    LocationsSrc == other.LocationsSrc ||
-                    LocationsSrc != null &&
-                    LocationsSrc.Equals(other.LocationsSrc)
-                ) && 
-                (
                     Show == other.Show ||
                     Show != null &&
                     Show.Equals(other.Show)
@@ -91,8 +78,8 @@ namespace Plotly.Blazor.Traces.IsoSurfaceLib.SlicesLib
             {
                 var hashCode = 41;
                 if (Fill != null) hashCode = hashCode * 59 + Fill.GetHashCode();
-                if (Locations != null) hashCode = hashCode * 59 + Locations.GetHashCode();
-                if (LocationsSrc != null) hashCode = hashCode * 59 + LocationsSrc.GetHashCode();
+                // by the items, as Equals compares the items
+                if (Locations != null) foreach (var item in Locations) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (Show != null) hashCode = hashCode * 59 + Show.GetHashCode();
                 return hashCode;
             }

@@ -4,8 +4,6 @@
 
 using System;
 using System.Diagnostics.CodeAnalysis;
-using System.IO;
-using System.Runtime.Serialization.Formatters.Binary;
 using System.Text.Json.Serialization;
 
 namespace Plotly.Blazor.Traces.OhlcLib
@@ -28,8 +26,8 @@ namespace Plotly.Blazor.Traces.OhlcLib
         public string Dash { get; set;} 
 
         /// <summary>
-        ///     [object Object] Note that this style setting can also be set per direction
-        ///     via <c>increasing.line.width</c> and <c>decreasing.line.width</c>.
+        ///     Sets the line width (in px). Note that this style setting can also be set
+        ///     per direction via <c>increasing.line.width</c> and <c>decreasing.line.width</c>.
         /// </summary>
         [JsonPropertyName(@"width")]
         public decimal? Width { get; set;} 

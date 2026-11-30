@@ -5,9 +5,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
-using System.IO;
 using System.Linq;
-using System.Runtime.Serialization.Formatters.Binary;
 using System.Text.Json.Serialization;
 
 namespace Plotly.Blazor.Traces.IndicatorLib.GaugeLib
@@ -123,7 +121,8 @@ namespace Plotly.Blazor.Traces.IndicatorLib.GaugeLib
                 if (Color != null) hashCode = hashCode * 59 + Color.GetHashCode();
                 if (Line != null) hashCode = hashCode * 59 + Line.GetHashCode();
                 if (Name != null) hashCode = hashCode * 59 + Name.GetHashCode();
-                if (Range != null) hashCode = hashCode * 59 + Range.GetHashCode();
+                // by the items, as Equals compares the items
+                if (Range != null) foreach (var item in Range) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (TemplateItemName != null) hashCode = hashCode * 59 + TemplateItemName.GetHashCode();
                 if (Thickness != null) hashCode = hashCode * 59 + Thickness.GetHashCode();
                 return hashCode;

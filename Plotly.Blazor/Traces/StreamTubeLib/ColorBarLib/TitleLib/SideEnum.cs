@@ -10,8 +10,8 @@ namespace Plotly.Blazor.Traces.StreamTubeLib.ColorBarLib.TitleLib
 {
     /// <summary>
     ///     Determines the location of color bar&#39;s title with respect to the color
-    ///     bar. Defaults to <c>top</c> when <c>orientation</c> if <c>v</c> and  defaults
-    ///     to <c>right</c> when <c>orientation</c> if <c>h</c>.
+    ///     bar. Defaults to <c>top</c> when <c>orientation</c> is <c>v</c> and defaults
+    ///     to <c>right</c> when <c>orientation</c> is <c>h</c>.
     /// </summary>
     [System.CodeDom.Compiler.GeneratedCode("Plotly.Blazor.Generator", null)]
     [JsonConverter(typeof(EnumConverter))]

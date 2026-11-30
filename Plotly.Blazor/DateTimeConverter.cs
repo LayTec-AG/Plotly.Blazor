@@ -8,18 +8,22 @@ namespace Plotly.Blazor
 {
     public class DateTimeConverter : JsonConverter<DateTime>
     {
+        // FFFFFFF keeps sub-second parts for plotly.js and drops the point when there are none
+        internal const string DateTimeFormat = "yyyy-MM-dd HH:mm:ss.FFFFFFF";
+        internal static readonly string[] Formats = [DateTimeFormat, "yyyy-MM-dd HH:mm:ss", "yyyy-MM-dd"];
+
         public override DateTime Read(
             ref Utf8JsonReader reader,
             Type typeToConvert,
             JsonSerializerOptions options) =>
-            DateTime.ParseExact(reader.GetString(), "yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture);
+            DateTime.ParseExact(reader.GetString(), Formats, CultureInfo.InvariantCulture, DateTimeStyles.None);
 
         public override void Write(
             Utf8JsonWriter writer,
             DateTime dateTimeValue,
             JsonSerializerOptions options)
         {
-            if (dateTimeValue.Hour == default && dateTimeValue.Minute == default && dateTimeValue.Second == default)
+            if (dateTimeValue.TimeOfDay == TimeSpan.Zero)
             {
                 writer.WriteStringValue(dateTimeValue.ToString(
                     "yyyy-MM-dd", CultureInfo.InvariantCulture));
@@ -27,7 +31,7 @@ namespace Plotly.Blazor
             else
             {
                 writer.WriteStringValue(dateTimeValue.ToString(
-                    "yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture));
+                    DateTimeConverter.DateTimeFormat, CultureInfo.InvariantCulture));
             }
         }
     }
@@ -38,14 +42,14 @@ namespace Plotly.Blazor
             ref Utf8JsonReader reader,
             Type typeToConvert,
             JsonSerializerOptions options) =>
-            DateTimeOffset.ParseExact(reader.GetString(), "yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture);
+            DateTimeOffset.ParseExact(reader.GetString(), DateTimeConverter.Formats, CultureInfo.InvariantCulture, DateTimeStyles.None);
 
         public override void Write(
             Utf8JsonWriter writer,
             DateTimeOffset dateTimeValue,
             JsonSerializerOptions options)
         {
-            if (dateTimeValue.Hour == default && dateTimeValue.Minute == default && dateTimeValue.Second == default)
+            if (dateTimeValue.TimeOfDay == TimeSpan.Zero)
             {
                 writer.WriteStringValue(dateTimeValue.ToString(
                     "yyyy-MM-dd", CultureInfo.InvariantCulture));
@@ -53,7 +57,7 @@ namespace Plotly.Blazor
             else
             {
                 writer.WriteStringValue(dateTimeValue.ToString(
-                    "yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture));
+                    DateTimeConverter.DateTimeFormat, CultureInfo.InvariantCulture));
             }
         }
 

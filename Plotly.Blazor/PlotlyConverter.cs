@@ -1,7 +1,9 @@
 ﻿using System;
 using System.Collections;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Linq;
+using System.Linq.Expressions;
 using System.Reflection;
 using System.Text.Json;
 using System.Text.Json.Serialization;
@@ -30,6 +32,128 @@ namespace Plotly.Blazor
                 null);
         }
     }
+
+#if PLOTLY_OPT1_PROPERTY_PLAN_CACHE
+    internal enum PlotlyPropertyKind
+    {
+        Plain,
+        Array,
+        Subplot,
+
+        // Carries both ArrayAttribute and SubplotAttribute.
+        Unsupported
+    }
+
+    // Everything PlotlyConverter<T>.Write needs to know about one property.
+    internal sealed class PlotlyPropertyEntry
+    {
+        public PropertyInfo Property { get; init; }
+
+        // The JsonPropertyNameAttribute value, or the property name.
+        public string JsonName { get; init; }
+
+        public PlotlyPropertyKind Kind { get; init; }
+
+        // For PlotlyPropertyKind.Array: the scalar counterpart that wins when it is set. Null when the
+        // type is missing it, which PlotlyConverter<T>.Write reports.
+        public PropertyInfo StandaloneProperty { get; init; }
+
+        // Reads this property off an instance. OPT2 replaces reflection with a compiled delegate.
+        public Func<object, object> Read { get; init; }
+
+        // Reads the scalar counterpart. Null unless Kind is Array and StandaloneProperty exists.
+        public Func<object, object> ReadStandalone { get; init; }
+
+#if PLOTLY_OPT5_BINARY_DATA
+        // True for the few plotly attributes that accept a long numeric list but do not decode the typed
+        // array spec. A converter cannot know which property it is writing, so the decision is made here.
+        public bool SuppressBinaryData { get; init; }
+#endif
+    }
+
+    // Per-type property metadata for the write path, resolved once and reused.
+    //
+    // The generated classes are wide: Scatter declares 84 properties, Layout 93. Resolving attributes and
+    // array counterparts on every write meant that cost was paid per object, not per type, and it showed
+    // up on payloads with many traces rather than many points.
+    internal static class PlotlyPropertyPlan
+    {
+        private static readonly ConcurrentDictionary<Type, PlotlyPropertyEntry[]> Cache = new();
+
+        public static PlotlyPropertyEntry[] For(Type type) => Cache.GetOrAdd(type, Build);
+
+        private static PlotlyPropertyEntry[] Build(Type type)
+        {
+            // Property order defines the order of the json properties, so it has to stay exactly as
+            // GetProperties() reports it.
+            var properties = type.GetProperties();
+            var entries = new PlotlyPropertyEntry[properties.Length];
+
+            for (var i = 0; i < properties.Length; i++)
+            {
+                var property = properties[i];
+                var hasArrayAttribute = property.GetCustomAttribute<ArrayAttribute>() != null;
+                var hasSubplotAttribute = property.GetCustomAttribute<SubplotAttribute>() != null;
+
+                var kind = (hasArrayAttribute, hasSubplotAttribute) switch
+                {
+                    (true, true) => PlotlyPropertyKind.Unsupported,
+                    (true, false) => PlotlyPropertyKind.Array,
+                    (false, true) => PlotlyPropertyKind.Subplot,
+                    _ => PlotlyPropertyKind.Plain
+                };
+
+                var standalone = kind == PlotlyPropertyKind.Array
+                    ? type.GetProperty(property.Name.Replace("Array", ""))
+                    : null;
+
+                var jsonName = property.GetCustomAttribute<JsonPropertyNameAttribute>(true)?.Name ?? property.Name;
+
+                entries[i] = new PlotlyPropertyEntry
+                {
+                    Property = property,
+                    JsonName = jsonName,
+                    Kind = kind,
+                    StandaloneProperty = standalone,
+                    Read = MakeReader(property),
+                    ReadStandalone = standalone == null ? null : MakeReader(standalone)
+#if PLOTLY_OPT5_BINARY_DATA
+                    ,
+                    SuppressBinaryData = BinaryDataScope.IsExcluded(jsonName)
+#endif
+                };
+            }
+
+            return entries;
+        }
+
+#if PLOTLY_OPT2_COMPILED_ACCESSORS
+        // A compiled getter costs one Expression.Compile() per property per type, paid on the first write
+        // of that type, and removes the reflection invoke from every write after that. Note the trade-off
+        // for Blazor WebAssembly, where Compile() falls back to the interpreter: the one-off cost is
+        // higher there and is paid on the first chart. Switch this step off (-p:PlotlyOptLevel=1) if that
+        // matters more than steady-state throughput.
+        private static Func<object, object> MakeReader(PropertyInfo property)
+        {
+            if (!property.CanRead)
+            {
+                // Preserves the previous behaviour, which threw for write-only properties.
+                return instance => property.GetValue(instance, null);
+            }
+
+            var parameter = Expression.Parameter(typeof(object), "instance");
+            var body = Expression.Convert(
+                Expression.Property(Expression.Convert(parameter, property.DeclaringType!), property),
+                typeof(object));
+
+            return Expression.Lambda<Func<object, object>>(body, parameter).Compile();
+        }
+#else
+        private static Func<object, object> MakeReader(PropertyInfo property) =>
+            instance => property.GetValue(instance, null);
+#endif
+    }
+#endif
 
     public class PlotlyConverter<T> : JsonConverter<T>
     {
@@ -146,6 +270,8 @@ namespace Plotly.Blazor
 		    throw new JsonException();
 		}
         
+#if !PLOTLY_OPT1_PROPERTY_PLAN_CACHE
+        // OPT0: v7.2.0. Resolves every property's metadata again for every object written.
         public override void Write(Utf8JsonWriter writer, T value, JsonSerializerOptions options)
         {
             var type = value.GetType();
@@ -197,7 +323,6 @@ namespace Plotly.Blazor
                         continue;
                     }
 
-                    // Get the standalone property
                     var standaloneProperty = type.GetProperty(property.Name.Replace("Array", ""));
                     if (standaloneProperty == null)
                     {
@@ -216,7 +341,6 @@ namespace Plotly.Blazor
                 }
                 else
                 {
-
                     if (propertyValue == null)
                     {
                         if (!options.DefaultIgnoreCondition.HasFlag(JsonIgnoreCondition.WhenWritingNull))
@@ -245,5 +369,125 @@ namespace Plotly.Blazor
 
             writer.WriteEndObject();
         }
+#else
+        public override void Write(Utf8JsonWriter writer, T value, JsonSerializerOptions options)
+        {
+            // OPT1: the per-property metadata (json name, attributes, array counterpart) only depends on
+            // the type, so it is resolved once and cached. Doing it per call meant one GetProperties()
+            // array, plus a GetProperty() lookup and two GetCustomAttribute() calls for every declared
+            // property of every object written - Scatter declares 84, Layout 93, set or not.
+            var entries = PlotlyPropertyPlan.For(value.GetType());
+            var ignoreNullValues = options.DefaultIgnoreCondition.HasFlag(JsonIgnoreCondition.WhenWritingNull);
+            var namingPolicy = options.PropertyNamingPolicy;
+
+            writer.WriteStartObject();
+
+            foreach (var entry in entries)
+            {
+                if (entry.Kind == PlotlyPropertyKind.Unsupported)
+                {
+                    throw new NotSupportedException($"{nameof(SubplotAttribute)} and {nameof(ArrayAttribute)} are currently not supported at the same time.");
+                }
+
+                var propertyName = namingPolicy == null ? entry.JsonName : namingPolicy.ConvertName(entry.JsonName);
+                var propertyValue = entry.Read(value);
+
+                if (entry.Kind == PlotlyPropertyKind.Plain)
+                {
+                    if (propertyValue == null)
+                    {
+                        if (!ignoreNullValues)
+                        {
+                            writer.WritePropertyName(propertyName);
+                            writer.WriteNullValue();
+                        }
+                        continue;
+                    }
+                    writer.WritePropertyName(propertyName);
+                    WriteValue(writer, entry, propertyValue, options);
+                }
+                else if (entry.Kind == PlotlyPropertyKind.Array)
+                {
+                    if (propertyValue == null && ignoreNullValues)
+                    {
+                        continue;
+                    }
+
+                    // The standalone counterpart is resolved lazily, exactly where the uncached version
+                    // did it: a broken [Array] property whose value is null must keep going unnoticed.
+                    if (entry.StandaloneProperty == null)
+                    {
+                        throw new ArgumentException($"Didn't found a matching property for array property {entry.Property.Name} ");
+                    }
+
+                    var standaloneValue = entry.ReadStandalone(value);
+
+                    if (standaloneValue != null)
+                    {
+                        continue;
+                    }
+
+                    writer.WritePropertyName(propertyName);
+                    WriteValue(writer, entry, propertyValue, options);
+                }
+                else
+                {
+                    if (propertyValue == null)
+                    {
+                        // Note: this writes a bare null without a preceding property name, which the writer
+                        // rejects. Unreachable with the library's own options (they set WhenWritingNull) and
+                        // left as-is here, because this change is not allowed to alter behaviour.
+                        if (!ignoreNullValues)
+                        {
+                            writer.WriteNullValue();
+                        }
+                        continue;
+                    }
+
+                    if (propertyValue is not IEnumerable asEnumerable)
+                    {
+                        throw new NotSupportedException(
+                            $"{nameof(SubplotAttribute)} is only supported for IEnumerables.");
+                    }
+
+                    var index = 0;
+
+                    foreach (var current in asEnumerable)
+                    {
+                        writer.WritePropertyName(index == 0 ? propertyName : $"{propertyName}{index + 1}");
+                        JsonSerializer.Serialize(writer, current, options);
+                        index++;
+                    }
+                }
+            }
+
+            writer.WriteEndObject();
+        }
+
+        private static void WriteValue(
+            Utf8JsonWriter writer,
+            PlotlyPropertyEntry entry,
+            object propertyValue,
+            JsonSerializerOptions options)
+        {
+#if PLOTLY_OPT5_BINARY_DATA
+            if (entry.SuppressBinaryData)
+            {
+                BinaryDataScope.Enter();
+                try
+                {
+                    JsonSerializer.Serialize(writer, propertyValue, options);
+                }
+                finally
+                {
+                    BinaryDataScope.Exit();
+                }
+
+                return;
+            }
+#endif
+            JsonSerializer.Serialize(writer, propertyValue, options);
+        }
+#endif
     }
 }

@@ -5,9 +5,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
-using System.IO;
 using System.Linq;
-using System.Runtime.Serialization.Formatters.Binary;
 using System.Text.Json.Serialization;
 
 namespace Plotly.Blazor.Traces.SankeyLib
@@ -49,22 +47,10 @@ namespace Plotly.Blazor.Traces.SankeyLib
         public IList<object> ColorArray { get; set;} 
 
         /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>color</c>.
-        /// </summary>
-        [JsonPropertyName(@"colorsrc")]
-        public string ColorSrc { get; set;} 
-
-        /// <summary>
         ///     Assigns extra data to each node.
         /// </summary>
         [JsonPropertyName(@"customdata")]
         public IList<object> CustomData { get; set;} 
-
-        /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>customdata</c>.
-        /// </summary>
-        [JsonPropertyName(@"customdatasrc")]
-        public string CustomDataSrc { get; set;} 
 
         /// <summary>
         ///     Groups of nodes. Each group is defined by an array with the indices of the
@@ -74,7 +60,7 @@ namespace Plotly.Blazor.Traces.SankeyLib
         public IList<object> Groups { get; set;} 
 
         /// <summary>
-        ///     Determines which trace information appear when hovering nodes. If <c>none</c>
+        ///     Determines what trace information appears when hovering nodes. If <c>none</c>
         ///     or <c>skip</c> are set, no information is displayed upon hovering. But,
         ///     if <c>none</c> is set, click and hover events are still fired.
         /// </summary>
@@ -155,22 +141,10 @@ namespace Plotly.Blazor.Traces.SankeyLib
         public object HoverTemplateFallback { get; set;} 
 
         /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>hovertemplate</c>.
-        /// </summary>
-        [JsonPropertyName(@"hovertemplatesrc")]
-        public string HoverTemplateSrc { get; set;} 
-
-        /// <summary>
         ///     The shown name of the node.
         /// </summary>
         [JsonPropertyName(@"label")]
         public IList<object> Label { get; set;} 
-
-        /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>label</c>.
-        /// </summary>
-        [JsonPropertyName(@"labelsrc")]
-        public string LabelSrc { get; set;} 
 
         /// <summary>
         ///     Gets or sets the Line.
@@ -185,34 +159,36 @@ namespace Plotly.Blazor.Traces.SankeyLib
         public decimal? Pad { get; set;} 
 
         /// <summary>
+        ///     For <c>auto</c> (the default), the vertical order of nodes will be determined
+        ///     automatically by the layout. For <c>input</c>, the vertical order of nodes
+        ///     is kept the same as the order in the input array.
+        /// </summary>
+        [JsonPropertyName(@"sort")]
+        public Plotly.Blazor.Traces.SankeyLib.NodeLib.SortEnum? Sort { get; set;} 
+
+        /// <summary>
         ///     Sets the thickness (in px) of the <c>nodes</c>.
         /// </summary>
         [JsonPropertyName(@"thickness")]
         public decimal? Thickness { get; set;} 
 
         /// <summary>
-        ///     The normalized horizontal position of the node.
+        ///     The normalized position of the node center along the flow axis, measured
+        ///     from the source end. For <c>orientation</c> <c>h</c> the flow axis is horizontal.
+        ///     For <c>orientation</c> <c>v</c> the flow axis is vertical. With <c>direction</c>
+        ///     <c>reversed</c> the source end is the right or bottom edge.
         /// </summary>
         [JsonPropertyName(@"x")]
         public IList<object> X { get; set;} 
 
         /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>x</c>.
-        /// </summary>
-        [JsonPropertyName(@"xsrc")]
-        public string XSrc { get; set;} 
-
-        /// <summary>
-        ///     The normalized vertical position of the node.
+        ///     The normalized position of the node center across the flow axis. For <c>orientation</c>
+        ///     <c>h</c> the value counts down from the top edge. For <c>orientation</c>
+        ///     <c>v</c> the value counts from the left edge. The value does not depend
+        ///     on <c>direction</c>.
         /// </summary>
         [JsonPropertyName(@"y")]
         public IList<object> Y { get; set;} 
-
-        /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>y</c>.
-        /// </summary>
-        [JsonPropertyName(@"ysrc")]
-        public string YSrc { get; set;} 
 
         /// <inheritdoc />
         public override bool Equals(object obj)
@@ -245,20 +221,10 @@ namespace Plotly.Blazor.Traces.SankeyLib
                     ColorArray.SequenceEqual(other.ColorArray)
                 ) &&
                 (
-                    ColorSrc == other.ColorSrc ||
-                    ColorSrc != null &&
-                    ColorSrc.Equals(other.ColorSrc)
-                ) && 
-                (
                     Equals(CustomData, other.CustomData) ||
                     CustomData != null && other.CustomData != null &&
                     CustomData.SequenceEqual(other.CustomData)
                 ) &&
-                (
-                    CustomDataSrc == other.CustomDataSrc ||
-                    CustomDataSrc != null &&
-                    CustomDataSrc.Equals(other.CustomDataSrc)
-                ) && 
                 (
                     Equals(Groups, other.Groups) ||
                     Groups != null && other.Groups != null &&
@@ -290,20 +256,10 @@ namespace Plotly.Blazor.Traces.SankeyLib
                     HoverTemplateFallback.Equals(other.HoverTemplateFallback)
                 ) && 
                 (
-                    HoverTemplateSrc == other.HoverTemplateSrc ||
-                    HoverTemplateSrc != null &&
-                    HoverTemplateSrc.Equals(other.HoverTemplateSrc)
-                ) && 
-                (
                     Equals(Label, other.Label) ||
                     Label != null && other.Label != null &&
                     Label.SequenceEqual(other.Label)
                 ) &&
-                (
-                    LabelSrc == other.LabelSrc ||
-                    LabelSrc != null &&
-                    LabelSrc.Equals(other.LabelSrc)
-                ) && 
                 (
                     Line == other.Line ||
                     Line != null &&
@@ -313,6 +269,11 @@ namespace Plotly.Blazor.Traces.SankeyLib
                     Pad == other.Pad ||
                     Pad != null &&
                     Pad.Equals(other.Pad)
+                ) && 
+                (
+                    Sort == other.Sort ||
+                    Sort != null &&
+                    Sort.Equals(other.Sort)
                 ) && 
                 (
                     Thickness == other.Thickness ||
@@ -325,19 +286,9 @@ namespace Plotly.Blazor.Traces.SankeyLib
                     X.SequenceEqual(other.X)
                 ) &&
                 (
-                    XSrc == other.XSrc ||
-                    XSrc != null &&
-                    XSrc.Equals(other.XSrc)
-                ) && 
-                (
                     Equals(Y, other.Y) ||
                     Y != null && other.Y != null &&
                     Y.SequenceEqual(other.Y)
-                ) &&
-                (
-                    YSrc == other.YSrc ||
-                    YSrc != null &&
-                    YSrc.Equals(other.YSrc)
                 );
         }
 
@@ -349,26 +300,28 @@ namespace Plotly.Blazor.Traces.SankeyLib
                 var hashCode = 41;
                 if (Align != null) hashCode = hashCode * 59 + Align.GetHashCode();
                 if (Color != null) hashCode = hashCode * 59 + Color.GetHashCode();
-                if (ColorArray != null) hashCode = hashCode * 59 + ColorArray.GetHashCode();
-                if (ColorSrc != null) hashCode = hashCode * 59 + ColorSrc.GetHashCode();
-                if (CustomData != null) hashCode = hashCode * 59 + CustomData.GetHashCode();
-                if (CustomDataSrc != null) hashCode = hashCode * 59 + CustomDataSrc.GetHashCode();
-                if (Groups != null) hashCode = hashCode * 59 + Groups.GetHashCode();
+                // by the items, as Equals compares the items
+                if (ColorArray != null) foreach (var item in ColorArray) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
+                // by the items, as Equals compares the items
+                if (CustomData != null) foreach (var item in CustomData) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
+                // by the items, as Equals compares the items
+                if (Groups != null) foreach (var item in Groups) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (HoverInfo != null) hashCode = hashCode * 59 + HoverInfo.GetHashCode();
                 if (HoverLabel != null) hashCode = hashCode * 59 + HoverLabel.GetHashCode();
                 if (HoverTemplate != null) hashCode = hashCode * 59 + HoverTemplate.GetHashCode();
-                if (HoverTemplateArray != null) hashCode = hashCode * 59 + HoverTemplateArray.GetHashCode();
+                // by the items, as Equals compares the items
+                if (HoverTemplateArray != null) foreach (var item in HoverTemplateArray) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (HoverTemplateFallback != null) hashCode = hashCode * 59 + HoverTemplateFallback.GetHashCode();
-                if (HoverTemplateSrc != null) hashCode = hashCode * 59 + HoverTemplateSrc.GetHashCode();
-                if (Label != null) hashCode = hashCode * 59 + Label.GetHashCode();
-                if (LabelSrc != null) hashCode = hashCode * 59 + LabelSrc.GetHashCode();
+                // by the items, as Equals compares the items
+                if (Label != null) foreach (var item in Label) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (Line != null) hashCode = hashCode * 59 + Line.GetHashCode();
                 if (Pad != null) hashCode = hashCode * 59 + Pad.GetHashCode();
+                if (Sort != null) hashCode = hashCode * 59 + Sort.GetHashCode();
                 if (Thickness != null) hashCode = hashCode * 59 + Thickness.GetHashCode();
-                if (X != null) hashCode = hashCode * 59 + X.GetHashCode();
-                if (XSrc != null) hashCode = hashCode * 59 + XSrc.GetHashCode();
-                if (Y != null) hashCode = hashCode * 59 + Y.GetHashCode();
-                if (YSrc != null) hashCode = hashCode * 59 + YSrc.GetHashCode();
+                // by the items, as Equals compares the items
+                if (X != null) foreach (var item in X) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
+                // by the items, as Equals compares the items
+                if (Y != null) foreach (var item in Y) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 return hashCode;
             }
         }

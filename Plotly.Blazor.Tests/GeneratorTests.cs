@@ -21,7 +21,7 @@ namespace Plotly.Blazor.Tests
                 DX = new decimal(1.23),
                 Fill = FillEnum.ToNext,
                 HoverTemplateArray = ["123", "456"],
-                CustomDataSrc = "123",
+                Name = "123",
                 ErrorX = new ErrorX
                 {
                     CopyYStyle = true,
@@ -36,7 +36,7 @@ namespace Plotly.Blazor.Tests
                 DX = new decimal(1.23),
                 Fill = FillEnum.ToNext,
                 HoverTemplateArray = ["123", "456"],
-                CustomDataSrc = "123",
+                Name = "123",
                 ErrorX = new ErrorX
                 {
                     CopyYStyle = true,
@@ -51,7 +51,7 @@ namespace Plotly.Blazor.Tests
                 DX = new decimal(1.23),
                 Fill = FillEnum.ToNext,
                 HoverTemplateArray = ["123", "456"],
-                CustomDataSrc = "123",
+                Name = "123",
                 ErrorX = new ErrorX
                 {
                     CopyYStyle = true,

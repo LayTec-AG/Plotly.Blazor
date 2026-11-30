@@ -1,0 +1,23 @@
+[
+  null,
+  {
+    "annotations": [
+      {
+        "text": "note",
+        "x": 1,
+        "y": 2
+      }
+    ],
+    "shapes": [
+      {
+        "fillcolor": "#ff0000",
+        "x0": 1,
+        "x1": 2,
+        "y0": 3,
+        "y1": 4
+      }
+    ]
+  },
+  null,
+  null
+]

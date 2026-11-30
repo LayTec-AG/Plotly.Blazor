@@ -5,9 +5,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
-using System.IO;
 using System.Linq;
-using System.Runtime.Serialization.Formatters.Binary;
 using System.Text.Json.Serialization;
 
 namespace Plotly.Blazor.Traces.ScatterMapLib
@@ -32,12 +30,6 @@ namespace Plotly.Blazor.Traces.ScatterMapLib
         [JsonPropertyName(@"color")]
         [Array]
         public IList<object> ColorArray { get; set;} 
-
-        /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>color</c>.
-        /// </summary>
-        [JsonPropertyName(@"colorsrc")]
-        public string ColorSrc { get; set;} 
 
         /// <summary>
         ///     Determines whether clustering is enabled or disabled.
@@ -66,12 +58,6 @@ namespace Plotly.Blazor.Traces.ScatterMapLib
         public IList<decimal?> OpacityArray { get; set;} 
 
         /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>opacity</c>.
-        /// </summary>
-        [JsonPropertyName(@"opacitysrc")]
-        public string OpacitySrc { get; set;} 
-
-        /// <summary>
         ///     Sets the size for each cluster step.
         /// </summary>
         [JsonPropertyName(@"size")]
@@ -83,12 +69,6 @@ namespace Plotly.Blazor.Traces.ScatterMapLib
         [JsonPropertyName(@"size")]
         [Array]
         public IList<decimal?> SizeArray { get; set;} 
-
-        /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>size</c>.
-        /// </summary>
-        [JsonPropertyName(@"sizesrc")]
-        public string SizeSrc { get; set;} 
 
         /// <summary>
         ///     Sets how many points it takes to create a cluster or advance to the next
@@ -110,12 +90,6 @@ namespace Plotly.Blazor.Traces.ScatterMapLib
         [JsonPropertyName(@"step")]
         [Array]
         public IList<decimal?> StepArray { get; set;} 
-
-        /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>step</c>.
-        /// </summary>
-        [JsonPropertyName(@"stepsrc")]
-        public string StepSrc { get; set;} 
 
         /// <inheritdoc />
         public override bool Equals(object obj)
@@ -143,11 +117,6 @@ namespace Plotly.Blazor.Traces.ScatterMapLib
                     ColorArray.SequenceEqual(other.ColorArray)
                 ) &&
                 (
-                    ColorSrc == other.ColorSrc ||
-                    ColorSrc != null &&
-                    ColorSrc.Equals(other.ColorSrc)
-                ) && 
-                (
                     Enabled == other.Enabled ||
                     Enabled != null &&
                     Enabled.Equals(other.Enabled)
@@ -168,11 +137,6 @@ namespace Plotly.Blazor.Traces.ScatterMapLib
                     OpacityArray.SequenceEqual(other.OpacityArray)
                 ) &&
                 (
-                    OpacitySrc == other.OpacitySrc ||
-                    OpacitySrc != null &&
-                    OpacitySrc.Equals(other.OpacitySrc)
-                ) && 
-                (
                     Size == other.Size ||
                     Size != null &&
                     Size.Equals(other.Size)
@@ -183,11 +147,6 @@ namespace Plotly.Blazor.Traces.ScatterMapLib
                     SizeArray.SequenceEqual(other.SizeArray)
                 ) &&
                 (
-                    SizeSrc == other.SizeSrc ||
-                    SizeSrc != null &&
-                    SizeSrc.Equals(other.SizeSrc)
-                ) && 
-                (
                     Step == other.Step ||
                     Step != null &&
                     Step.Equals(other.Step)
@@ -196,11 +155,6 @@ namespace Plotly.Blazor.Traces.ScatterMapLib
                     Equals(StepArray, other.StepArray) ||
                     StepArray != null && other.StepArray != null &&
                     StepArray.SequenceEqual(other.StepArray)
-                ) &&
-                (
-                    StepSrc == other.StepSrc ||
-                    StepSrc != null &&
-                    StepSrc.Equals(other.StepSrc)
                 );
         }
 
@@ -211,19 +165,19 @@ namespace Plotly.Blazor.Traces.ScatterMapLib
             {
                 var hashCode = 41;
                 if (Color != null) hashCode = hashCode * 59 + Color.GetHashCode();
-                if (ColorArray != null) hashCode = hashCode * 59 + ColorArray.GetHashCode();
-                if (ColorSrc != null) hashCode = hashCode * 59 + ColorSrc.GetHashCode();
+                // by the items, as Equals compares the items
+                if (ColorArray != null) foreach (var item in ColorArray) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (Enabled != null) hashCode = hashCode * 59 + Enabled.GetHashCode();
                 if (MaxZoom != null) hashCode = hashCode * 59 + MaxZoom.GetHashCode();
                 if (Opacity != null) hashCode = hashCode * 59 + Opacity.GetHashCode();
-                if (OpacityArray != null) hashCode = hashCode * 59 + OpacityArray.GetHashCode();
-                if (OpacitySrc != null) hashCode = hashCode * 59 + OpacitySrc.GetHashCode();
+                // by the items, as Equals compares the items
+                if (OpacityArray != null) foreach (var item in OpacityArray) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (Size != null) hashCode = hashCode * 59 + Size.GetHashCode();
-                if (SizeArray != null) hashCode = hashCode * 59 + SizeArray.GetHashCode();
-                if (SizeSrc != null) hashCode = hashCode * 59 + SizeSrc.GetHashCode();
+                // by the items, as Equals compares the items
+                if (SizeArray != null) foreach (var item in SizeArray) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (Step != null) hashCode = hashCode * 59 + Step.GetHashCode();
-                if (StepArray != null) hashCode = hashCode * 59 + StepArray.GetHashCode();
-                if (StepSrc != null) hashCode = hashCode * 59 + StepSrc.GetHashCode();
+                // by the items, as Equals compares the items
+                if (StepArray != null) foreach (var item in StepArray) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 return hashCode;
             }
         }

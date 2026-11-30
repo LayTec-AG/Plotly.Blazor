@@ -5,9 +5,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
-using System.IO;
 using System.Linq;
-using System.Runtime.Serialization.Formatters.Binary;
 using System.Text.Json.Serialization;
 
 namespace Plotly.Blazor.Traces.TableLib
@@ -40,12 +38,6 @@ namespace Plotly.Blazor.Traces.TableLib
         public IList<Plotly.Blazor.Traces.TableLib.CellsLib.AlignEnum?> AlignArray { get; set;} 
 
         /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>align</c>.
-        /// </summary>
-        [JsonPropertyName(@"alignsrc")]
-        public string AlignSrc { get; set;} 
-
-        /// <summary>
         ///     Gets or sets the Fill.
         /// </summary>
         [JsonPropertyName(@"fill")]
@@ -63,12 +55,6 @@ namespace Plotly.Blazor.Traces.TableLib
         /// </summary>
         [JsonPropertyName(@"format")]
         public IList<object> Format { get; set;} 
-
-        /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>format</c>.
-        /// </summary>
-        [JsonPropertyName(@"formatsrc")]
-        public string FormatSrc { get; set;} 
 
         /// <summary>
         ///     The height of cells.
@@ -96,12 +82,6 @@ namespace Plotly.Blazor.Traces.TableLib
         public IList<string> PrefixArray { get; set;} 
 
         /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>prefix</c>.
-        /// </summary>
-        [JsonPropertyName(@"prefixsrc")]
-        public string PrefixSrc { get; set;} 
-
-        /// <summary>
         ///     Suffix for cell values.
         /// </summary>
         [JsonPropertyName(@"suffix")]
@@ -115,12 +95,6 @@ namespace Plotly.Blazor.Traces.TableLib
         public IList<string> SuffixArray { get; set;} 
 
         /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>suffix</c>.
-        /// </summary>
-        [JsonPropertyName(@"suffixsrc")]
-        public string SuffixSrc { get; set;} 
-
-        /// <summary>
         ///     Cell values. <c>values[m][n]</c> represents the value of the <c>n</c>th
         ///     point in column <c>m</c>, therefore the <c>values[m]</c> vector length for
         ///     all columns must be the same (longer vectors will be truncated). Each value
@@ -128,12 +102,6 @@ namespace Plotly.Blazor.Traces.TableLib
         /// </summary>
         [JsonPropertyName(@"values")]
         public IList<object> Values { get; set;} 
-
-        /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>values</c>.
-        /// </summary>
-        [JsonPropertyName(@"valuessrc")]
-        public string ValuesSrc { get; set;} 
 
         /// <inheritdoc />
         public override bool Equals(object obj)
@@ -161,11 +129,6 @@ namespace Plotly.Blazor.Traces.TableLib
                     AlignArray.SequenceEqual(other.AlignArray)
                 ) &&
                 (
-                    AlignSrc == other.AlignSrc ||
-                    AlignSrc != null &&
-                    AlignSrc.Equals(other.AlignSrc)
-                ) && 
-                (
                     Fill == other.Fill ||
                     Fill != null &&
                     Fill.Equals(other.Fill)
@@ -180,11 +143,6 @@ namespace Plotly.Blazor.Traces.TableLib
                     Format != null && other.Format != null &&
                     Format.SequenceEqual(other.Format)
                 ) &&
-                (
-                    FormatSrc == other.FormatSrc ||
-                    FormatSrc != null &&
-                    FormatSrc.Equals(other.FormatSrc)
-                ) && 
                 (
                     Height == other.Height ||
                     Height != null &&
@@ -206,11 +164,6 @@ namespace Plotly.Blazor.Traces.TableLib
                     PrefixArray.SequenceEqual(other.PrefixArray)
                 ) &&
                 (
-                    PrefixSrc == other.PrefixSrc ||
-                    PrefixSrc != null &&
-                    PrefixSrc.Equals(other.PrefixSrc)
-                ) && 
-                (
                     Suffix == other.Suffix ||
                     Suffix != null &&
                     Suffix.Equals(other.Suffix)
@@ -221,19 +174,9 @@ namespace Plotly.Blazor.Traces.TableLib
                     SuffixArray.SequenceEqual(other.SuffixArray)
                 ) &&
                 (
-                    SuffixSrc == other.SuffixSrc ||
-                    SuffixSrc != null &&
-                    SuffixSrc.Equals(other.SuffixSrc)
-                ) && 
-                (
                     Equals(Values, other.Values) ||
                     Values != null && other.Values != null &&
                     Values.SequenceEqual(other.Values)
-                ) &&
-                (
-                    ValuesSrc == other.ValuesSrc ||
-                    ValuesSrc != null &&
-                    ValuesSrc.Equals(other.ValuesSrc)
                 );
         }
 
@@ -244,22 +187,22 @@ namespace Plotly.Blazor.Traces.TableLib
             {
                 var hashCode = 41;
                 if (Align != null) hashCode = hashCode * 59 + Align.GetHashCode();
-                if (AlignArray != null) hashCode = hashCode * 59 + AlignArray.GetHashCode();
-                if (AlignSrc != null) hashCode = hashCode * 59 + AlignSrc.GetHashCode();
+                // by the items, as Equals compares the items
+                if (AlignArray != null) foreach (var item in AlignArray) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (Fill != null) hashCode = hashCode * 59 + Fill.GetHashCode();
                 if (Font != null) hashCode = hashCode * 59 + Font.GetHashCode();
-                if (Format != null) hashCode = hashCode * 59 + Format.GetHashCode();
-                if (FormatSrc != null) hashCode = hashCode * 59 + FormatSrc.GetHashCode();
+                // by the items, as Equals compares the items
+                if (Format != null) foreach (var item in Format) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (Height != null) hashCode = hashCode * 59 + Height.GetHashCode();
                 if (Line != null) hashCode = hashCode * 59 + Line.GetHashCode();
                 if (Prefix != null) hashCode = hashCode * 59 + Prefix.GetHashCode();
-                if (PrefixArray != null) hashCode = hashCode * 59 + PrefixArray.GetHashCode();
-                if (PrefixSrc != null) hashCode = hashCode * 59 + PrefixSrc.GetHashCode();
+                // by the items, as Equals compares the items
+                if (PrefixArray != null) foreach (var item in PrefixArray) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (Suffix != null) hashCode = hashCode * 59 + Suffix.GetHashCode();
-                if (SuffixArray != null) hashCode = hashCode * 59 + SuffixArray.GetHashCode();
-                if (SuffixSrc != null) hashCode = hashCode * 59 + SuffixSrc.GetHashCode();
-                if (Values != null) hashCode = hashCode * 59 + Values.GetHashCode();
-                if (ValuesSrc != null) hashCode = hashCode * 59 + ValuesSrc.GetHashCode();
+                // by the items, as Equals compares the items
+                if (SuffixArray != null) foreach (var item in SuffixArray) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
+                // by the items, as Equals compares the items
+                if (Values != null) foreach (var item in Values) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 return hashCode;
             }
         }

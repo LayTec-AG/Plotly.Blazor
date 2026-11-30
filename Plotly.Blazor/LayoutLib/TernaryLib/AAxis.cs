@@ -5,9 +5,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
-using System.IO;
 using System.Linq;
-using System.Runtime.Serialization.Formatters.Binary;
 using System.Text.Json.Serialization;
 
 namespace Plotly.Blazor.LayoutLib.TernaryLib
@@ -175,6 +173,14 @@ namespace Plotly.Blazor.LayoutLib.TernaryLib
         public bool? ShowLine { get; set;} 
 
         /// <summary>
+        ///     Determines whether or not spikes (aka droplines) are drawn for this axis.
+        ///     Ternary spikes are accompanied by axis value labels formatted according
+        ///     to <c>hoverformat</c>.
+        /// </summary>
+        [JsonPropertyName(@"showspikes")]
+        public bool? ShowSpikes { get; set;} 
+
+        /// <summary>
         ///     Determines whether or not the tick labels are drawn.
         /// </summary>
         [JsonPropertyName(@"showticklabels")]
@@ -194,6 +200,43 @@ namespace Plotly.Blazor.LayoutLib.TernaryLib
         /// </summary>
         [JsonPropertyName(@"showticksuffix")]
         public Plotly.Blazor.LayoutLib.TernaryLib.AAxisLib.ShowTickSuffixEnum? ShowTickSuffix { get; set;} 
+
+        /// <summary>
+        ///     Sets the spike color. If undefined, will use the series color
+        /// </summary>
+        [JsonPropertyName(@"spikecolor")]
+        public object SpikeColor { get; set;} 
+
+        /// <summary>
+        ///     Sets the dash style of lines. Set to a dash type string (<c>solid</c>, <c>dot</c>,
+        ///     <c>dash</c>, <c>longdash</c>, <c>dashdot</c>, or <c>longdashdot</c>) or
+        ///     a dash length list in px (eg <c>5px,10px,2px,2px</c>).
+        /// </summary>
+        [JsonPropertyName(@"spikedash")]
+        public string SpikeDash { get; set;} 
+
+        /// <summary>
+        ///     Determines the drawing mode for the spike line If <c>toaxis</c>, the line
+        ///     is drawn from the data point to the axis the series is plotted on. If <c>across</c>,
+        ///     the line is drawn across the entire plot area, and supercedes <c>toaxis</c>.
+        ///     If <c>marker</c>, then a marker dot is drawn on the axis the series is plotted
+        ///     on
+        /// </summary>
+        [JsonPropertyName(@"spikemode")]
+        public Plotly.Blazor.LayoutLib.TernaryLib.AAxisLib.SpikeModeFlag? SpikeMode { get; set;} 
+
+        /// <summary>
+        ///     Determines whether spikelines are stuck to the cursor or to the closest
+        ///     datapoints.
+        /// </summary>
+        [JsonPropertyName(@"spikesnap")]
+        public Plotly.Blazor.LayoutLib.TernaryLib.AAxisLib.SpikeSnapEnum? SpikeSnap { get; set;} 
+
+        /// <summary>
+        ///     Sets the spike line width in pixels.
+        /// </summary>
+        [JsonPropertyName(@"spikethickness")]
+        public decimal? SpikeThickness { get; set;} 
 
         /// <summary>
         ///     Sets the placement of the first tick on this axis. Use with <c>dtick</c>.
@@ -302,23 +345,11 @@ namespace Plotly.Blazor.LayoutLib.TernaryLib
         public IList<object> TickText { get; set;} 
 
         /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>ticktext</c>.
-        /// </summary>
-        [JsonPropertyName(@"ticktextsrc")]
-        public string TickTextSrc { get; set;} 
-
-        /// <summary>
         ///     Sets the values at which ticks on this axis appear. Only has an effect if
         ///     <c>tickmode</c> is set to <c>array</c>. Used with <c>ticktext</c>.
         /// </summary>
         [JsonPropertyName(@"tickvals")]
         public IList<object> TickVals { get; set;} 
-
-        /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>tickvals</c>.
-        /// </summary>
-        [JsonPropertyName(@"tickvalssrc")]
-        public string TickValsSrc { get; set;} 
 
         /// <summary>
         ///     Sets the tick width (in px).
@@ -440,6 +471,11 @@ namespace Plotly.Blazor.LayoutLib.TernaryLib
                     ShowLine.Equals(other.ShowLine)
                 ) && 
                 (
+                    ShowSpikes == other.ShowSpikes ||
+                    ShowSpikes != null &&
+                    ShowSpikes.Equals(other.ShowSpikes)
+                ) && 
+                (
                     ShowTickLabels == other.ShowTickLabels ||
                     ShowTickLabels != null &&
                     ShowTickLabels.Equals(other.ShowTickLabels)
@@ -453,6 +489,31 @@ namespace Plotly.Blazor.LayoutLib.TernaryLib
                     ShowTickSuffix == other.ShowTickSuffix ||
                     ShowTickSuffix != null &&
                     ShowTickSuffix.Equals(other.ShowTickSuffix)
+                ) && 
+                (
+                    SpikeColor == other.SpikeColor ||
+                    SpikeColor != null &&
+                    SpikeColor.Equals(other.SpikeColor)
+                ) && 
+                (
+                    SpikeDash == other.SpikeDash ||
+                    SpikeDash != null &&
+                    SpikeDash.Equals(other.SpikeDash)
+                ) && 
+                (
+                    SpikeMode == other.SpikeMode ||
+                    SpikeMode != null &&
+                    SpikeMode.Equals(other.SpikeMode)
+                ) && 
+                (
+                    SpikeSnap == other.SpikeSnap ||
+                    SpikeSnap != null &&
+                    SpikeSnap.Equals(other.SpikeSnap)
+                ) && 
+                (
+                    SpikeThickness == other.SpikeThickness ||
+                    SpikeThickness != null &&
+                    SpikeThickness.Equals(other.SpikeThickness)
                 ) && 
                 (
                     Tick0 == other.Tick0 ||
@@ -520,20 +581,10 @@ namespace Plotly.Blazor.LayoutLib.TernaryLib
                     TickText.SequenceEqual(other.TickText)
                 ) &&
                 (
-                    TickTextSrc == other.TickTextSrc ||
-                    TickTextSrc != null &&
-                    TickTextSrc.Equals(other.TickTextSrc)
-                ) && 
-                (
                     Equals(TickVals, other.TickVals) ||
                     TickVals != null && other.TickVals != null &&
                     TickVals.SequenceEqual(other.TickVals)
                 ) &&
-                (
-                    TickValsSrc == other.TickValsSrc ||
-                    TickValsSrc != null &&
-                    TickValsSrc.Equals(other.TickValsSrc)
-                ) && 
                 (
                     TickWidth == other.TickWidth ||
                     TickWidth != null &&
@@ -574,25 +625,32 @@ namespace Plotly.Blazor.LayoutLib.TernaryLib
                 if (ShowExponent != null) hashCode = hashCode * 59 + ShowExponent.GetHashCode();
                 if (ShowGrid != null) hashCode = hashCode * 59 + ShowGrid.GetHashCode();
                 if (ShowLine != null) hashCode = hashCode * 59 + ShowLine.GetHashCode();
+                if (ShowSpikes != null) hashCode = hashCode * 59 + ShowSpikes.GetHashCode();
                 if (ShowTickLabels != null) hashCode = hashCode * 59 + ShowTickLabels.GetHashCode();
                 if (ShowTickPrefix != null) hashCode = hashCode * 59 + ShowTickPrefix.GetHashCode();
                 if (ShowTickSuffix != null) hashCode = hashCode * 59 + ShowTickSuffix.GetHashCode();
+                if (SpikeColor != null) hashCode = hashCode * 59 + SpikeColor.GetHashCode();
+                if (SpikeDash != null) hashCode = hashCode * 59 + SpikeDash.GetHashCode();
+                if (SpikeMode != null) hashCode = hashCode * 59 + SpikeMode.GetHashCode();
+                if (SpikeSnap != null) hashCode = hashCode * 59 + SpikeSnap.GetHashCode();
+                if (SpikeThickness != null) hashCode = hashCode * 59 + SpikeThickness.GetHashCode();
                 if (Tick0 != null) hashCode = hashCode * 59 + Tick0.GetHashCode();
                 if (TickAngle != null) hashCode = hashCode * 59 + TickAngle.GetHashCode();
                 if (TickColor != null) hashCode = hashCode * 59 + TickColor.GetHashCode();
                 if (TickFont != null) hashCode = hashCode * 59 + TickFont.GetHashCode();
                 if (TickFormat != null) hashCode = hashCode * 59 + TickFormat.GetHashCode();
-                if (TickFormatStops != null) hashCode = hashCode * 59 + TickFormatStops.GetHashCode();
+                // by the items, as Equals compares the items
+                if (TickFormatStops != null) foreach (var item in TickFormatStops) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (TickLabelStep != null) hashCode = hashCode * 59 + TickLabelStep.GetHashCode();
                 if (TickLen != null) hashCode = hashCode * 59 + TickLen.GetHashCode();
                 if (TickMode != null) hashCode = hashCode * 59 + TickMode.GetHashCode();
                 if (TickPrefix != null) hashCode = hashCode * 59 + TickPrefix.GetHashCode();
                 if (Ticks != null) hashCode = hashCode * 59 + Ticks.GetHashCode();
                 if (TickSuffix != null) hashCode = hashCode * 59 + TickSuffix.GetHashCode();
-                if (TickText != null) hashCode = hashCode * 59 + TickText.GetHashCode();
-                if (TickTextSrc != null) hashCode = hashCode * 59 + TickTextSrc.GetHashCode();
-                if (TickVals != null) hashCode = hashCode * 59 + TickVals.GetHashCode();
-                if (TickValsSrc != null) hashCode = hashCode * 59 + TickValsSrc.GetHashCode();
+                // by the items, as Equals compares the items
+                if (TickText != null) foreach (var item in TickText) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
+                // by the items, as Equals compares the items
+                if (TickVals != null) foreach (var item in TickVals) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (TickWidth != null) hashCode = hashCode * 59 + TickWidth.GetHashCode();
                 if (Title != null) hashCode = hashCode * 59 + Title.GetHashCode();
                 if (UiRevision != null) hashCode = hashCode * 59 + UiRevision.GetHashCode();

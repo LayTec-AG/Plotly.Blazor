@@ -5,9 +5,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
-using System.IO;
 using System.Linq;
-using System.Runtime.Serialization.Formatters.Binary;
 using System.Text.Json.Serialization;
 
 namespace Plotly.Blazor.LayoutLib
@@ -182,7 +180,8 @@ namespace Plotly.Blazor.LayoutLib
             unchecked // Overflow is fine, just wrap
             {
                 var hashCode = 41;
-                if (Annotations != null) hashCode = hashCode * 59 + Annotations.GetHashCode();
+                // by the items, as Equals compares the items
+                if (Annotations != null) foreach (var item in Annotations) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (AspectMode != null) hashCode = hashCode * 59 + AspectMode.GetHashCode();
                 if (AspectRatio != null) hashCode = hashCode * 59 + AspectRatio.GetHashCode();
                 if (BgColor != null) hashCode = hashCode * 59 + BgColor.GetHashCode();

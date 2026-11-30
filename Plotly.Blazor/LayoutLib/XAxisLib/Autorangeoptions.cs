@@ -5,9 +5,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
-using System.IO;
 using System.Linq;
-using System.Runtime.Serialization.Formatters.Binary;
 using System.Text.Json.Serialization;
 
 namespace Plotly.Blazor.LayoutLib.XAxisLib
@@ -35,23 +33,23 @@ namespace Plotly.Blazor.LayoutLib.XAxisLib
         public object ClipMin { get; set;} 
 
         /// <summary>
-        ///     Ensure this value is included in autorange.
+        ///     Extends the autorange to include this value or array of values, even when
+        ///     they fall outside the data range. Has no effect on endpoints set by <c>autorangeoptions.minallowed</c>
+        ///     or <c>autorangeoptions.maxallowed</c>. Subject to <c>autorangeoptions.clipmin</c>
+        ///     and <c>autorangeoptions.clipmax</c>.
         /// </summary>
         [JsonPropertyName(@"include")]
         public object Include { get; set;} 
 
         /// <summary>
-        ///     Ensure this value is included in autorange.
+        ///     Extends the autorange to include this value or array of values, even when
+        ///     they fall outside the data range. Has no effect on endpoints set by <c>autorangeoptions.minallowed</c>
+        ///     or <c>autorangeoptions.maxallowed</c>. Subject to <c>autorangeoptions.clipmin</c>
+        ///     and <c>autorangeoptions.clipmax</c>.
         /// </summary>
         [JsonPropertyName(@"include")]
         [Array]
         public IList<object> IncludeArray { get; set;} 
-
-        /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>include</c>.
-        /// </summary>
-        [JsonPropertyName(@"includesrc")]
-        public string IncludeSrc { get; set;} 
 
         /// <summary>
         ///     Use this value exactly as autorange maximum.
@@ -101,11 +99,6 @@ namespace Plotly.Blazor.LayoutLib.XAxisLib
                     IncludeArray.SequenceEqual(other.IncludeArray)
                 ) &&
                 (
-                    IncludeSrc == other.IncludeSrc ||
-                    IncludeSrc != null &&
-                    IncludeSrc.Equals(other.IncludeSrc)
-                ) && 
-                (
                     MaxAllowed == other.MaxAllowed ||
                     MaxAllowed != null &&
                     MaxAllowed.Equals(other.MaxAllowed)
@@ -126,8 +119,8 @@ namespace Plotly.Blazor.LayoutLib.XAxisLib
                 if (ClipMax != null) hashCode = hashCode * 59 + ClipMax.GetHashCode();
                 if (ClipMin != null) hashCode = hashCode * 59 + ClipMin.GetHashCode();
                 if (Include != null) hashCode = hashCode * 59 + Include.GetHashCode();
-                if (IncludeArray != null) hashCode = hashCode * 59 + IncludeArray.GetHashCode();
-                if (IncludeSrc != null) hashCode = hashCode * 59 + IncludeSrc.GetHashCode();
+                // by the items, as Equals compares the items
+                if (IncludeArray != null) foreach (var item in IncludeArray) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (MaxAllowed != null) hashCode = hashCode * 59 + MaxAllowed.GetHashCode();
                 if (MinAllowed != null) hashCode = hashCode * 59 + MinAllowed.GetHashCode();
                 return hashCode;

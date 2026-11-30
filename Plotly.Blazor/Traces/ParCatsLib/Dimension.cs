@@ -5,9 +5,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
-using System.IO;
 using System.Linq;
-using System.Runtime.Serialization.Formatters.Binary;
 using System.Text.Json.Serialization;
 
 namespace Plotly.Blazor.Traces.ParCatsLib
@@ -25,12 +23,6 @@ namespace Plotly.Blazor.Traces.ParCatsLib
         /// </summary>
         [JsonPropertyName(@"categoryarray")]
         public IList<object> CategoryArray { get; set;} 
-
-        /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>categoryarray</c>.
-        /// </summary>
-        [JsonPropertyName(@"categoryarraysrc")]
-        public string CategoryArraySrc { get; set;} 
 
         /// <summary>
         ///     Specifies the ordering logic for the categories in the dimension. By default,
@@ -68,24 +60,12 @@ namespace Plotly.Blazor.Traces.ParCatsLib
         public IList<object> TickText { get; set;} 
 
         /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>ticktext</c>.
-        /// </summary>
-        [JsonPropertyName(@"ticktextsrc")]
-        public string TickTextSrc { get; set;} 
-
-        /// <summary>
         ///     Dimension values. <c>values[n]</c> represents the category value of the
         ///     <c>n</c>th point in the dataset, therefore the <c>values</c> vector for
         ///     all dimensions must be the same (longer vectors will be truncated).
         /// </summary>
         [JsonPropertyName(@"values")]
         public IList<object> Values { get; set;} 
-
-        /// <summary>
-        ///     Sets the source reference on Chart Studio Cloud for <c>values</c>.
-        /// </summary>
-        [JsonPropertyName(@"valuessrc")]
-        public string ValuesSrc { get; set;} 
 
         /// <summary>
         ///     Shows the dimension when set to <c>true</c> (the default). Hides the dimension
@@ -115,11 +95,6 @@ namespace Plotly.Blazor.Traces.ParCatsLib
                     CategoryArray.SequenceEqual(other.CategoryArray)
                 ) &&
                 (
-                    CategoryArraySrc == other.CategoryArraySrc ||
-                    CategoryArraySrc != null &&
-                    CategoryArraySrc.Equals(other.CategoryArraySrc)
-                ) && 
-                (
                     CategoryOrder == other.CategoryOrder ||
                     CategoryOrder != null &&
                     CategoryOrder.Equals(other.CategoryOrder)
@@ -140,20 +115,10 @@ namespace Plotly.Blazor.Traces.ParCatsLib
                     TickText.SequenceEqual(other.TickText)
                 ) &&
                 (
-                    TickTextSrc == other.TickTextSrc ||
-                    TickTextSrc != null &&
-                    TickTextSrc.Equals(other.TickTextSrc)
-                ) && 
-                (
                     Equals(Values, other.Values) ||
                     Values != null && other.Values != null &&
                     Values.SequenceEqual(other.Values)
                 ) &&
-                (
-                    ValuesSrc == other.ValuesSrc ||
-                    ValuesSrc != null &&
-                    ValuesSrc.Equals(other.ValuesSrc)
-                ) && 
                 (
                     Visible == other.Visible ||
                     Visible != null &&
@@ -167,15 +132,15 @@ namespace Plotly.Blazor.Traces.ParCatsLib
             unchecked // Overflow is fine, just wrap
             {
                 var hashCode = 41;
-                if (CategoryArray != null) hashCode = hashCode * 59 + CategoryArray.GetHashCode();
-                if (CategoryArraySrc != null) hashCode = hashCode * 59 + CategoryArraySrc.GetHashCode();
+                // by the items, as Equals compares the items
+                if (CategoryArray != null) foreach (var item in CategoryArray) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (CategoryOrder != null) hashCode = hashCode * 59 + CategoryOrder.GetHashCode();
                 if (DisplayIndex != null) hashCode = hashCode * 59 + DisplayIndex.GetHashCode();
                 if (Label != null) hashCode = hashCode * 59 + Label.GetHashCode();
-                if (TickText != null) hashCode = hashCode * 59 + TickText.GetHashCode();
-                if (TickTextSrc != null) hashCode = hashCode * 59 + TickTextSrc.GetHashCode();
-                if (Values != null) hashCode = hashCode * 59 + Values.GetHashCode();
-                if (ValuesSrc != null) hashCode = hashCode * 59 + ValuesSrc.GetHashCode();
+                // by the items, as Equals compares the items
+                if (TickText != null) foreach (var item in TickText) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
+                // by the items, as Equals compares the items
+                if (Values != null) foreach (var item in Values) hashCode = hashCode * 59 + (item?.GetHashCode() ?? 0);
                 if (Visible != null) hashCode = hashCode * 59 + Visible.GetHashCode();
                 return hashCode;
             }

@@ -1,0 +1,52 @@
+@using Plotly.Blazor.LayoutLib
+@using Plotly.Blazor.Traces.ScatterLib
+
+<PlotlyChart style="height: 60vh; min-height: 350px" @ref="chart"
+             @bind-Config="config" @bind-Layout="layout" @bind-Data="data"
+             DoubleClickAction="DoubleClicked" AfterRender="SubscribeEvents"/>
+
+<MudText>Zoom in by dragging, then double click to reset the axes. Double clicks: @doubleClicks</MudText>
+
+@code
+{
+    [CascadingParameter]
+    private MudTheme Theme { get; set; }
+
+    private PlotlyChart chart;
+    private Config config;
+    private Layout layout;
+    private IList<ITrace> data;
+    private int doubleClicks;
+
+    protected override void OnInitialized()
+    {
+        config = new Config { Responsive = true };
+
+        layout = new Layout
+        {
+            Title = new Title { Text = GetType().Name },
+            PaperBgColor = Theme.PaletteDark.Surface.ToString(),
+            PlotBgColor = Theme.PaletteDark.Surface.ToString(),
+            Font = new Font { Color = Theme.PaletteDark.TextPrimary.ToString() }
+        };
+
+        // plotly.js raises plotly_doubleclick only on plots with axes, where a double click resets the zoom
+        data =
+        [
+            new Scatter
+            {
+                Mode = ModeFlag.Lines,
+                X = Enumerable.Range(0, 100).Cast<object>().ToList(),
+                Y = Enumerable.Range(0, 100).Select(i => (object)Math.Sin(i / 8.0)).ToList()
+            }
+        ];
+    }
+
+    private void DoubleClicked()
+    {
+        doubleClicks++;
+        StateHasChanged();
+    }
+
+    private async void SubscribeEvents() => await chart.SubscribeDoubleClickEvent();
+}

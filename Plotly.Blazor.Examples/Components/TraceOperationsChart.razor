@@ -1,0 +1,79 @@
+@using Plotly.Blazor.LayoutLib
+
+<MudStack Row="true" Class="mb-2" Wrap="Wrap.Wrap">
+    <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="AddTwo">Add two (first and last)</MudButton>
+    <MudButton Variant="Variant.Outlined" OnClick="MoveFirstToEnd">Move first to the end</MudButton>
+    <MudButton Variant="Variant.Outlined" OnClick="SwapFirstTwo">Swap first two</MudButton>
+    <MudButton Variant="Variant.Outlined" Color="Color.Error" OnClick="DeleteFirstAndLast" Disabled="@(data.Count < 2)">Delete first and last</MudButton>
+</MudStack>
+
+<PlotlyChart style="height: 60vh; min-height: 350px" @ref="chart"
+             @bind-Config="config" @bind-Layout="layout" @bind-Data="data"/>
+
+<MudText Typo="Typo.body2">Order in PlotlyChart.Data: @string.Join(", ", data.Select(t => ((Bar)t).Name))</MudText>
+@if (error != null)
+{
+    <MudText Typo="Typo.body2" Color="Color.Error">@error</MudText>
+}
+
+@code
+{
+    [CascadingParameter]
+    private MudTheme Theme { get; set; }
+
+    private PlotlyChart chart;
+    private Config config;
+    private Layout layout;
+    private IList<ITrace> data;
+    private int next = 1;
+    private string error;
+
+    protected override void OnInitialized()
+    {
+        config = new Config { Responsive = true };
+
+        layout = new Layout
+        {
+            Title = new Title { Text = GetType().Name },
+            PaperBgColor = Theme.PaletteDark.Surface.ToString(),
+            PlotBgColor = Theme.PaletteDark.Surface.ToString(),
+            Font = new Font { Color = Theme.PaletteDark.TextPrimary.ToString() },
+            BarMode = BarModeEnum.Group
+        };
+
+        data = [NewBar(), NewBar()];
+    }
+
+    private Bar NewBar()
+    {
+        var number = next++;
+        return new Bar
+        {
+            Name = $"trace {number}",
+            X = new List<object> { "A", "B", "C" },
+            Y = new List<object> { number, number + 1, number + 2 }
+        };
+    }
+
+    // Data follows plotly.js; a call plotly.js would reject (unknown or repeated index) throws and changes nothing
+    private async Task Run(Func<Task> call)
+    {
+        error = null;
+        try
+        {
+            await call();
+        }
+        catch (ArgumentException e)
+        {
+            error = e.Message;
+        }
+    }
+
+    private Task AddTwo() => Run(() => chart.AddTraces([NewBar(), NewBar()], [0, -1]));
+
+    private Task MoveFirstToEnd() => Run(() => chart.MoveTraces([0]));
+
+    private Task SwapFirstTwo() => Run(() => chart.MoveTraces([0, 1], [1, 0]));
+
+    private Task DeleteFirstAndLast() => Run(() => chart.DeleteTraces([0, -1]));
+}

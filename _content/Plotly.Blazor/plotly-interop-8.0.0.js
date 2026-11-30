@@ -66,6 +66,12 @@ function toPlotlyFrames(frames) {
     return (frames ?? []).map(frame => frame && frame.data && !Array.isArray(frame.data) ? { ...frame, data: [frame.data] } : frame);
 }
 
+// plotly.js 4 shows a "share to Plotly Cloud" button by default, which uploads the chart to cloud.plotly.com; keep the
+// toolbar as it was before plotly.js 4 unless the config asks for the button (Config.ShowSendToCloud = true)
+function toPlotlyConfig(config) {
+    return { showSendToCloud: false, ...(config ?? {}) };
+}
+
 // false when the plot is gone and the callback will never run
 function onPlotlyReady(divId, callback) {
     //check the plot has not been derendered before attempting to do anything
@@ -83,13 +89,13 @@ function onPlotlyReady(divId, callback) {
 export function newPlot(id, data = [], layout = {}, config = {}, frames = []) {
     onPlotlyReady(id, () => {
         // plotly.js reads frames only from a figure object, not as a fifth argument
-        window.Plotly.newPlot(id, { data: data, layout: layout, config: config, frames: toPlotlyFrames(frames) });
+        window.Plotly.newPlot(id, { data: data, layout: layout, config: toPlotlyConfig(config), frames: toPlotlyFrames(frames) });
     });
 }
 
 export function react(id, data = [], layout = {}, config = {}, frames = []) {
     onPlotlyReady(id, () => {
-        window.Plotly.react(id, { data: data, layout: layout, config: config, frames: toPlotlyFrames(frames) });
+        window.Plotly.react(id, { data: data, layout: layout, config: toPlotlyConfig(config), frames: toPlotlyFrames(frames) });
     });
 }
 

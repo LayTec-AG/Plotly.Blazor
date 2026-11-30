@@ -29,7 +29,7 @@
       "url": "_content\/Plotly.Blazor\/plotly-basic-4.3.1.min.js"
     },
     {
-      "hash": "sha256-ly8xYIqBkxSkV++ydbB19SGAkqbHVqDfd4wmBvEqgCY=",
+      "hash": "sha256-8P0ZF3MbwbRLkHu1R7yChpSGPLKZMCtnmOzBpGMV7y8=",
       "url": "_content\/Plotly.Blazor\/plotly-interop-8.0.0.js"
     },
     {
@@ -101,12 +101,12 @@
       "url": "_framework\/MudBlazor.xyxg6dgq57.wasm.br"
     },
     {
-      "hash": "sha256-p24VIUeZru2jtHoW+QQdufVfkrd8hiXlpriYDFvdmAQ=",
-      "url": "_framework\/Plotly.Blazor.05ditfl6mu.wasm.br"
+      "hash": "sha256-yxzDegHPF7sO6G4VxMb\/dlQmhioZZAsqGdTRrFy33+I=",
+      "url": "_framework\/Plotly.Blazor.77myk0pq1e.wasm.br"
     },
     {
-      "hash": "sha256-eStGkEBRSB30+EL3Zrb2cCG0wpIPsfV4LXPZotYL5Hk=",
-      "url": "_framework\/Plotly.Blazor.Examples.4d2jdy0xuq.wasm.br"
+      "hash": "sha256-rR4FMxufmCtX2h87QyXVAS4DLAc7wd++ZyAADsIu+I8=",
+      "url": "_framework\/Plotly.Blazor.Examples.p0tobbvzvc.wasm.br"
     },
     {
       "hash": "sha256-\/CsptLNHbWVnd1jqBUouBqsl7dkFpllv8pzLsktDw5A=",
@@ -213,7 +213,7 @@
       "url": "_framework\/blazor.webassembly.js"
     },
     {
-      "hash": "sha256-8MkWbg7Ig8VJZiixKmeJ4NfCjxKBY021ZpfSiPXjS7U=",
+      "hash": "sha256-LT29NePZYzTfdmf4NMuGAUh4sYobuyWcQwMY+t17lPQ=",
       "url": "_framework\/dotnet.js"
     },
     {
@@ -365,5 +365,5 @@
       "url": "brotliloader.min.js"
     }
   ],
-  "version": "+hN5aahf"
+  "version": "7W\/zd6MB"
 };
